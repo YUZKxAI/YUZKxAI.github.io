@@ -11,7 +11,8 @@
       navTheories: '理论集',
       navContact: '联系',
       pageTitle: 'AI 理论集',
-      pageSubtitle: '按论文原文、作用域与工程实践梳理的 AI 核心理论笔记，点击任意篇目进入整页阅读。',
+      pageSubtitle:
+        '从底层模型架构、推理对齐、多模态、系统优化、记忆检索、Agent 编排到应用落地的 7 层全景 AI 理论笔记，点击任意篇目进入整页阅读。',
       allDomain: '全部',
       allSubtopic: '全部主题',
       sortDesc: '年份新→旧',
@@ -63,7 +64,7 @@
       navContact: 'Contact',
       pageTitle: 'AI Theory Anthology',
       pageSubtitle:
-        'Long-form notes on foundational AI papers and engineering paradigms — click any entry for distraction-free reading.',
+        'A 7-layer map from foundational theory to production apps — architecture, alignment, multimodal, systems, memory, agent orchestration, and applied software.',
       allDomain: 'All',
       allSubtopic: 'All Topics',
       sortDesc: 'Newest First',
