@@ -13,6 +13,24 @@
       metaWhere: 'YUZK.AI · 余泽楷 · 中国 / UTC+8',
       kbdTheme: '主题',
       kbdLang: '语言',
+      indexTitle: '公开档案',
+      idxTheoriesTitle: 'AI 理论集',
+      idxTheoriesDesc:
+        '从基础架构、推理对齐、多模态、系统推理、记忆检索、Agent 编排到应用落地的 7 层全景笔记，附论文、网址与开源仓库引用。',
+      chipHarness: 'Harness 工程',
+      chipContext: '上下文工程',
+      idxProjectsTitle: 'AI Agent 开源库',
+      idxProjectsDesc:
+        '严选活跃且经一线工程检验的 AI Agent 开源生态：编码代理、编排框架、SKILL.md 技能包、MCP 插件、沙箱浏览器、记忆引擎与评测网关。',
+      chipCodingAgents: '编码代理',
+      chipSkills: '技能规范',
+      chipMcp: 'MCP 插件',
+      chipOrch: '编排框架',
+      idxAgentsTitle: 'Agent 角色库',
+      idxAgentsDesc:
+        '面向私域电商、全栈研发与产品商业的结构化 System Prompt 规范，严格五段式约束，支持 Markdown / JSON / XML 一键复制。',
+      idxAgentsMeta: '私域电商 · 全栈研发 · 产品商业 · Markdown / JSON / XML',
+      recentTitle: '近期收录',
       buildingTitle: '正在构建',
       dossierName: '私域电商 AI 软件系统',
       dossierStatus: '开发中',
@@ -61,6 +79,24 @@
       metaWhere: 'YUZK.AI · Yu Zekai · UTC+8',
       kbdTheme: 'Theme',
       kbdLang: 'Lang',
+      indexTitle: 'Public Index',
+      idxTheoriesTitle: 'AI Theory Anthology',
+      idxTheoriesDesc:
+        'A 7-layer map from foundational architecture, reasoning, multimodal, systems, memory, and agent orchestration to production apps — with original paper, website, and repository citations.',
+      chipHarness: 'Harness Engineering',
+      chipContext: 'Context Engineering',
+      idxProjectsTitle: 'AI Agent Open Source Directory',
+      idxProjectsDesc:
+        'Curated, active open-source AI Agent runtimes, orchestration frameworks, SKILL.md packs, MCP servers, sandboxes, memory engines, and eval gateways.',
+      chipCodingAgents: 'Coding Agents',
+      chipSkills: 'Skills Specs',
+      chipMcp: 'MCP Plugins',
+      chipOrch: 'Orchestration',
+      idxAgentsTitle: 'Agent Role Library',
+      idxAgentsDesc:
+        'Structured five-section System Prompt specs for private-domain commerce, full-stack engineering, and product strategy — with instant Markdown, JSON, and XML export.',
+      idxAgentsMeta: 'Private-Domain Commerce · Full-Stack Engineering · Product Strategy · Markdown / JSON / XML',
+      recentTitle: 'Recent Notes',
       buildingTitle: 'Currently Building',
       dossierName: 'Private-Domain E-Commerce AI System',
       dossierStatus: 'In Progress',
@@ -119,6 +155,97 @@
   }
 
   let currentLang = 'zh';
+  function renderDynamicHome() {
+    const theories = Array.isArray(window.YUZK_AI_THEORIES) ? window.YUZK_AI_THEORIES : [];
+    const projects = Array.isArray(window.YUZK_AI_PROJECTS) ? window.YUZK_AI_PROJECTS : [];
+    const roles = Array.isArray(window.YUZK_AGENT_ROLES) ? window.YUZK_AGENT_ROLES : [];
+    const agentTopicCount = theories.filter((e) => e.domain === 'agents').length;
+    const isEn = currentLang === 'en';
+
+    const countTheories = document.getElementById('countTheories');
+    if (countTheories) {
+      countTheories.textContent = isEn ? `${theories.length} essays` : `${theories.length} 篇`;
+    }
+
+    const chipAgentTopic = document.getElementById('chipAgentTopic');
+    if (chipAgentTopic) {
+      chipAgentTopic.textContent = isEn
+        ? `Agent Orchestration (${agentTopicCount})`
+        : `Agent 编排专题 (${agentTopicCount})`;
+    }
+
+    const countProjects = document.getElementById('countProjects');
+    if (countProjects) {
+      countProjects.textContent = isEn ? `${projects.length} repos` : `${projects.length} 个项目`;
+    }
+
+    const countAgents = document.getElementById('countAgents');
+    if (countAgents) {
+      countAgents.textContent = isEn ? `${roles.length} roles` : `${roles.length} 个角色`;
+    }
+
+    const recentAllLink = document.getElementById('recentAllLink');
+    if (recentAllLink) {
+      recentAllLink.textContent = isEn ? `All ${theories.length} essays →` : `全部 ${theories.length} 篇 →`;
+    }
+
+    const stackAllProjectsLink = document.getElementById('stackAllProjectsLink');
+    if (stackAllProjectsLink) {
+      stackAllProjectsLink.textContent = isEn
+        ? `Agent Directory (${projects.length}) →`
+        : `Agent 开源库 (${projects.length}) →`;
+    }
+
+    const recentList = document.getElementById('recentTheoriesList');
+    if (recentList) {
+      const sorted = theories
+        .slice()
+        .sort((a, b) => {
+          const da = String(a.published || a.year || '');
+          const db = String(b.published || b.year || '');
+          return db.localeCompare(da);
+        })
+        .slice(0, 4);
+
+      recentList.textContent = '';
+      sorted.forEach((entry) => {
+        const row = document.createElement('a');
+        row.className = 'recent-row';
+        row.href = `./theories.html?entry=${encodeURIComponent(entry.id)}`;
+
+        const dateEl = document.createElement('span');
+        dateEl.className = 'recent-date';
+        dateEl.textContent = String(entry.published || entry.year || '').slice(0, 7);
+
+        const mainEl = document.createElement('span');
+        mainEl.className = 'recent-main';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'recent-title';
+        titleEl.textContent = isEn ? entry.title_en || entry.title_zh : entry.title_zh;
+
+        const metaEl = document.createElement('span');
+        metaEl.className = 'recent-meta';
+        const domainLabel = isEn ? entry.domain_en || entry.domain_zh : entry.domain_zh;
+        const subtopicLabel = isEn ? entry.subtopic_en || entry.subtopic_zh : entry.subtopic_zh;
+        metaEl.textContent = [domainLabel, subtopicLabel, entry.org].filter(Boolean).join(' · ');
+
+        mainEl.appendChild(titleEl);
+        mainEl.appendChild(metaEl);
+
+        const arrowEl = document.createElement('span');
+        arrowEl.className = 'recent-arrow';
+        arrowEl.setAttribute('aria-hidden', 'true');
+        arrowEl.textContent = '→';
+
+        row.appendChild(dateEl);
+        row.appendChild(mainEl);
+        row.appendChild(arrowEl);
+        recentList.appendChild(row);
+      });
+    }
+  }
+
   function setLang(lang, persist = true) {
     currentLang = lang === 'en' ? 'en' : 'zh';
     root.lang = currentLang === 'en' ? 'en' : 'zh-CN';
@@ -133,6 +260,7 @@
         el.textContent = dict[key];
       }
     });
+    renderDynamicHome();
     if (persist) {
       try {
         localStorage.setItem('yuzk_lang', currentLang);

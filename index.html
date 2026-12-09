@@ -6,7 +6,7 @@
     <title>YUZK.AI — 余泽楷 · AI 原生全栈与私域电商软件</title>
     <meta
       name="description"
-      content="余泽楷（Yu Zekai）的个人站点与公开档案。独立全栈开发者，专注以 AI 原生工程方式构建私域电商软件系统。"
+      content="余泽楷（Yu Zekai）的个人站点与公开档案：私域电商 AI 软件系统、AI 理论集、AI Agent 开源库与 Agent 角色库。"
     />
     <meta name="theme-color" content="#09090B" id="meta-theme-color" />
     <meta property="og:title" content="YUZK.AI — Yu Zekai" />
@@ -132,7 +132,75 @@
         </div>
       </section>
 
-      <!-- Chapter 2: Currently Building -->
+      <!-- Chapter 2: Public Index -->
+      <section id="index" class="chapter">
+        <div class="wrap">
+          <h2 class="chapter-title" data-i18n="indexTitle">公开档案</h2>
+
+          <div class="index-list">
+            <article class="index-row">
+              <a class="index-row-head" href="./theories.html">
+                <span class="index-row-title" data-i18n="idxTheoriesTitle">AI 理论集</span>
+                <span class="index-row-count" id="countTheories">56 篇</span>
+                <span class="index-row-arrow" aria-hidden="true">→</span>
+              </a>
+              <p class="index-row-desc" data-i18n="idxTheoriesDesc">
+                从基础架构、推理对齐、多模态、系统推理、记忆检索、Agent 编排到应用落地的 7 层全景笔记，附论文、网址与开源仓库引用。
+              </p>
+              <div class="index-shortcuts">
+                <a class="index-chip" href="./theories.html?domain=agents" id="chipAgentTopic">Agent 编排专题 (30)</a>
+                <a class="index-chip" href="./theories.html?domain=agents&subtopic=harness" data-i18n="chipHarness">Harness 工程</a>
+                <a class="index-chip" href="./theories.html?domain=agents&subtopic=context" data-i18n="chipContext">上下文工程</a>
+              </div>
+            </article>
+
+            <article class="index-row">
+              <a class="index-row-head" href="./projects.html">
+                <span class="index-row-title" data-i18n="idxProjectsTitle">AI Agent 开源库</span>
+                <span class="index-row-count" id="countProjects">47 个项目</span>
+                <span class="index-row-arrow" aria-hidden="true">→</span>
+              </a>
+              <p class="index-row-desc" data-i18n="idxProjectsDesc">
+                严选活跃且经一线工程检验的 AI Agent 开源生态：编码代理、编排框架、SKILL.md 技能包、MCP 插件、沙箱浏览器、记忆引擎与评测网关。
+              </p>
+              <div class="index-shortcuts">
+                <a class="index-chip" href="./projects.html?category=coding-agents" data-i18n="chipCodingAgents">编码代理</a>
+                <a class="index-chip" href="./projects.html?category=skills" data-i18n="chipSkills">技能规范</a>
+                <a class="index-chip" href="./projects.html?category=mcp-plugins" data-i18n="chipMcp">MCP 插件</a>
+                <a class="index-chip" href="./projects.html?category=orchestration" data-i18n="chipOrch">编排框架</a>
+              </div>
+            </article>
+
+            <article class="index-row">
+              <a class="index-row-head" href="./agents.html">
+                <span class="index-row-title" data-i18n="idxAgentsTitle">Agent 角色库</span>
+                <span class="index-row-count" id="countAgents">6 个角色</span>
+                <span class="index-row-arrow" aria-hidden="true">→</span>
+              </a>
+              <p class="index-row-desc" data-i18n="idxAgentsDesc">
+                面向私域电商、全栈研发与产品商业的结构化 System Prompt 规范，严格五段式约束，支持 Markdown / JSON / XML 一键复制。
+              </p>
+              <div class="index-shortcuts index-meta-line">
+                <span data-i18n="idxAgentsMeta">私域电商 · 全栈研发 · 产品商业 · Markdown / JSON / XML</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 3: Recent Notes -->
+      <section id="recent" class="chapter">
+        <div class="wrap">
+          <div class="chapter-head">
+            <h2 class="chapter-title" data-i18n="recentTitle">近期收录</h2>
+            <a class="chapter-more" href="./theories.html" id="recentAllLink">全部 56 篇 →</a>
+          </div>
+
+          <div class="recent-list" id="recentTheoriesList"></div>
+        </div>
+      </section>
+
+      <!-- Chapter 4: Currently Building -->
       <section id="building" class="chapter">
         <div class="wrap">
           <h2 class="chapter-title" data-i18n="buildingTitle">正在构建</h2>
@@ -168,7 +236,7 @@
         </div>
       </section>
 
-      <!-- Chapter 3: How I Build -->
+      <!-- Chapter 5: How I Build -->
       <section id="approach" class="chapter">
         <div class="wrap">
           <h2 class="chapter-title" data-i18n="approachTitle">构建原则</h2>
@@ -198,10 +266,13 @@
         </div>
       </section>
 
-      <!-- Chapter 4: Open Source I Build With -->
+      <!-- Chapter 6: Open Source I Build With -->
       <section id="stack" class="chapter">
         <div class="wrap">
-          <h2 class="chapter-title" data-i18n="stackTitle">使用的开源项目</h2>
+          <div class="chapter-head">
+            <h2 class="chapter-title" data-i18n="stackTitle">使用的开源项目</h2>
+            <a class="chapter-more" href="./projects.html" id="stackAllProjectsLink">Agent 开源库 (47) →</a>
+          </div>
 
           <div class="stack-list">
             <div class="stack-row">
@@ -259,7 +330,7 @@
         </div>
       </section>
 
-      <!-- Chapter 5: Contact -->
+      <!-- Chapter 7: Contact -->
       <section id="contact" class="chapter chapter-last">
         <div class="wrap">
           <h2 class="chapter-title" data-i18n="contactTitle">联系</h2>
@@ -311,12 +382,18 @@
         </div>
 
         <div class="footer-links">
+          <a href="./agents.html" data-i18n="navAgents">角色库</a>
+          <a href="./theories.html" data-i18n="navTheories">理论集</a>
+          <a href="./projects.html" data-i18n="navProjects">开源库</a>
           <a href="https://github.com/YUZKxAI" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="#top" data-i18n="backTop">顶部 ↑</a>
         </div>
       </div>
     </footer>
 
+    <script src="./theories-data.js"></script>
+    <script src="./projects-data.js"></script>
+    <script src="./roles-data.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
