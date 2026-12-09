@@ -194,7 +194,7 @@
     if (qSort === 'asc' || qSort === 'desc' || (qSort === 'series' && state.domain === 'agents')) {
       state.sort = qSort;
     } else {
-      state.sort = state.domain === 'agents' ? 'series' : 'desc';
+      state.sort = 'desc';
     }
 
     state.entryId = qEntry && rawEntries.some((e) => e.id === qEntry) ? qEntry : '';
@@ -208,8 +208,7 @@
       if (state.domain !== 'all') params.set('domain', state.domain);
       else params.delete('domain');
 
-      const defaultSort = state.domain === 'agents' ? 'series' : 'desc';
-      if (state.sort !== defaultSort) params.set('sort', state.sort);
+      if (state.sort !== 'desc') params.set('sort', state.sort);
       else params.delete('sort');
 
       if (state.entryId) params.set('entry', state.entryId);
@@ -326,9 +325,7 @@
 
   function selectDomain(domainId, pushHistory = false) {
     state.domain = domainId;
-    if (domainId === 'agents') {
-      state.sort = 'series';
-    } else if (state.sort === 'series') {
+    if (domainId !== 'agents' && state.sort === 'series') {
       state.sort = 'desc';
     }
     renderAll();
@@ -749,8 +746,8 @@
 
     dom.sortToggle.addEventListener('click', () => {
       if (state.domain === 'agents') {
-        const cycle = { series: 'desc', desc: 'asc', asc: 'series' };
-        state.sort = cycle[state.sort] || 'series';
+        const cycle = { desc: 'asc', asc: 'series', series: 'desc' };
+        state.sort = cycle[state.sort] || 'desc';
       } else {
         state.sort = state.sort === 'desc' ? 'asc' : 'desc';
       }
