@@ -1,98 +1,107 @@
 (() => {
   const I18N = {
     zh: {
-      title: 'YUZK.AI — 余泽楷 · 个人 AI 实验室',
-      skip: '跳至主要内容',
-      navProjects: '项目',
+      title: 'YUZK.AI — 余泽楷 · AI 原生全栈与私域电商软件',
+      skip: '跳至正文',
+      navBuilding: '在建',
+      navApproach: '原则',
+      navStack: '开源',
+      navAgents: '角色库',
       navContact: '联系',
-      heroTitle: '把复杂性收进系统，<br />把确定性交还给用户。',
+      heroTitle: '让 AI 真正进入日常生意，<br />而不只是停在对话框里。',
       heroLead:
-        '余泽楷（YU ZEKAI）的独立 AI 实验室。专注构建 AI 原生工具、智能体基础设施与精密仪器级的交互界面。',
-      ctaProjects: '浏览项目矩阵',
-      ctaGithub: 'GitHub 组织',
-      heroQuote: 'Intelligence, instrumented.',
+        '我是余泽楷（Yu Zekai），一名独立全栈开发者，专注以 AI 原生工程方式构建业务软件。现在正聚焦打造一套私域电商 AI 软件系统——把高频琐碎的客户会话、商品权益与复购跟进，收敛成安静、确定、拿来就能用的软件。',
+      metaWhere: 'YUZK.AI · 余泽楷 · 中国 / UTC+8',
       kbdTheme: '主题',
       kbdLang: '语言',
-      opt64: 'Display 主标',
-      opt32: 'Retina 视效补偿',
-      opt16: '标签页原尺寸',
-      modeStandard: '标准',
-      modeBlueprint: '蓝图网格',
-      modeOptical: '16px 补偿',
-      projectsTitle: '产品与开源项目',
-      projectsSub: '围绕确定性交互、设计基础设施与智能体工程构建的开源与实验项目。',
-      filterAll: '全部',
-      filterShipped: '已发布',
-      filterLab: '实验室在研',
-      statusShipped1: '已发布 · v2.4.0',
-      statusShipped2: '已发布 · v1.0.0',
-      statusLab1: '实验室在研 · 架构验证',
-      statusLab2: '实验室在研 · 内部工具',
-      viewRepo: '仓库',
-      followOrg: '关注组织',
-      proj1Desc:
-        '完整的 UI/UX 基础架构、语义化 CSS 变量令牌、39 个组件契约、键盘交互与 AI 原生界面模式规范。',
-      proj2Desc:
-        '「跃泽锦鲤」512×512 G2 连续曲线矢量主标、11 份全极性真透明 SVG、16px 小尺寸补偿专版与全套站点位图。',
-      proj3Desc:
-        '面向多智能体协作的可观测执行台：把推理过程、工具调用边界与人工确认节点收进清晰的键盘流工作区。',
-      proj4Desc:
-        '轻量级提示词与 Agent 回归评测框架：对比模型版本间的行为漂移、延迟分布与结构化输出稳定性。',
-      contactTitle: '联系与协作',
-      contactSub: '余泽楷（Yu Zekai）— 欢迎围绕 AI 产品工程、智能体交互设计或开源协作来信交流。',
+      buildingTitle: '正在构建',
+      dossierName: '私域电商 AI 软件系统',
+      dossierStatus: '开发中',
+      dossierCopy:
+        '面向私域电商团队的一体化 AI 业务软件。不把运营丢进黑盒聊天框，而是把客户意图理解、商品与权益匹配、定时跟进与复购触达做成可观测、可随时人工接管的确定性工作流。',
+      specFocusLabel: '聚焦场景',
+      specFocusVal: '私域会话理解 · 商品匹配 · 复购跟进',
+      specStackLabel: '构建方式',
+      specStackVal: 'AI 原生全栈研发 · 端到端独立交付',
+      specStageLabel: '当前阶段',
+      specStageVal: '核心架构与业务流持续打磨中',
+      approachTitle: '构建原则',
+      app1Title: '从真实生意出发',
+      app1Desc:
+        '先看运营每天重复一百次的真实动作，再决定 AI 介入哪一步。不为了展示模型能力而造功能。',
+      app2Title: '安静的界面，确定的反馈',
+      app2Desc:
+        '好的业务软件不需要拟人寒暄或炫技动效。每一条状态可追踪、每一次 AI 建议可编辑、关键节点随时可接管。',
+      app3Title: 'AI 原生全栈闭环',
+      app3Desc:
+        '以 AI 驱动现代研发工作流，把一个人的工程半径拉满——从视觉系统、前端交互到后端业务架构直接闭环交付，快速验证，持续打磨。',
+      stackTitle: '使用的开源项目',
+      stack1Cat: '界面与前端',
+      stack1Note: '构建克制、高响应且无障碍的现代业务工作台。',
+      stack2Cat: '系统与后端',
+      stack2Note: '支撑高并发私域会话、状态流与确定性后端服务。',
+      stack3Cat: 'AI 与智能体',
+      stack3Note: '编排工具调用、上下文检索与可控的人机协作流。',
+      contactTitle: '联系',
+      contactNote:
+        '建这个网站没有复杂的目的，只是想把正在做和想清楚的东西公开放在这里。如果你也在做私域电商、AI 应用或 AI 原生工程实践，欢迎写信聊聊。',
       copyBtn: '复制',
       copiedBtn: '已复制',
       backTop: '顶部 ↑',
     },
     en: {
-      title: 'YUZK.AI — Yu Zekai · Personal AI Lab',
-      skip: 'Skip to main content',
-      navProjects: 'Projects',
+      title: 'YUZK.AI — Yu Zekai · AI-Native Full-Stack & E-Commerce Software',
+      skip: 'Skip to content',
+      navBuilding: 'Building',
+      navApproach: 'Approach',
+      navStack: 'Stack',
+      navAgents: 'Roles',
       navContact: 'Contact',
-      heroTitle: 'Absorb complexity into the system.<br />Return certainty to the user.',
+      heroTitle: 'Software where AI runs the real work,<br />not just another chat box.',
       heroLead:
-        'Independent AI lab by Yu Zekai. Building AI-native tools, agent infrastructure, and instrument-grade interfaces.',
-      ctaProjects: 'Explore Projects',
-      ctaGithub: 'GitHub Org',
-      heroQuote: 'Intelligence, instrumented.',
+        'I’m Yu Zekai, an independent full-stack engineer building AI-native business software. Right now I’m focused on an AI software system for private-domain e-commerce — turning high-frequency customer threads, catalog logic, and retention workflows into calm, dependable software.',
+      metaWhere: 'YUZK.AI · Yu Zekai · UTC+8',
       kbdTheme: 'Theme',
       kbdLang: 'Lang',
-      opt64: 'Display Master',
-      opt32: 'Retina Optical',
-      opt16: 'Tab Favicon',
-      modeStandard: 'Standard',
-      modeBlueprint: 'Blueprint',
-      modeOptical: 'Optical 16px',
-      projectsTitle: 'Projects & Open Source',
-      projectsSub: 'Open foundations and lab instruments built for deterministic AI workflows.',
-      filterAll: 'All',
-      filterShipped: 'Shipped',
-      filterLab: 'In Lab',
-      statusShipped1: 'SHIPPED · v2.4.0',
-      statusShipped2: 'SHIPPED · v1.0.0',
-      statusLab1: 'IN LAB · PROTOTYPING',
-      statusLab2: 'IN LAB · INTERNAL',
-      viewRepo: 'Repo',
-      followOrg: 'GitHub',
-      proj1Desc:
-        'Light/dark UI foundations, semantic CSS tokens, 39 component contracts, keyboard specs, and AI-native interaction patterns.',
-      proj2Desc:
-        '512×512 G2-continuous Koi emblem, 11 polarity-complete SVGs with even-odd cutouts, optical 16px favicon, and OG assets.',
-      proj3Desc:
-        'Observable multi-agent workbench organizing reasoning traces, tool boundaries, and human checkpoints into a keyboard-first flow.',
-      proj4Desc:
-        'Lightweight regression harness for prompts and agents, tracking behavior drift, latency spread, and schema stability across builds.',
-      contactTitle: 'Contact & Collaboration',
-      contactSub:
-        'Yu Zekai — open to conversations on AI product engineering, agent interfaces, and open-source collaboration.',
+      buildingTitle: 'Currently Building',
+      dossierName: 'Private-Domain E-Commerce AI System',
+      dossierStatus: 'In Progress',
+      dossierCopy:
+        'An integrated AI software system for private-domain e-commerce teams. Instead of dropping operators into a black-box chat window, it structures customer intent, catalog matching, follow-ups, and retention into observable workflows with clear human handoff.',
+      specFocusLabel: 'Focus',
+      specFocusVal: 'Customer threads · Catalog matching · Retention',
+      specStackLabel: 'Stack',
+      specStackVal: 'AI-native full-stack · End-to-end delivery',
+      specStageLabel: 'Stage',
+      specStageVal: 'Active architecture & workflow iteration',
+      approachTitle: 'How I Build',
+      app1Title: 'Start from real commerce',
+      app1Desc:
+        'Look at what operators repeat a hundred times a day before deciding where AI belongs. Never build features just to show off a model.',
+      app2Title: 'Calm interface, certain state',
+      app2Desc:
+        'Good operational software doesn’t need chatbot small talk or decorative motion. Every state is traceable, every AI draft is editable, and humans stay in control.',
+      app3Title: 'AI-native end-to-end delivery',
+      app3Desc:
+        'Using AI-native engineering workflows to operate with the leverage of a small team — shipping seamlessly from interface craft to full-stack business logic.',
+      stackTitle: 'Open Source I Build With',
+      stack1Cat: 'Web & Interface',
+      stack1Note: 'Building responsive, accessible operational interfaces.',
+      stack2Cat: 'Systems & Backend',
+      stack2Note: 'Powering high-concurrency commerce threads, state pipelines, and deterministic backend services.',
+      stack3Cat: 'AI & Agents',
+      stack3Note: 'Orchestrating tool calling, context retrieval, and controllable human-in-the-loop workflows.',
+      contactTitle: 'Contact',
+      contactNote:
+        'No pitch deck here — I just wanted a quiet public place for what I’m building and thinking through. If you’re working on private-domain commerce, AI software, or AI-native engineering, feel free to write.',
       copyBtn: 'Copy',
       copiedBtn: 'Copied',
       backTop: 'Top ↑',
     },
   };
 
-  const params = new URLSearchParams(window.location.search);
   const root = document.documentElement;
+  const params = new URLSearchParams(window.location.search);
   const metaTheme = document.getElementById('meta-theme-color');
 
   function setTheme(theme, persist = true) {
@@ -133,27 +142,6 @@
     }
   }
 
-  const stagePanel = document.querySelector('.stage-panel');
-  const stageDisplay = document.getElementById('stageDisplay');
-  const stageOptical = document.getElementById('stageOptical');
-  const stageTabs = document.querySelectorAll('.stage-tab');
-  const stageCanvas = document.getElementById('stageCanvas');
-  const stageCoords = document.getElementById('stageCoords');
-
-  function setStageMode(mode) {
-    const valid = ['standard', 'blueprint', 'optical'].includes(mode) ? mode : 'standard';
-    stagePanel?.setAttribute('data-stage-mode', valid);
-    const isOptical = valid === 'optical';
-    if (stageDisplay) stageDisplay.hidden = isOptical;
-    if (stageOptical) stageOptical.hidden = !isOptical;
-    stageTabs.forEach((btn) => {
-      const active = btn.dataset.mode === valid;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-  }
-
-  // Hydrate initial state (URL params override storage for deterministic preview)
   let savedTheme = 'dark';
   let savedLang = 'zh';
   try {
@@ -163,55 +151,27 @@
 
   setTheme(params.get('theme') || savedTheme, !params.has('theme'));
   setLang(params.get('lang') || savedLang, !params.has('lang'));
-  if (params.has('stage')) {
-    setStageMode(params.get('stage'));
-  }
 
   document.getElementById('themeToggle')?.addEventListener('click', () => {
-    const isLight = root.getAttribute('data-theme') === 'light';
-    setTheme(isLight ? 'dark' : 'light');
+    setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
   });
 
   document.getElementById('langToggle')?.addEventListener('click', () => {
     setLang(currentLang === 'zh' ? 'en' : 'zh');
   });
 
-  stageTabs.forEach((tab) => {
-    tab.addEventListener('click', () => setStageMode(tab.dataset.mode));
-  });
+  // Scroll progress hairline
+  const progressEl = document.getElementById('scrollProgress');
+  function updateScroll() {
+    if (!progressEl) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progressEl.style.transform = `scaleX(${ratio})`;
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
 
-  // Live coordinate telemetry inside the Koi Optical Stage
-  stageCanvas?.addEventListener('mousemove', (e) => {
-    if (!stageCoords) return;
-    const rect = stageCanvas.getBoundingClientRect();
-    const x = Math.max(0, Math.min(512, Math.round(((e.clientX - rect.left) / rect.width) * 512)));
-    const y = Math.max(0, Math.min(512, Math.round(((e.clientY - rect.top) / rect.height) * 512)));
-    stageCoords.textContent = `X:${String(x).padStart(3, '0')} Y:${String(y).padStart(3, '0')}`;
-  });
-
-  stageCanvas?.addEventListener('mouseleave', () => {
-    if (stageCoords) stageCoords.textContent = 'X:256 Y:256';
-  });
-
-  // Project status filter
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('#projectsGrid .matrix-cell');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.filter;
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      projectCards.forEach((card) => {
-        const show = target === 'all' || card.dataset.status === target;
-        card.hidden = !show;
-      });
-    });
-  });
-
-  // One-click email copy (<100ms feedback)
+  // Copy email
   const copyBtn = document.getElementById('copyEmailBtn');
   const copyLabel = document.getElementById('copyEmailLabel');
   let copyTimer = null;
@@ -227,15 +187,14 @@
     }, 1800);
   });
 
-  // Keyboard shortcuts: T for theme, L for language
+  // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
     const key = e.key.toLowerCase();
     if (key === 't') {
-      const isLight = root.getAttribute('data-theme') === 'light';
-      setTheme(isLight ? 'dark' : 'light');
+      setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
     } else if (key === 'l') {
       setLang(currentLang === 'zh' ? 'en' : 'zh');
     }
