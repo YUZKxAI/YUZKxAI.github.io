@@ -1,134 +1,576 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>YUZK.AI — Coming Soon</title>
-    <meta name="description" content="YUZK.AI — coming soon." />
-    <meta name="theme-color" content="#08090c" />
-    <meta property="og:title" content="YUZK.AI" />
-    <meta property="og:description" content="coming soon" />
+    <title>YUZK.AI — 余泽楷 · 个人 AI 实验室</title>
+    <meta
+      name="description"
+      content="YUZK.AI — 余泽楷（YU ZEKAI）的独立 AI 实验室。专注构建 AI 原生工具、智能体基础设施与精密仪器级的交互界面。"
+    />
+    <meta name="theme-color" content="#09090B" id="meta-theme-color" />
+    <meta property="og:title" content="YUZK.AI — Personal AI Lab" />
+    <meta
+      property="og:description"
+      content="Independent AI lab by Yu Zekai. Building AI-native tools, agent infrastructure, and instrument-grade interfaces."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yuzk.ai/" />
     <meta property="og:image" content="https://yuzk.ai/og-cover-1200x630.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="YUZK.AI" />
-    <meta name="twitter:description" content="coming soon" />
+    <meta name="twitter:title" content="YUZK.AI — Personal AI Lab" />
+    <meta
+      name="twitter:description"
+      content="Independent AI lab by Yu Zekai. Building AI-native tools, agent infrastructure, and instrument-grade interfaces."
+    />
     <meta name="twitter:image" content="https://yuzk.ai/og-cover-1200x630.png" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #08090c;
-        --ink: #f5f6f8;
-        --muted: #8b909c;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        height: 100%;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC",
-          "Microsoft YaHei", sans-serif;
-        -webkit-font-smoothing: antialiased;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        overflow: hidden;
-      }
-      /* soft ambient glow */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background:
-          radial-gradient(60vw 60vw at 50% 46%, rgba(120, 132, 255, 0.1), transparent 70%),
-          radial-gradient(40vw 40vw at 50% 100%, rgba(255, 255, 255, 0.045), transparent 70%);
-        pointer-events: none;
-      }
-      main {
-        position: relative;
-        padding: 2rem;
-        width: 100%;
-      }
-      h1 {
-        margin: 0;
-        font-size: clamp(2.75rem, 11vw, 8rem);
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-indent: 0.14em; /* balance the trailing letter-spacing */
-        line-height: 1;
-        background: linear-gradient(180deg, #ffffff 0%, #b9becb 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-      .rule {
-        width: 2.5rem;
-        height: 1px;
-        margin: clamp(1.75rem, 4vw, 2.75rem) auto;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
-        animation: fade 1.2s ease 0.35s both;
-      }
-      p {
-        margin: 0;
-        font-size: clamp(0.75rem, 1.6vw, 1.05rem);
-        font-weight: 400;
-        letter-spacing: 0.42em;
-        text-indent: 0.42em;
-        text-transform: lowercase;
-        color: var(--muted);
-        animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
-      }
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-          filter: blur(4px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-          filter: blur(0);
-        }
-      }
-      @keyframes fade {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        h1,
-        p,
-        .rule {
-          animation: none;
-        }
-      }
-    </style>
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main>
-      <h1>YUZK.AI</h1>
-      <div class="rule" aria-hidden="true"></div>
-      <p>coming soon</p>
+    <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="#top" aria-label="YUZK.AI Home">
+          <svg
+            class="brand-koi"
+            viewBox="0 0 512 512"
+            width="28"
+            height="28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+              fill="currentColor"
+            />
+            <circle cx="323" cy="256" r="40" fill="var(--accent-signal)" />
+          </svg>
+          <span class="brand-wordmark">YUZK<span class="brand-dot">.</span><span class="brand-ai">AI</span></span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a class="nav-link" href="#projects" data-i18n="navProjects">项目</a>
+          <a class="nav-link" href="#contact" data-i18n="navContact">联系</a>
+
+          <div class="header-controls">
+            <button
+              id="langToggle"
+              class="icon-btn mono-btn"
+              type="button"
+              aria-label="切换语言 / Switch language"
+              title="切换语言 [L]"
+            >
+              <span class="lang-zh">中</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
+            </button>
+
+            <button
+              id="themeToggle"
+              class="icon-btn"
+              type="button"
+              aria-label="切换主题 / Toggle theme"
+              title="切换深浅色主题 [T]"
+            >
+              <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6" />
+                <path
+                  d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path
+                  d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <a
+              class="icon-btn"
+              href="https://github.com/YUZKxAI"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub YUZKxAI"
+              title="github.com/YUZKxAI"
+            >
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.35c-2.23.48-2.7-1.08-2.7-1.08-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.27.83 2.15 0 3.08-1.88 3.76-3.66 3.96.29.25.54.73.54 1.48v2.2c0 .21.14.46.55.38A8 8 0 0 0 10 2Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Section 1: First Viewport Hero Thesis -->
+      <section id="top" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="heroTitle">
+              把复杂性收进系统，<br />把确定性交还给用户。
+            </h1>
+
+            <p class="hero-lead" data-i18n="heroLead">
+              余泽楷（YU ZEKAI）的独立 AI 实验室。专注构建 AI 原生工具、智能体基础设施与精密仪器级的交互界面。
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">
+                <span data-i18n="ctaProjects">浏览项目矩阵</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/YUZKxAI"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="ctaGithub">GitHub 组织</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 11L11 5M6 5h5v5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-telemetry">
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>YUZK.AI</span>
+              </span>
+              <span class="telemetry-sep" aria-hidden="true">·</span>
+              <span class="telemetry-text" data-i18n="heroQuote">Intelligence, instrumented.</span>
+              <span class="telemetry-sep hide-sm" aria-hidden="true">·</span>
+              <span class="telemetry-kbd hide-sm"><kbd>T</kbd> <span data-i18n="kbdTheme">主题</span></span>
+              <span class="telemetry-kbd hide-sm"><kbd>L</kbd> <span data-i18n="kbdLang">语言</span></span>
+            </div>
+          </div>
+
+          <!-- Signature Interactive Artifact: Koi Optical Stage -->
+          <div class="stage-panel" data-stage-mode="standard">
+            <div class="stage-topbar">
+              <span class="stage-spec">VIEWBOX 512×512 · G2</span>
+              <span class="stage-coords" id="stageCoords">X:256 Y:256</span>
+            </div>
+
+            <div class="stage-canvas" id="stageCanvas">
+              <div class="stage-mode-standard" id="stageDisplay">
+                <svg
+                  class="stage-koi-svg"
+                  viewBox="0 0 512 512"
+                  fill="none"
+                  shape-rendering="geometricPrecision"
+                  aria-label="YUZK.AI 跃泽锦鲤品牌主标"
+                >
+                  <!-- Blueprint geometric construction overlay (visible in blueprint mode) -->
+                  <g class="blueprint-layer" aria-hidden="true">
+                    <rect
+                      x="84"
+                      y="84"
+                      width="344"
+                      height="344"
+                      rx="24"
+                      fill="none"
+                      stroke="var(--border-strong)"
+                      stroke-width="1.5"
+                      stroke-dasharray="8 8"
+                    />
+                    <circle
+                      cx="256"
+                      cy="256"
+                      r="172"
+                      fill="none"
+                      stroke="var(--border-strong)"
+                      stroke-width="1.5"
+                      stroke-dasharray="6 6"
+                    />
+                    <line x1="256" y1="24" x2="256" y2="488" stroke="var(--border-subtle)" stroke-width="1.5" />
+                    <line x1="24" y1="256" x2="488" y2="256" stroke="var(--border-subtle)" stroke-width="1.5" />
+                    <circle
+                      cx="323"
+                      cy="256"
+                      r="58"
+                      fill="none"
+                      stroke="var(--accent-signal)"
+                      stroke-opacity="0.55"
+                      stroke-width="1.5"
+                      stroke-dasharray="4 4"
+                    />
+                  </g>
+
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+                    fill="currentColor"
+                  />
+                  <circle cx="323" cy="256" r="40" fill="var(--accent-signal)" />
+                </svg>
+              </div>
+
+              <div class="stage-mode-optical" id="stageOptical" hidden>
+                <div class="optical-row">
+                  <div class="optical-meta">
+                    <span class="optical-size">64PX</span>
+                    <span class="optical-desc" data-i18n="opt64">Display 主标</span>
+                  </div>
+                  <div class="optical-tile">
+                    <svg viewBox="0 0 512 512" width="48" height="48" fill="none" aria-hidden="true">
+                      <rect width="512" height="512" rx="112" fill="var(--surface-tile)" />
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+                        fill="var(--ink-tile)"
+                      />
+                      <circle cx="323" cy="256" r="40" fill="var(--accent-signal)" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="optical-row">
+                  <div class="optical-meta">
+                    <span class="optical-size">32PX</span>
+                    <span class="optical-desc" data-i18n="opt32">Retina 视效补偿</span>
+                  </div>
+                  <div class="optical-tile">
+                    <svg viewBox="0 0 512 512" width="32" height="32" fill="none" aria-hidden="true">
+                      <rect width="512" height="512" rx="112" fill="var(--surface-tile)" />
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M 404 154 C 374 100, 308 78, 244 90 C 156 108, 100 176, 98 260 C 96 346, 154 414, 246 430 C 274 435, 300 434, 324 425 C 298 408, 288 390, 292 374 C 322 390, 358 386, 386 365 C 346 362, 314 350, 286 330 C 262 314, 224 314, 206 280 C 188 244, 198 198, 234 174 C 270 150, 322 158, 356 192 C 380 186, 396 172, 404 154 Z M 337 121 A 18 18 0 1 0 337 157 A 18 18 0 1 0 337 121 Z"
+                        fill="var(--ink-tile)"
+                      />
+                      <circle cx="328" cy="256" r="48" fill="var(--accent-signal)" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="optical-row">
+                  <div class="optical-meta">
+                    <span class="optical-size">16PX</span>
+                    <span class="optical-desc" data-i18n="opt16">标签页原尺寸</span>
+                  </div>
+                  <div class="optical-tile">
+                    <svg viewBox="0 0 512 512" width="16" height="16" fill="none" aria-hidden="true">
+                      <rect width="512" height="512" rx="112" fill="var(--surface-tile)" />
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M 404 154 C 374 100, 308 78, 244 90 C 156 108, 100 176, 98 260 C 96 346, 154 414, 246 430 C 274 435, 300 434, 324 425 C 298 408, 288 390, 292 374 C 322 390, 358 386, 386 365 C 346 362, 314 350, 286 330 C 262 314, 224 314, 206 280 C 188 244, 198 198, 234 174 C 270 150, 322 158, 356 192 C 380 186, 396 172, 404 154 Z M 337 121 A 18 18 0 1 0 337 157 A 18 18 0 1 0 337 121 Z"
+                        fill="var(--ink-tile)"
+                      />
+                      <circle cx="328" cy="256" r="48" fill="var(--accent-signal)" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-controls" role="tablist" aria-label="视图模式 / Inspection Mode">
+              <button class="stage-tab is-active" type="button" role="tab" aria-selected="true" data-mode="standard">
+                <span data-i18n="modeStandard">标准</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" aria-selected="false" data-mode="blueprint">
+                <span data-i18n="modeBlueprint">蓝图网格</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" aria-selected="false" data-mode="optical">
+                <span data-i18n="modeOptical">16px 补偿</span>
+              </button>
+            </div>
+
+            <div class="stage-footer">
+              <div class="stage-cell">
+                <span class="cell-label">SYSTEM</span>
+                <span class="cell-value">v2.5.0</span>
+              </div>
+              <div class="stage-cell">
+                <span class="cell-label">EMBLEM</span>
+                <span class="cell-value">KOI 512</span>
+              </div>
+              <div class="stage-cell">
+                <span class="cell-label">ZONE</span>
+                <span class="cell-value">UTC+8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Projects & Open Source Matrix -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" data-i18n="projectsTitle">产品与开源项目</h2>
+              <p class="section-sub" data-i18n="projectsSub">
+                围绕确定性交互、设计基础设施与智能体工程构建的开源与实验项目。
+              </p>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="项目状态筛选">
+              <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+                <span data-i18n="filterAll">全部</span>
+                <span class="filter-count">4</span>
+              </button>
+              <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="shipped">
+                <span data-i18n="filterShipped">已发布</span>
+                <span class="filter-count">2</span>
+              </button>
+              <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="lab">
+                <span data-i18n="filterLab">实验室在研</span>
+                <span class="filter-count">2</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="matrix-grid" id="projectsGrid">
+            <article class="matrix-cell" data-status="shipped">
+              <div class="cell-top">
+                <span class="cell-status status-shipped">
+                  <span class="status-indicator" aria-hidden="true"></span>
+                  <span data-i18n="statusShipped1">已发布 · v2.4.0</span>
+                </span>
+                <a
+                  class="cell-link"
+                  href="https://github.com/YUZKxAI/design-system"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="viewRepo">仓库</span>
+                  <svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 10L10 4M5 4h5v5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <h3 class="cell-title">YUZK.AI Design System</h3>
+              <p class="cell-desc" data-i18n="proj1Desc">
+                完整的 UI/UX 基础架构、语义化 CSS 变量令牌、39 个组件契约、键盘交互与 AI 原生界面模式规范。
+              </p>
+              <div class="cell-tags">
+                <span>CSS Tokens</span>
+                <span>MASTER.md</span>
+                <span>A11Y / OKLab</span>
+              </div>
+            </article>
+
+            <article class="matrix-cell" data-status="shipped">
+              <div class="cell-top">
+                <span class="cell-status status-shipped">
+                  <span class="status-indicator" aria-hidden="true"></span>
+                  <span data-i18n="statusShipped2">已发布 · v1.0.0</span>
+                </span>
+                <a
+                  class="cell-link"
+                  href="https://github.com/YUZKxAI/brand-kit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="viewRepo">仓库</span>
+                  <svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 10L10 4M5 4h5v5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <h3 class="cell-title">YUZK.AI Brand Kit</h3>
+              <p class="cell-desc" data-i18n="proj2Desc">
+                「跃泽锦鲤」512×512 G2 连续曲线矢量主标、11 份全极性真透明 SVG、16px 小尺寸补偿专版与全套站点位图。
+              </p>
+              <div class="cell-tags">
+                <span>SVG Masters</span>
+                <span>Optical 16px</span>
+                <span>OG / ICO</span>
+              </div>
+            </article>
+
+            <article class="matrix-cell" data-status="lab">
+              <div class="cell-top">
+                <span class="cell-status status-lab">
+                  <span class="status-indicator" aria-hidden="true"></span>
+                  <span data-i18n="statusLab1">实验室在研 · 架构验证</span>
+                </span>
+                <a class="cell-link" href="https://github.com/YUZKxAI" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="followOrg">关注组织</span>
+                  <svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 10L10 4M5 4h5v5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <h3 class="cell-title">Agent Workbench</h3>
+              <p class="cell-desc" data-i18n="proj3Desc">
+                面向多智能体协作的可观测执行台：把推理过程、工具调用边界与人工确认节点收进清晰的键盘流工作区。
+              </p>
+              <div class="cell-tags">
+                <span>Multi-Agent</span>
+                <span>Observability</span>
+                <span>In Progress</span>
+              </div>
+            </article>
+
+            <article class="matrix-cell" data-status="lab">
+              <div class="cell-top">
+                <span class="cell-status status-lab">
+                  <span class="status-indicator" aria-hidden="true"></span>
+                  <span data-i18n="statusLab2">实验室在研 · 内部工具</span>
+                </span>
+                <a class="cell-link" href="https://github.com/YUZKxAI" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="followOrg">关注组织</span>
+                  <svg viewBox="0 0 14 14" width="12" height="12" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 10L10 4M5 4h5v5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <h3 class="cell-title">Deterministic Eval Harness</h3>
+              <p class="cell-desc" data-i18n="proj4Desc">
+                轻量级提示词与 Agent 回归评测框架：对比模型版本间的行为漂移、延迟分布与结构化输出稳定性。
+              </p>
+              <div class="cell-tags">
+                <span>Eval Suite</span>
+                <span>Regression</span>
+                <span>In Progress</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Contact & Social Index -->
+      <section id="contact" class="section">
+        <div class="container contact-grid">
+          <div class="contact-intro">
+            <h2 class="section-title" data-i18n="contactTitle">联系与协作</h2>
+            <p class="section-sub" data-i18n="contactSub">
+              余泽楷（Yu Zekai）— 欢迎围绕 AI 产品工程、智能体交互设计或开源协作来信交流。
+            </p>
+          </div>
+
+          <div class="contact-table">
+            <div class="contact-row">
+              <span class="contact-key">EMAIL</span>
+              <div class="contact-val-group">
+                <a class="contact-val" href="mailto:dev@yuzk.ai">dev@yuzk.ai</a>
+                <button class="copy-btn" id="copyEmailBtn" type="button" data-email="dev@yuzk.ai">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                    <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                    <path
+                      d="M3 10.5V4a1 1 0 0 1 1-1h6.5"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span id="copyEmailLabel" data-i18n="copyBtn">复制</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-key">GITHUB ORG</span>
+              <a
+                class="contact-val"
+                href="https://github.com/YUZKxAI"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                github.com/YUZKxAI
+              </a>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-key">DOMAIN</span>
+              <span class="contact-val contact-static">yuzk.ai · UTC+8</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <svg viewBox="0 0 512 512" width="18" height="18" fill="none" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+              fill="currentColor"
+            />
+            <circle cx="323" cy="256" r="40" fill="currentColor" />
+          </svg>
+          <span>© 2026 YUZK.AI · 余泽楷</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://github.com/YUZKxAI/design-system" target="_blank" rel="noopener noreferrer">Design System</a>
+          <a href="https://github.com/YUZKxAI/brand-kit" target="_blank" rel="noopener noreferrer">Brand Kit</a>
+          <a href="#top" data-i18n="backTop">顶部 ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
   </body>
 </html>
