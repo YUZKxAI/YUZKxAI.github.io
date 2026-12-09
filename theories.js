@@ -11,26 +11,36 @@
       navTheories: '理论集',
       navContact: '联系',
       pageTitle: 'AI 理论集',
-      pageSubtitle:
-        '沉淀真正影响模型能力与工程实践的 AI 核心理论。每篇均包含理论简介、作用域与核心作用、机制拆解，以及可核验的论文原文、作者与开源仓库引用。',
+      pageSubtitle: '按论文原文、作用域与工程实践梳理的 AI 核心理论笔记，点击任意篇目进入整页阅读。',
       allDomain: '全部',
+      sortSeries: '专题顺序 01→08',
       sortDesc: '年份新→旧',
       sortAsc: '年份旧→新',
-      searchPlaceholder: '搜索理论、作者或关键词… [/]',
-      searchAria: '搜索理论、作者、作用域或关键词',
+      searchPlaceholder: '搜索… [/]',
+      searchAria: '搜索理论、作者或关键词',
+      bannerTitle: '专题 · Agent 编排系统（8 篇体系化阅读路线）',
+      bannerDesc:
+        '执行原语 → 反思纠偏 → DAG 并行规划 → 工作流选型 → 状态图编排 → 多代理交接 → MCP 协议 → 12-Factor 生产可控边界。',
+      enterTopicBtn: '进入专题 →',
+      dossierTitle: 'Agent 编排系统专题（01 → 08）',
+      dossierDesc:
+        '面向工程落地与生产可控性的完整阅读路线：从 ReAct 行动循环与自我反思出发，经并发 DAG 规划、Anthropic 五大工作流原语、LangGraph 状态图与多代理上下文隔离，收敛至 MCP 工具协议与 12-Factor 生产原则。',
       emptyTitle: '没有找到匹配的 AI 理论条目',
       emptyDesc: '试试切换研究领域或清空搜索关键词。',
       resetFilters: '重置筛选',
       showingPrefix: '共收录',
-      showingMid: '篇 · 当前显示',
+      showingMid: '篇 · 显示',
       showingUnit: '篇',
       scopeLabel: '作用域',
       impactLabel: '核心作用',
-      refHeading: '原文 / 网址 / 作者 / 仓库引用',
       paperLink: '原文 ↗',
       siteLink: '网址 ↗',
       repoLink: '仓库 ↗',
       readMore: '阅读全文 →',
+      backToCatalog: '返回理论集',
+      backToTopic: '返回 Agent 编排专题',
+      jumpRefs: '引用与原文 ↓',
+      refHeading: '原文 / 网址 / 作者 / 仓库引用',
       refAuthors: '作者 / 机构',
       refPaper: '论文 / 原文',
       refSite: '官方网址',
@@ -38,10 +48,12 @@
       copyMd: '复制 Markdown 引用',
       copyBib: '复制 BibTeX',
       copied: '已复制',
-      prevBtn: '← 上一篇',
-      nextBtn: '下一篇 →',
+      prevLabel: '← 上一篇',
+      nextLabel: '下一篇 →',
+      noneLabel: '已是首篇',
+      noneNextLabel: '已是末篇',
       footerHome: '主页',
-      footerNote: '理论卡片 · 作用域 · 原始引用档案',
+      footerNote: 'AI 核心理论 · 作用域 · 原始引用',
       minRead: '分钟阅读',
     },
     en: {
@@ -51,12 +63,20 @@
       navContact: 'Contact',
       pageTitle: 'AI Theory Anthology',
       pageSubtitle:
-        'Foundational AI papers and engineering paradigms — pairing concise summaries with production scope, practical impact, and verified citations.',
+        'Long-form notes on foundational AI papers and engineering paradigms — click any entry for distraction-free reading.',
       allDomain: 'All',
+      sortSeries: 'Track Order 01→08',
       sortDesc: 'Newest First',
       sortAsc: 'Oldest First',
-      searchPlaceholder: 'Search theories, authors, or keywords… [/]',
-      searchAria: 'Search theories, authors, scope, or keywords',
+      searchPlaceholder: 'Search… [/]',
+      searchAria: 'Search theories, authors, or keywords',
+      bannerTitle: 'Series · Agent Orchestration Systems (8-Part Reading Track)',
+      bannerDesc:
+        'Execution Loop → Self-Reflection → DAG Parallelism → Workflow Patterns → Stateful Graphs → Multi-Agent Handoffs → MCP Protocol → 12-Factor Control.',
+      enterTopicBtn: 'Open Track →',
+      dossierTitle: 'Agent Orchestration Series (01 → 08)',
+      dossierDesc:
+        'A structured engineering progression from ReAct execution loops and verbal self-reflection to DAG parallelism, composable workflows, durable cyclic state graphs, multi-agent isolation, MCP integration, and 12-Factor production reliability.',
       emptyTitle: 'No matching AI theory entries',
       emptyDesc: 'Try switching domains or clearing your search query.',
       resetFilters: 'Reset filters',
@@ -65,11 +85,14 @@
       showingUnit: 'essays',
       scopeLabel: 'Scope',
       impactLabel: 'Impact',
-      refHeading: 'Paper / Website / Authors / Repository',
       paperLink: 'Paper ↗',
       siteLink: 'Site ↗',
       repoLink: 'Repo ↗',
       readMore: 'Read Essay →',
+      backToCatalog: 'Back to Anthology',
+      backToTopic: 'Back to Orchestration Track',
+      jumpRefs: 'Citations & Links ↓',
+      refHeading: 'Paper / Website / Authors / Repository',
       refAuthors: 'Authors / Org',
       refPaper: 'Original Paper',
       refSite: 'Website',
@@ -77,10 +100,12 @@
       copyMd: 'Copy Markdown Cite',
       copyBib: 'Copy BibTeX',
       copied: 'Copied',
-      prevBtn: '← Previous',
-      nextBtn: 'Next →',
+      prevLabel: '← Previous',
+      nextLabel: 'Next →',
+      noneLabel: 'First essay',
+      noneNextLabel: 'Last essay',
       footerHome: 'Home',
-      footerNote: 'Theory Cards · Scope · Canonical Citations',
+      footerNote: 'AI Theory · Scope · Canonical Citations',
       minRead: 'min read',
     },
   };
@@ -91,7 +116,7 @@
     domain: 'all',
     sort: 'desc',
     query: '',
-    openId: '',
+    entryId: '',
     copyTimers: {},
   };
 
@@ -100,36 +125,43 @@
     themeMeta: document.querySelector('meta[name="theme-color"]'),
     langToggle: document.getElementById('langToggle'),
     themeToggle: document.getElementById('themeToggle'),
+    catalogView: document.getElementById('catalogView'),
+    articleView: document.getElementById('articleView'),
     domainTabs: document.getElementById('domainTabs'),
     sortToggle: document.getElementById('sortToggle'),
     sortLabel: document.getElementById('sortLabel'),
     searchInput: document.getElementById('searchInput'),
     searchClear: document.getElementById('searchClear'),
+    topicBanner: document.getElementById('topicBanner'),
+    enterTopicBtn: document.getElementById('enterTopicBtn'),
+    topicDossier: document.getElementById('topicDossier'),
     catalogStatus: document.getElementById('catalogStatus'),
-    theoryGrid: document.getElementById('theoryGrid'),
+    postList: document.getElementById('postList'),
     emptyState: document.getElementById('emptyState'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
-    drawerBackdrop: document.getElementById('drawerBackdrop'),
-    readerDrawer: document.getElementById('readerDrawer'),
-    drawerClose: document.getElementById('drawerClose'),
-    drawerScroll: document.getElementById('drawerScroll'),
-    drawerDomain: document.getElementById('drawerDomain'),
-    drawerYear: document.getElementById('drawerYear'),
-    drawerReadTime: document.getElementById('drawerReadTime'),
-    drawerTitle: document.getElementById('drawerTitle'),
-    drawerAltTitle: document.getElementById('drawerAltTitle'),
-    drawerAuthors: document.getElementById('drawerAuthors'),
-    drawerScope: document.getElementById('drawerScope'),
-    drawerImpact: document.getElementById('drawerImpact'),
+    backToCatalogBtn: document.getElementById('backToCatalogBtn'),
+    backToCatalogText: document.querySelector('#backToCatalogBtn [data-i18n]'),
+    articleReadTime: document.getElementById('articleReadTime'),
+    articleDomain: document.getElementById('articleDomain'),
+    articleStage: document.getElementById('articleStage'),
+    articlePublished: document.getElementById('articlePublished'),
+    articleOrg: document.getElementById('articleOrg'),
+    articleTitle: document.getElementById('articleTitle'),
+    articleAltTitle: document.getElementById('articleAltTitle'),
+    articleAuthors: document.getElementById('articleAuthors'),
+    articleScope: document.getElementById('articleScope'),
+    articleImpact: document.getElementById('articleImpact'),
+    articleProse: document.getElementById('articleProse'),
     copyMdBtn: document.getElementById('copyMdBtn'),
     copyMdLabel: document.getElementById('copyMdLabel'),
     copyBibBtn: document.getElementById('copyBibBtn'),
     copyBibLabel: document.getElementById('copyBibLabel'),
-    drawerRefs: document.getElementById('drawerRefs'),
-    drawerEssay: document.getElementById('drawerEssay'),
-    drawerTags: document.getElementById('drawerTags'),
+    articleRefs: document.getElementById('articleRefs'),
+    articleTags: document.getElementById('articleTags'),
     prevEntryBtn: document.getElementById('prevEntryBtn'),
     nextEntryBtn: document.getElementById('nextEntryBtn'),
+    prevEntryTitle: document.getElementById('prevEntryTitle'),
+    nextEntryTitle: document.getElementById('nextEntryTitle'),
     scrollProgress: document.getElementById('scrollProgress'),
   };
 
@@ -152,29 +184,43 @@
 
     state.theme = qTheme === 'light' || qTheme === 'dark' ? qTheme : storedTheme === 'light' ? 'light' : 'dark';
     state.lang = qLang === 'en' || qLang === 'zh' ? qLang : storedLang === 'en' ? 'en' : 'zh';
-    if (qSort === 'asc' || qSort === 'desc') state.sort = qSort;
+
     if (qDomain && (qDomain === 'all' || meta.domains.some((d) => d.id === qDomain))) {
       state.domain = qDomain;
+    } else {
+      state.domain = 'all';
     }
-    if (qEntry && rawEntries.some((e) => e.id === qEntry)) {
-      state.openId = qEntry;
+
+    if (qSort === 'asc' || qSort === 'desc' || (qSort === 'series' && state.domain === 'agents')) {
+      state.sort = qSort;
+    } else {
+      state.sort = state.domain === 'agents' ? 'series' : 'desc';
     }
+
+    state.entryId = qEntry && rawEntries.some((e) => e.id === qEntry) ? qEntry : '';
   }
 
-  function syncUrlState() {
+  function syncUrlState(pushHistory = false) {
     try {
       const params = new URLSearchParams(window.location.search);
       params.set('theme', state.theme);
       params.set('lang', state.lang);
       if (state.domain !== 'all') params.set('domain', state.domain);
       else params.delete('domain');
-      if (state.sort !== 'desc') params.set('sort', state.sort);
+
+      const defaultSort = state.domain === 'agents' ? 'series' : 'desc';
+      if (state.sort !== defaultSort) params.set('sort', state.sort);
       else params.delete('sort');
-      if (state.openId) params.set('entry', state.openId);
+
+      if (state.entryId) params.set('entry', state.entryId);
       else params.delete('entry');
       const qs = params.toString();
       const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-      window.history.replaceState(null, '', nextUrl);
+      if (pushHistory) {
+        window.history.pushState({ entryId: state.entryId }, '', nextUrl);
+      } else {
+        window.history.replaceState({ entryId: state.entryId }, '', nextUrl);
+      }
     } catch {
       // ignore
     }
@@ -191,23 +237,6 @@
     } catch {
       // ignore
     }
-  }
-
-  function applyStaticCopy() {
-    const dict = I18N[state.lang];
-    dom.html.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = dict.docTitle;
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    dom.sortLabel.textContent = state.sort === 'desc' ? dict.sortDesc : dict.sortAsc;
-    dom.searchInput.placeholder = dict.searchPlaceholder;
-    dom.searchInput.setAttribute('aria-label', dict.searchAria);
-    if (!dom.copyMdBtn.classList.contains('is-copied')) dom.copyMdLabel.textContent = dict.copyMd;
-    if (!dom.copyBibBtn.classList.contains('is-copied')) dom.copyBibLabel.textContent = dict.copyBib;
-    dom.prevEntryBtn.textContent = dict.prevBtn;
-    dom.nextEntryBtn.textContent = dict.nextBtn;
   }
 
   function getFilteredEntries() {
@@ -227,6 +256,8 @@
         entry.scope_en,
         entry.impact_zh,
         entry.impact_en,
+        entry.series_stage_zh || '',
+        entry.series_stage_en || '',
         entry.paper_title,
         entry.tags.join(' '),
         entry.body_markdown,
@@ -237,14 +268,71 @@
     });
 
     list.sort((a, b) => {
-      const cmpYear = state.sort === 'desc' ? b.year - a.year : a.year - b.year;
+      if (state.sort === 'series' && state.domain === 'agents') {
+        const oa = a.series_order ?? 999;
+        const ob = b.series_order ?? 999;
+        if (oa !== ob) return oa - ob;
+      }
+      const cmpYear = state.sort === 'asc' ? a.year - b.year : b.year - a.year;
       if (cmpYear !== 0) return cmpYear;
-      return state.sort === 'desc'
-        ? b.published.localeCompare(a.published)
-        : a.published.localeCompare(b.published);
+      return state.sort === 'asc'
+        ? a.published.localeCompare(b.published)
+        : b.published.localeCompare(a.published);
     });
 
     return list;
+  }
+
+  function formatStageBadge(entry) {
+    if (entry.series_order == null) return '';
+    const num = String(entry.series_order).padStart(2, '0');
+    const stage = state.lang === 'zh' ? entry.series_stage_zh : entry.series_stage_en;
+    return stage ? `#${num} · ${stage}` : `#${num}`;
+  }
+
+  function applyStaticCopy() {
+    const dict = I18N[state.lang];
+    dom.html.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    const currentEntry = state.entryId ? rawEntries.find((e) => e.id === state.entryId) : null;
+    if (currentEntry) {
+      const t = state.lang === 'zh' ? currentEntry.title_zh : currentEntry.title_en;
+      document.title = `${t} — YUZK.AI`;
+    } else if (state.domain === 'agents') {
+      document.title = `${dict.dossierTitle} — YUZK.AI`;
+    } else {
+      document.title = dict.docTitle;
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    if (dom.backToCatalogText) {
+      dom.backToCatalogText.textContent = state.domain === 'agents' ? dict.backToTopic : dict.backToCatalog;
+    }
+
+    if (state.sort === 'series' && state.domain === 'agents') {
+      dom.sortLabel.textContent = dict.sortSeries;
+    } else {
+      dom.sortLabel.textContent = state.sort === 'asc' ? dict.sortAsc : dict.sortDesc;
+    }
+
+    dom.searchInput.placeholder = dict.searchPlaceholder;
+    dom.searchInput.setAttribute('aria-label', dict.searchAria);
+    if (!dom.copyMdBtn.classList.contains('is-copied')) dom.copyMdLabel.textContent = dict.copyMd;
+    if (!dom.copyBibBtn.classList.contains('is-copied')) dom.copyBibLabel.textContent = dict.copyBib;
+  }
+
+  function selectDomain(domainId, pushHistory = false) {
+    state.domain = domainId;
+    if (domainId === 'agents') {
+      state.sort = 'series';
+    } else if (state.sort === 'series') {
+      state.sort = 'desc';
+    }
+    renderAll();
+    syncUrlState(pushHistory);
   }
 
   function renderDomainTabs() {
@@ -273,18 +361,14 @@
       cnt.textContent = String(item.count);
       btn.append(lbl, cnt);
 
-      btn.addEventListener('click', () => {
-        state.domain = item.id;
-        renderCatalog();
-        syncUrlState();
-      });
+      btn.addEventListener('click', () => selectDomain(item.id, false));
       dom.domainTabs.appendChild(btn);
     });
   }
 
-  function createExtLink(href, label) {
+  function createPostExtLink(href, label) {
     const a = document.createElement('a');
-    a.className = 'ext-pill';
+    a.className = 'post-ext-link';
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -296,9 +380,13 @@
   function renderCatalog() {
     const dict = I18N[state.lang];
     const filtered = getFilteredEntries();
+    const hasQuery = Boolean(state.query.trim());
+
+    dom.topicBanner.hidden = state.domain !== 'all' || hasQuery;
+    dom.topicDossier.hidden = state.domain !== 'agents' || hasQuery;
 
     dom.catalogStatus.textContent = `${dict.showingPrefix} ${rawEntries.length} ${dict.showingMid} ${filtered.length} ${dict.showingUnit}`;
-    dom.theoryGrid.innerHTML = '';
+    dom.postList.innerHTML = '';
 
     if (filtered.length === 0) {
       dom.emptyState.hidden = false;
@@ -307,91 +395,84 @@
     dom.emptyState.hidden = true;
 
     filtered.forEach((entry) => {
-      const card = document.createElement('article');
-      card.className = `theory-card${state.openId === entry.id ? ' is-open' : ''}`;
-      card.tabIndex = 0;
+      const item = document.createElement('article');
+      item.className = 'post-item';
+      item.tabIndex = 0;
 
-      const bodyWrap = document.createElement('div');
+      const metaLine = document.createElement('div');
+      metaLine.className = 'post-meta';
 
-      const top = document.createElement('div');
-      top.className = 'theory-card-top';
+      const stageBadge = formatStageBadge(entry);
+      if (stageBadge) {
+        const st = document.createElement('span');
+        st.className = 'post-stage';
+        st.textContent = stageBadge;
+        metaLine.appendChild(st);
+      }
+
+      const yr = document.createElement('span');
+      yr.textContent = String(entry.year);
+      const d1 = document.createElement('span');
+      d1.textContent = '·';
       const domainSpan = document.createElement('span');
-      domainSpan.className = 'card-domain';
+      domainSpan.className = 'post-domain';
       domainSpan.textContent = state.lang === 'zh' ? entry.domain_zh : entry.domain_en;
-      const yearSpan = document.createElement('span');
-      yearSpan.className = 'card-year-meta';
-      yearSpan.textContent = `${entry.year} · ${entry.read_minutes} ${dict.minRead}`;
-      top.append(domainSpan, yearSpan);
+      const d2 = document.createElement('span');
+      d2.textContent = '·';
+      const orgSpan = document.createElement('span');
+      orgSpan.textContent = entry.org;
+      const d3 = document.createElement('span');
+      d3.textContent = '·';
+      const readSpan = document.createElement('span');
+      readSpan.textContent = `${entry.read_minutes} ${dict.minRead}`;
+      metaLine.append(yr, d1, domainSpan, d2, orgSpan, d3, readSpan);
 
       const title = document.createElement('h2');
-      title.className = 'theory-card-title';
+      title.className = 'post-title';
       title.textContent = state.lang === 'zh' ? entry.title_zh : entry.title_en;
 
       const alt = document.createElement('p');
-      alt.className = 'theory-card-alt';
-      alt.textContent = state.lang === 'zh' ? entry.title_en : entry.title_zh;
-
-      const byline = document.createElement('p');
-      byline.className = 'theory-card-byline';
-      byline.textContent = `${entry.authors} · ${entry.org}`;
+      alt.className = 'post-alt-title';
+      alt.textContent = `${state.lang === 'zh' ? entry.title_en : entry.title_zh} · ${entry.authors}`;
 
       const summary = document.createElement('p');
-      summary.className = 'theory-card-summary';
+      summary.className = 'post-summary';
       summary.textContent = state.lang === 'zh' ? entry.summary_zh : entry.summary_en;
 
-      const scopeBox = document.createElement('div');
-      scopeBox.className = 'theory-card-scope';
-
-      const scopeRow = document.createElement('div');
-      scopeRow.className = 'mini-scope-line';
-      const sk = document.createElement('span');
-      sk.className = 'mini-scope-key';
-      sk.textContent = dict.scopeLabel;
-      const sv = document.createElement('span');
-      sv.className = 'mini-scope-val';
-      sv.textContent = state.lang === 'zh' ? entry.scope_zh : entry.scope_en;
-      scopeRow.append(sk, sv);
-
-      const impactRow = document.createElement('div');
-      impactRow.className = 'mini-scope-line';
-      const ik = document.createElement('span');
-      ik.className = 'mini-scope-key';
-      ik.textContent = dict.impactLabel;
-      const iv = document.createElement('span');
-      iv.className = 'mini-scope-val';
-      iv.textContent = state.lang === 'zh' ? entry.impact_zh : entry.impact_en;
-      impactRow.append(ik, iv);
-
-      scopeBox.append(scopeRow, impactRow);
-      bodyWrap.append(top, title, alt, byline, summary, scopeBox);
-
       const foot = document.createElement('div');
-      foot.className = 'theory-card-foot';
+      foot.className = 'post-foot';
+
+      const scope = document.createElement('p');
+      scope.className = 'post-scope';
+      const scopeTag = document.createElement('span');
+      scopeTag.className = 'post-scope-tag';
+      scopeTag.textContent = `${dict.scopeLabel}:`;
+      scope.append(scopeTag, document.createTextNode(state.lang === 'zh' ? entry.scope_zh : entry.scope_en));
 
       const links = document.createElement('div');
-      links.className = 'card-links';
-      if (entry.paper_url) links.appendChild(createExtLink(entry.paper_url, dict.paperLink));
+      links.className = 'post-links';
+      if (entry.paper_url) links.appendChild(createPostExtLink(entry.paper_url, dict.paperLink));
       if (entry.website_url && entry.website_url !== entry.paper_url) {
-        links.appendChild(createExtLink(entry.website_url, dict.siteLink));
+        links.appendChild(createPostExtLink(entry.website_url, dict.siteLink));
       }
-      if (entry.repo_url) links.appendChild(createExtLink(entry.repo_url, dict.repoLink));
+      if (entry.repo_url) links.appendChild(createPostExtLink(entry.repo_url, dict.repoLink));
+      const readCta = document.createElement('span');
+      readCta.className = 'post-read-cta';
+      readCta.textContent = dict.readMore;
+      links.appendChild(readCta);
 
-      const readBtn = document.createElement('button');
-      readBtn.type = 'button';
-      readBtn.className = 'read-more-btn';
-      readBtn.textContent = dict.readMore;
-      foot.append(links, readBtn);
+      foot.append(scope, links);
+      item.append(metaLine, title, alt, summary, foot);
 
-      card.append(bodyWrap, foot);
-      card.addEventListener('click', () => openDrawer(entry.id));
-      card.addEventListener('keydown', (e) => {
+      item.addEventListener('click', () => openArticle(entry.id, true));
+      item.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openDrawer(entry.id);
+          openArticle(entry.id, true);
         }
       });
 
-      dom.theoryGrid.appendChild(card);
+      dom.postList.appendChild(item);
     });
   }
 
@@ -487,28 +568,42 @@
     const dd = document.createElement('dd');
     dd.appendChild(contentNode);
     row.append(dt, dd);
-    dom.drawerRefs.appendChild(row);
+    dom.articleRefs.appendChild(row);
   }
 
-  function renderDrawerContent() {
-    if (!state.openId) return;
-    const entry = rawEntries.find((e) => e.id === state.openId);
-    if (!entry) {
-      closeDrawer();
-      return;
+  function renderArticle(entry) {
+    const dict = I18N[state.lang];
+    dom.articleReadTime.textContent = `${entry.read_minutes} ${dict.minRead}`;
+    dom.articleDomain.textContent = state.lang === 'zh' ? entry.domain_zh : entry.domain_en;
+
+    const stageBadge = formatStageBadge(entry);
+    if (stageBadge) {
+      dom.articleStage.hidden = false;
+      dom.articleStage.textContent = stageBadge;
+    } else {
+      dom.articleStage.hidden = true;
     }
 
-    const dict = I18N[state.lang];
-    dom.drawerDomain.textContent = state.lang === 'zh' ? entry.domain_zh : entry.domain_en;
-    dom.drawerYear.textContent = entry.published;
-    dom.drawerReadTime.textContent = `${entry.read_minutes} ${dict.minRead}`;
-    dom.drawerTitle.textContent = state.lang === 'zh' ? entry.title_zh : entry.title_en;
-    dom.drawerAltTitle.textContent = state.lang === 'zh' ? entry.title_en : entry.title_zh;
-    dom.drawerAuthors.textContent = `${entry.authors} · ${entry.org}`;
-    dom.drawerScope.textContent = state.lang === 'zh' ? entry.scope_zh : entry.scope_en;
-    dom.drawerImpact.textContent = state.lang === 'zh' ? entry.impact_zh : entry.impact_en;
+    dom.articlePublished.textContent = entry.published;
+    dom.articleOrg.textContent = entry.org;
+    dom.articleTitle.textContent = state.lang === 'zh' ? entry.title_zh : entry.title_en;
+    dom.articleAltTitle.textContent = state.lang === 'zh' ? entry.title_en : entry.title_zh;
+    dom.articleAuthors.textContent = entry.authors;
+    dom.articleScope.textContent = state.lang === 'zh' ? entry.scope_zh : entry.scope_en;
+    dom.articleImpact.textContent = state.lang === 'zh' ? entry.impact_zh : entry.impact_en;
 
-    dom.drawerRefs.innerHTML = '';
+    dom.articleProse.innerHTML = entry.sections
+      .map(
+        (sec) => `
+          <section class="prose-section">
+            <h2>${sec.heading}</h2>
+            <div class="prose-body">${renderEssayMarkdown(sec.content)}</div>
+          </section>
+        `
+      )
+      .join('');
+
+    dom.articleRefs.innerHTML = '';
     const authorSpan = document.createElement('span');
     authorSpan.textContent = `${entry.authors} (${entry.org})`;
     appendRefRow(dict.refAuthors, authorSpan);
@@ -543,18 +638,7 @@
       appendRefRow(dict.refRepo, a);
     }
 
-    dom.drawerEssay.innerHTML = entry.sections
-      .map(
-        (sec) => `
-          <section class="essay-section">
-            <h3>${sec.heading}</h3>
-            <div class="essay-content">${renderEssayMarkdown(sec.content)}</div>
-          </section>
-        `
-      )
-      .join('');
-
-    dom.drawerTags.innerHTML = '';
+    dom.articleTags.innerHTML = '';
     entry.tags.forEach((tag) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -564,37 +648,41 @@
         state.query = tag;
         dom.searchInput.value = tag;
         dom.searchClear.hidden = false;
-        closeDrawer();
-        renderAll();
+        showCatalog(true);
       });
-      dom.drawerTags.appendChild(btn);
+      dom.articleTags.appendChild(btn);
     });
 
     const filtered = getFilteredEntries();
     const idx = filtered.findIndex((e) => e.id === entry.id);
-    dom.prevEntryBtn.disabled = idx <= 0;
-    dom.nextEntryBtn.disabled = idx < 0 || idx >= filtered.length - 1;
+    const prev = idx > 0 ? filtered[idx - 1] : null;
+    const next = idx >= 0 && idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+    dom.prevEntryBtn.disabled = !prev;
+    dom.prevEntryTitle.textContent = prev
+      ? `${prev.series_order != null ? `#${String(prev.series_order).padStart(2, '0')} ` : ''}${state.lang === 'zh' ? prev.title_zh : prev.title_en}`
+      : dict.noneLabel;
+
+    dom.nextEntryBtn.disabled = !next;
+    dom.nextEntryTitle.textContent = next
+      ? `${next.series_order != null ? `#${String(next.series_order).padStart(2, '0')} ` : ''}${state.lang === 'zh' ? next.title_zh : next.title_en}`
+      : dict.noneNextLabel;
   }
 
-  function openDrawer(id) {
-    if (!rawEntries.some((e) => e.id === id)) return;
-    state.openId = id;
-    dom.drawerBackdrop.hidden = false;
-    dom.readerDrawer.hidden = false;
-    document.body.classList.add('drawer-open');
-    dom.drawerScroll.scrollTop = 0;
-    renderDrawerContent();
-    renderCatalog();
-    syncUrlState();
+  function openArticle(id, pushHistory = false) {
+    const entry = rawEntries.find((e) => e.id === id);
+    if (!entry) return;
+    state.entryId = id;
+    renderAll();
+    syncUrlState(pushHistory);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  function closeDrawer() {
-    state.openId = '';
-    dom.drawerBackdrop.hidden = true;
-    dom.readerDrawer.hidden = true;
-    document.body.classList.remove('drawer-open');
-    renderCatalog();
-    syncUrlState();
+  function showCatalog(pushHistory = false) {
+    state.entryId = '';
+    renderAll();
+    syncUrlState(pushHistory);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   async function copyText(text, btn, labelEl, idleKey) {
@@ -622,13 +710,16 @@
 
   function renderAll() {
     applyStaticCopy();
-    renderDomainTabs();
-    renderCatalog();
-    if (state.openId) {
-      dom.drawerBackdrop.hidden = false;
-      dom.readerDrawer.hidden = false;
-      document.body.classList.add('drawer-open');
-      renderDrawerContent();
+    const activeEntry = state.entryId ? rawEntries.find((e) => e.id === state.entryId) : null;
+    if (activeEntry) {
+      dom.catalogView.hidden = true;
+      dom.articleView.hidden = false;
+      renderArticle(activeEntry);
+    } else {
+      dom.catalogView.hidden = false;
+      dom.articleView.hidden = true;
+      renderDomainTabs();
+      renderCatalog();
     }
   }
 
@@ -641,18 +732,30 @@
         // ignore
       }
       renderAll();
-      syncUrlState();
+      syncUrlState(false);
     });
 
     dom.themeToggle.addEventListener('click', () => {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-      syncUrlState();
+      syncUrlState(false);
+    });
+
+    dom.enterTopicBtn.addEventListener('click', () => {
+      state.query = '';
+      dom.searchInput.value = '';
+      dom.searchClear.hidden = true;
+      selectDomain('agents', true);
     });
 
     dom.sortToggle.addEventListener('click', () => {
-      state.sort = state.sort === 'desc' ? 'asc' : 'desc';
+      if (state.domain === 'agents') {
+        const cycle = { series: 'desc', desc: 'asc', asc: 'series' };
+        state.sort = cycle[state.sort] || 'series';
+      } else {
+        state.sort = state.sort === 'desc' ? 'asc' : 'desc';
+      }
       renderAll();
-      syncUrlState();
+      syncUrlState(false);
     });
 
     dom.searchInput.addEventListener('input', (e) => {
@@ -671,36 +774,42 @@
 
     dom.resetFiltersBtn.addEventListener('click', () => {
       state.domain = 'all';
+      state.sort = 'desc';
       state.query = '';
       dom.searchInput.value = '';
       dom.searchClear.hidden = true;
       renderAll();
-      syncUrlState();
+      syncUrlState(false);
     });
 
-    dom.drawerBackdrop.addEventListener('click', closeDrawer);
-    dom.drawerClose.addEventListener('click', closeDrawer);
+    dom.backToCatalogBtn.addEventListener('click', () => showCatalog(true));
 
     dom.prevEntryBtn.addEventListener('click', () => {
       const filtered = getFilteredEntries();
-      const idx = filtered.findIndex((e) => e.id === state.openId);
-      if (idx > 0) openDrawer(filtered[idx - 1].id);
+      const idx = filtered.findIndex((e) => e.id === state.entryId);
+      if (idx > 0) openArticle(filtered[idx - 1].id, true);
     });
 
     dom.nextEntryBtn.addEventListener('click', () => {
       const filtered = getFilteredEntries();
-      const idx = filtered.findIndex((e) => e.id === state.openId);
-      if (idx >= 0 && idx < filtered.length - 1) openDrawer(filtered[idx + 1].id);
+      const idx = filtered.findIndex((e) => e.id === state.entryId);
+      if (idx >= 0 && idx < filtered.length - 1) openArticle(filtered[idx + 1].id, true);
     });
 
     dom.copyMdBtn.addEventListener('click', () => {
-      const entry = rawEntries.find((e) => e.id === state.openId);
+      const entry = rawEntries.find((e) => e.id === state.entryId);
       if (entry) copyText(entry.citation_md, dom.copyMdBtn, dom.copyMdLabel, 'copyMd');
     });
 
     dom.copyBibBtn.addEventListener('click', () => {
-      const entry = rawEntries.find((e) => e.id === state.openId);
+      const entry = rawEntries.find((e) => e.id === state.entryId);
       if (entry) copyText(entry.citation_bibtex, dom.copyBibBtn, dom.copyBibLabel, 'copyBib');
+    });
+
+    window.addEventListener('popstate', () => {
+      readQueryParams();
+      applyTheme(state.theme);
+      renderAll();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -708,15 +817,15 @@
       const inInput =
         target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
-      if (e.key === '/' && !inInput) {
+      if (e.key === '/' && !inInput && !state.entryId) {
         e.preventDefault();
         dom.searchInput.focus();
         return;
       }
 
       if (e.key === 'Escape') {
-        if (state.openId) {
-          closeDrawer();
+        if (state.entryId) {
+          showCatalog(true);
           return;
         }
         if (document.activeElement === dom.searchInput) {
@@ -736,7 +845,7 @@
 
       if (e.key === 't' || e.key === 'T') {
         applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-        syncUrlState();
+        syncUrlState(false);
       } else if (e.key === 'l' || e.key === 'L') {
         state.lang = state.lang === 'zh' ? 'en' : 'zh';
         try {
@@ -745,7 +854,7 @@
           // ignore
         }
         renderAll();
-        syncUrlState();
+        syncUrlState(false);
       }
     });
 

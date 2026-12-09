@@ -25,6 +25,7 @@
       copied: '已复制',
       download: '下载',
       footerHome: '返回主页',
+      footerOrchestration: 'Agent 编排专题',
       footerNote: '5 段式结构化 System Prompt 规范',
       tiers: {
         reasoning: '推理旗舰',
@@ -52,6 +53,7 @@
       copied: 'Copied',
       download: 'Download',
       footerHome: 'Back Home',
+      footerOrchestration: 'Orchestration Track',
       footerNote: '5-Section Structured System Prompt Spec',
       tiers: {
         reasoning: 'Reasoning',
