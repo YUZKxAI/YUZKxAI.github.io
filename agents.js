@@ -7,9 +7,6 @@
   const I18N = {
     zh: {
       docTitle: 'Agent 角色库 — YUZK.AI',
-      navBuilding: '在建',
-      navApproach: '原则',
-      navStack: '开源',
       navAgents: '角色库',
       navContact: '联系',
       pageTitle: 'Agent 角色库',
@@ -36,9 +33,6 @@
     },
     en: {
       docTitle: 'Agent Role Library — YUZK.AI',
-      navBuilding: 'Building',
-      navApproach: 'Approach',
-      navStack: 'Stack',
       navAgents: 'Roles',
       navContact: 'Contact',
       pageTitle: 'Agent Role Library',
