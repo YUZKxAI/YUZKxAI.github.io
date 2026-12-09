@@ -2,7 +2,7 @@
   'use strict';
 
   const rawEntries = Array.isArray(window.YUZK_AI_THEORIES) ? window.YUZK_AI_THEORIES : [];
-  const meta = window.YUZK_AI_THEORY_META || { domains: [] };
+  const meta = window.YUZK_AI_THEORY_META || { domains: [], subtopics: [] };
 
   const I18N = {
     zh: {
@@ -13,18 +13,18 @@
       pageTitle: 'AI 理论集',
       pageSubtitle: '按论文原文、作用域与工程实践梳理的 AI 核心理论笔记，点击任意篇目进入整页阅读。',
       allDomain: '全部',
-      sortSeries: '专题顺序 01→08',
+      allSubtopic: '全部主题',
       sortDesc: '年份新→旧',
       sortAsc: '年份旧→新',
       searchPlaceholder: '搜索… [/]',
       searchAria: '搜索理论、作者或关键词',
-      bannerTitle: '专题 · Agent 编排系统（8 篇体系化阅读路线）',
-      bannerDesc:
-        '执行原语 → 反思纠偏 → DAG 并行规划 → 工作流选型 → 状态图编排 → 多代理交接 → MCP 协议 → 12-Factor 生产可控边界。',
+      bannerTitlePrefix: '专题 · Agent 编排系统（',
+      bannerTitleSuffix: ' 篇核心论文、工程实践与协议）',
+      bannerDesc: '上下文工程 · 多代理协作 · 编排架构 · 工具与协议 · 规划与搜索',
       enterTopicBtn: '进入专题 →',
-      dossierTitle: 'Agent 编排系统专题（01 → 08）',
+      dossierTitle: 'Agent 编排系统专题',
       dossierDesc:
-        '面向工程落地与生产可控性的完整阅读路线：从 ReAct 行动循环与自我反思出发，经并发 DAG 规划、Anthropic 五大工作流原语、LangGraph 状态图与多代理上下文隔离，收敛至 MCP 工具协议与 12-Factor 生产原则。',
+        '系统梳理 Agent 编排领域的学术论文、一线工程实践与开放协议，默认按发布时间从新到旧排列，覆盖上下文工程、多代理协作、核心架构与标准化协议。',
       emptyTitle: '没有找到匹配的 AI 理论条目',
       emptyDesc: '试试切换研究领域或清空搜索关键词。',
       resetFilters: '重置筛选',
@@ -65,18 +65,18 @@
       pageSubtitle:
         'Long-form notes on foundational AI papers and engineering paradigms — click any entry for distraction-free reading.',
       allDomain: 'All',
-      sortSeries: 'Track Order 01→08',
+      allSubtopic: 'All Topics',
       sortDesc: 'Newest First',
       sortAsc: 'Oldest First',
       searchPlaceholder: 'Search… [/]',
       searchAria: 'Search theories, authors, or keywords',
-      bannerTitle: 'Series · Agent Orchestration Systems (8-Part Reading Track)',
-      bannerDesc:
-        'Execution Loop → Self-Reflection → DAG Parallelism → Workflow Patterns → Stateful Graphs → Multi-Agent Handoffs → MCP Protocol → 12-Factor Control.',
-      enterTopicBtn: 'Open Track →',
-      dossierTitle: 'Agent Orchestration Series (01 → 08)',
+      bannerTitlePrefix: 'Topic · Agent Orchestration (',
+      bannerTitleSuffix: ' Papers, Engineering Essays & Protocols)',
+      bannerDesc: 'Context Engineering · Multi-Agent Systems · Architecture · Tools & Protocols · Planning',
+      enterTopicBtn: 'Open Topic →',
+      dossierTitle: 'Agent Orchestration Special Topic',
       dossierDesc:
-        'A structured engineering progression from ReAct execution loops and verbal self-reflection to DAG parallelism, composable workflows, durable cyclic state graphs, multi-agent isolation, MCP integration, and 12-Factor production reliability.',
+        'A comprehensive collection of research papers, production engineering reports, and open protocols across context engineering, multi-agent systems, orchestration architectures, and interoperability.',
       emptyTitle: 'No matching AI theory entries',
       emptyDesc: 'Try switching domains or clearing your search query.',
       resetFilters: 'Reset filters',
@@ -90,7 +90,7 @@
       repoLink: 'Repo ↗',
       readMore: 'Read Essay →',
       backToCatalog: 'Back to Anthology',
-      backToTopic: 'Back to Orchestration Track',
+      backToTopic: 'Back to Agent Orchestration',
       jumpRefs: 'Citations & Links ↓',
       refHeading: 'Paper / Website / Authors / Repository',
       refAuthors: 'Authors / Org',
@@ -114,6 +114,7 @@
     lang: 'zh',
     theme: 'dark',
     domain: 'all',
+    subtopic: 'all',
     sort: 'desc',
     query: '',
     entryId: '',
@@ -133,8 +134,10 @@
     searchInput: document.getElementById('searchInput'),
     searchClear: document.getElementById('searchClear'),
     topicBanner: document.getElementById('topicBanner'),
+    bannerTitle: document.getElementById('bannerTitle'),
     enterTopicBtn: document.getElementById('enterTopicBtn'),
     topicDossier: document.getElementById('topicDossier'),
+    subtopicTabs: document.getElementById('subtopicTabs'),
     catalogStatus: document.getElementById('catalogStatus'),
     postList: document.getElementById('postList'),
     emptyState: document.getElementById('emptyState'),
@@ -143,7 +146,7 @@
     backToCatalogText: document.querySelector('#backToCatalogBtn [data-i18n]'),
     articleReadTime: document.getElementById('articleReadTime'),
     articleDomain: document.getElementById('articleDomain'),
-    articleStage: document.getElementById('articleStage'),
+    articleSubtopic: document.getElementById('articleSubtopic'),
     articlePublished: document.getElementById('articlePublished'),
     articleOrg: document.getElementById('articleOrg'),
     articleTitle: document.getElementById('articleTitle'),
@@ -170,6 +173,7 @@
     const qTheme = params.get('theme');
     const qLang = params.get('lang');
     const qDomain = params.get('domain');
+    const qSubtopic = params.get('subtopic');
     const qEntry = params.get('entry');
     const qSort = params.get('sort');
 
@@ -191,12 +195,17 @@
       state.domain = 'all';
     }
 
-    if (qSort === 'asc' || qSort === 'desc' || (qSort === 'series' && state.domain === 'agents')) {
-      state.sort = qSort;
+    if (
+      state.domain === 'agents' &&
+      qSubtopic &&
+      (qSubtopic === 'all' || meta.subtopics.some((s) => s.id === qSubtopic))
+    ) {
+      state.subtopic = qSubtopic;
     } else {
-      state.sort = 'desc';
+      state.subtopic = 'all';
     }
 
+    state.sort = qSort === 'asc' ? 'asc' : 'desc';
     state.entryId = qEntry && rawEntries.some((e) => e.id === qEntry) ? qEntry : '';
   }
 
@@ -208,11 +217,15 @@
       if (state.domain !== 'all') params.set('domain', state.domain);
       else params.delete('domain');
 
+      if (state.domain === 'agents' && state.subtopic !== 'all') params.set('subtopic', state.subtopic);
+      else params.delete('subtopic');
+
       if (state.sort !== 'desc') params.set('sort', state.sort);
       else params.delete('sort');
 
       if (state.entryId) params.set('entry', state.entryId);
       else params.delete('entry');
+
       const qs = params.toString();
       const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
       if (pushHistory) {
@@ -242,6 +255,9 @@
     const q = state.query.trim().toLowerCase();
     const list = rawEntries.filter((entry) => {
       if (state.domain !== 'all' && entry.domain !== state.domain) return false;
+      if (state.domain === 'agents' && state.subtopic !== 'all' && entry.subtopic !== state.subtopic) {
+        return false;
+      }
       if (!q) return true;
       const haystack = [
         entry.id,
@@ -255,8 +271,8 @@
         entry.scope_en,
         entry.impact_zh,
         entry.impact_en,
-        entry.series_stage_zh || '',
-        entry.series_stage_en || '',
+        entry.subtopic_zh || '',
+        entry.subtopic_en || '',
         entry.paper_title,
         entry.tags.join(' '),
         entry.body_markdown,
@@ -267,11 +283,6 @@
     });
 
     list.sort((a, b) => {
-      if (state.sort === 'series' && state.domain === 'agents') {
-        const oa = a.series_order ?? 999;
-        const ob = b.series_order ?? 999;
-        if (oa !== ob) return oa - ob;
-      }
       const cmpYear = state.sort === 'asc' ? a.year - b.year : b.year - a.year;
       if (cmpYear !== 0) return cmpYear;
       return state.sort === 'asc'
@@ -280,13 +291,6 @@
     });
 
     return list;
-  }
-
-  function formatStageBadge(entry) {
-    if (entry.series_order == null) return '';
-    const num = String(entry.series_order).padStart(2, '0');
-    const stage = state.lang === 'zh' ? entry.series_stage_zh : entry.series_stage_en;
-    return stage ? `#${num} · ${stage}` : `#${num}`;
   }
 
   function applyStaticCopy() {
@@ -307,16 +311,16 @@
       if (dict[key]) el.textContent = dict[key];
     });
 
+    const agentsCount = rawEntries.filter((e) => e.domain === 'agents').length;
+    if (dom.bannerTitle) {
+      dom.bannerTitle.textContent = `${dict.bannerTitlePrefix}${agentsCount}${dict.bannerTitleSuffix}`;
+    }
+
     if (dom.backToCatalogText) {
       dom.backToCatalogText.textContent = state.domain === 'agents' ? dict.backToTopic : dict.backToCatalog;
     }
 
-    if (state.sort === 'series' && state.domain === 'agents') {
-      dom.sortLabel.textContent = dict.sortSeries;
-    } else {
-      dom.sortLabel.textContent = state.sort === 'asc' ? dict.sortAsc : dict.sortDesc;
-    }
-
+    dom.sortLabel.textContent = state.sort === 'asc' ? dict.sortAsc : dict.sortDesc;
     dom.searchInput.placeholder = dict.searchPlaceholder;
     dom.searchInput.setAttribute('aria-label', dict.searchAria);
     if (!dom.copyMdBtn.classList.contains('is-copied')) dom.copyMdLabel.textContent = dict.copyMd;
@@ -325,8 +329,8 @@
 
   function selectDomain(domainId, pushHistory = false) {
     state.domain = domainId;
-    if (domainId !== 'agents' && state.sort === 'series') {
-      state.sort = 'desc';
+    if (domainId !== 'agents') {
+      state.subtopic = 'all';
     }
     renderAll();
     syncUrlState(pushHistory);
@@ -363,6 +367,43 @@
     });
   }
 
+  function renderSubtopicTabs() {
+    const dict = I18N[state.lang];
+    const agentEntries = rawEntries.filter((e) => e.domain === 'agents');
+    const items = [
+      { id: 'all', label: dict.allSubtopic, count: agentEntries.length },
+      ...meta.subtopics.map((s) => ({
+        id: s.id,
+        label: state.lang === 'zh' ? s.zh : s.en,
+        count: agentEntries.filter((e) => e.subtopic === s.id).length,
+      })),
+    ];
+
+    dom.subtopicTabs.innerHTML = '';
+    items.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `subtopic-tab${state.subtopic === item.id ? ' is-active' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', state.subtopic === item.id ? 'true' : 'false');
+
+      const lbl = document.createElement('span');
+      lbl.textContent = item.label;
+      const cnt = document.createElement('span');
+      cnt.className = 'subtopic-count';
+      cnt.textContent = String(item.count);
+      btn.append(lbl, cnt);
+
+      btn.addEventListener('click', () => {
+        state.subtopic = item.id;
+        renderSubtopicTabs();
+        renderCatalog();
+        syncUrlState(false);
+      });
+      dom.subtopicTabs.appendChild(btn);
+    });
+  }
+
   function createPostExtLink(href, label) {
     const a = document.createElement('a');
     a.className = 'post-ext-link';
@@ -381,6 +422,9 @@
 
     dom.topicBanner.hidden = state.domain !== 'all' || hasQuery;
     dom.topicDossier.hidden = state.domain !== 'agents' || hasQuery;
+    if (state.domain === 'agents' && !hasQuery) {
+      renderSubtopicTabs();
+    }
 
     dom.catalogStatus.textContent = `${dict.showingPrefix} ${rawEntries.length} ${dict.showingMid} ${filtered.length} ${dict.showingUnit}`;
     dom.postList.innerHTML = '';
@@ -399,14 +443,6 @@
       const metaLine = document.createElement('div');
       metaLine.className = 'post-meta';
 
-      const stageBadge = formatStageBadge(entry);
-      if (stageBadge) {
-        const st = document.createElement('span');
-        st.className = 'post-stage';
-        st.textContent = stageBadge;
-        metaLine.appendChild(st);
-      }
-
       const yr = document.createElement('span');
       yr.textContent = String(entry.year);
       const d1 = document.createElement('span');
@@ -414,6 +450,16 @@
       const domainSpan = document.createElement('span');
       domainSpan.className = 'post-domain';
       domainSpan.textContent = state.lang === 'zh' ? entry.domain_zh : entry.domain_en;
+      metaLine.append(yr, d1, domainSpan);
+
+      const subtopicLabel = state.lang === 'zh' ? entry.subtopic_zh : entry.subtopic_en;
+      if (subtopicLabel) {
+        const sub = document.createElement('span');
+        sub.className = 'post-subtopic';
+        sub.textContent = subtopicLabel;
+        metaLine.appendChild(sub);
+      }
+
       const d2 = document.createElement('span');
       d2.textContent = '·';
       const orgSpan = document.createElement('span');
@@ -422,7 +468,7 @@
       d3.textContent = '·';
       const readSpan = document.createElement('span');
       readSpan.textContent = `${entry.read_minutes} ${dict.minRead}`;
-      metaLine.append(yr, d1, domainSpan, d2, orgSpan, d3, readSpan);
+      metaLine.append(d2, orgSpan, d3, readSpan);
 
       const title = document.createElement('h2');
       title.className = 'post-title';
@@ -573,12 +619,12 @@
     dom.articleReadTime.textContent = `${entry.read_minutes} ${dict.minRead}`;
     dom.articleDomain.textContent = state.lang === 'zh' ? entry.domain_zh : entry.domain_en;
 
-    const stageBadge = formatStageBadge(entry);
-    if (stageBadge) {
-      dom.articleStage.hidden = false;
-      dom.articleStage.textContent = stageBadge;
+    const subtopicLabel = state.lang === 'zh' ? entry.subtopic_zh : entry.subtopic_en;
+    if (subtopicLabel) {
+      dom.articleSubtopic.hidden = false;
+      dom.articleSubtopic.textContent = subtopicLabel;
     } else {
-      dom.articleStage.hidden = true;
+      dom.articleSubtopic.hidden = true;
     }
 
     dom.articlePublished.textContent = entry.published;
@@ -657,12 +703,16 @@
 
     dom.prevEntryBtn.disabled = !prev;
     dom.prevEntryTitle.textContent = prev
-      ? `${prev.series_order != null ? `#${String(prev.series_order).padStart(2, '0')} ` : ''}${state.lang === 'zh' ? prev.title_zh : prev.title_en}`
+      ? state.lang === 'zh'
+        ? prev.title_zh
+        : prev.title_en
       : dict.noneLabel;
 
     dom.nextEntryBtn.disabled = !next;
     dom.nextEntryTitle.textContent = next
-      ? `${next.series_order != null ? `#${String(next.series_order).padStart(2, '0')} ` : ''}${state.lang === 'zh' ? next.title_zh : next.title_en}`
+      ? state.lang === 'zh'
+        ? next.title_zh
+        : next.title_en
       : dict.noneNextLabel;
   }
 
@@ -741,16 +791,12 @@
       state.query = '';
       dom.searchInput.value = '';
       dom.searchClear.hidden = true;
+      state.subtopic = 'all';
       selectDomain('agents', true);
     });
 
     dom.sortToggle.addEventListener('click', () => {
-      if (state.domain === 'agents') {
-        const cycle = { desc: 'asc', asc: 'series', series: 'desc' };
-        state.sort = cycle[state.sort] || 'desc';
-      } else {
-        state.sort = state.sort === 'desc' ? 'asc' : 'desc';
-      }
+      state.sort = state.sort === 'desc' ? 'asc' : 'desc';
       renderAll();
       syncUrlState(false);
     });
@@ -771,6 +817,7 @@
 
     dom.resetFiltersBtn.addEventListener('click', () => {
       state.domain = 'all';
+      state.subtopic = 'all';
       state.sort = 'desc';
       state.query = '';
       dom.searchInput.value = '';

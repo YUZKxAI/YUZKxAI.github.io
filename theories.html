@@ -143,19 +143,20 @@
           <section class="catalog-list-section" aria-label="Theory articles">
             <aside class="topic-banner" id="topicBanner">
               <div class="topic-banner-text">
-                <p class="topic-banner-title" data-i18n="bannerTitle">专题 · Agent 编排系统（8 篇体系化阅读路线）</p>
+                <p class="topic-banner-title" id="bannerTitle" data-i18n="bannerTitle">专题 · Agent 编排系统</p>
                 <p class="topic-banner-desc" data-i18n="bannerDesc">
-                  执行原语 → 反思纠偏 → DAG 并行规划 → 工作流选型 → 状态图编排 → 多代理交接 → MCP 协议 → 12-Factor 生产可控边界。
+                  上下文工程 · 多代理协作 · 编排架构 · 工具与协议 · 规划与搜索
                 </p>
               </div>
               <button type="button" class="topic-enter-btn" id="enterTopicBtn" data-i18n="enterTopicBtn">进入专题 →</button>
             </aside>
 
             <aside class="topic-dossier" id="topicDossier" hidden>
-              <h2 class="topic-dossier-title" data-i18n="dossierTitle">Agent 编排系统专题（01 → 08）</h2>
+              <h2 class="topic-dossier-title" data-i18n="dossierTitle">Agent 编排系统专题</h2>
               <p class="topic-dossier-desc" data-i18n="dossierDesc">
-                面向工程落地与生产可控性的完整阅读路线：从最基础的 ReAct 行动循环与自我反思出发，经过并发 DAG 规划、Anthropic 五大工作流原语、LangGraph 持久状态图与多代理上下文隔离，到 MCP 工具协议与 12-Factor 生产收敛。
+                系统梳理 Agent 编排领域的学术论文、一线工程实践与开放协议，按时间由新到旧排列，覆盖上下文工程、多代理协作、核心架构与标准化协议。
               </p>
+              <div class="subtopic-tabs" id="subtopicTabs" role="tablist" aria-label="Agent orchestration subtopics"></div>
             </aside>
 
             <div class="catalog-status" id="catalogStatus"></div>
@@ -187,7 +188,7 @@
           <header class="article-header">
             <div class="article-meta-line">
               <span class="article-domain" id="articleDomain"></span>
-              <span class="article-stage" id="articleStage" hidden></span>
+              <span class="article-subtopic" id="articleSubtopic" hidden></span>
               <span class="meta-dot" aria-hidden="true">·</span>
               <time class="mono" id="articlePublished"></time>
               <span class="meta-dot" aria-hidden="true">·</span>
