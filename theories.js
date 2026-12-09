@@ -9,6 +9,7 @@
       docTitle: 'AI 理论集 — YUZK.AI',
       navAgents: '角色库',
       navTheories: '理论集',
+      navProjects: '开源库',
       navContact: '联系',
       pageTitle: 'AI 理论集',
       pageSubtitle:
@@ -61,6 +62,7 @@
       docTitle: 'AI Theory Anthology — YUZK.AI',
       navAgents: 'Roles',
       navTheories: 'Theories',
+      navProjects: 'Open Source',
       navContact: 'Contact',
       pageTitle: 'AI Theory Anthology',
       pageSubtitle:

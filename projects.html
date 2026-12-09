@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+    <meta
+      name="description"
+      content="YUZK.AI AI Agent 开源库 — 严选开源 Agent 编码代理、编排框架、SKILL.md 技能规范、MCP 插件服务、沙箱浏览器、记忆引擎与评测网关。"
+    />
+    <title>AI Agent 开源库 — YUZK.AI</title>
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+
+    <meta property="og:title" content="AI Agent 开源库 — YUZK.AI" />
+    <meta
+      property="og:description"
+      content="收录 47 个活跃 AI Agent 开源项目、Agent Skills 技能包与 MCP 插件协议，支持按形态/领域筛选与安装命令一键复制。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og-cover-1200x630.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./projects.css" />
+  </head>
+  <body class="projects-page">
+    <div class="scroll-rail" aria-hidden="true">
+      <div id="scrollProgress" class="scroll-progress"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap projects-wrap header-inner">
+        <a class="brand" href="./index.html" aria-label="YUZK.AI Home">
+          <svg class="brand-koi" viewBox="0 0 512 512" width="24" height="24" fill="none" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+              fill="currentColor"
+            />
+            <circle cx="323" cy="256" r="40" fill="var(--signal)" />
+          </svg>
+          <span class="brand-name">YUZK<span class="brand-dot">.</span><span class="brand-ai">AI</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./agents.html" data-i18n="navAgents">角色库</a>
+          <a class="nav-link" href="./theories.html" data-i18n="navTheories">理论集</a>
+          <a class="nav-link is-active" href="./projects.html" aria-current="page" data-i18n="navProjects">开源库</a>
+          <a class="nav-link" href="./index.html#contact" data-i18n="navContact">联系</a>
+
+          <div class="nav-controls">
+            <button
+              class="ctrl-btn"
+              id="langToggle"
+              type="button"
+              aria-label="切换语言 / Switch language"
+              title="切换语言 [L]"
+            >
+              <span class="lang-zh">中</span><span class="sep">/</span><span class="lang-en">EN</span>
+            </button>
+            <button
+              class="ctrl-btn icon-only"
+              id="themeToggle"
+              type="button"
+              aria-label="切换主题 / Toggle theme"
+              title="切换深浅主题 [T]"
+            >
+              <svg class="icon-sun" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5" />
+                <path
+                  d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path
+                  d="M15.8 12.8A6.3 6.3 0 0 1 7.2 4.2a6.4 6.4 0 1 0 8.6 8.6Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap projects-wrap">
+        <section class="projects-intro" aria-labelledby="projects-title">
+          <h1 id="projects-title" data-i18n="pageTitle">AI Agent 开源库</h1>
+          <p class="projects-subtitle" data-i18n="pageSubtitle">
+            严选真正活跃且经一线工程检验的 AI Agent 开源生态：编码代理、编排框架、Agent Skills 技能包、MCP 插件服务、安全沙箱、记忆引擎与评测网关。
+          </p>
+
+          <div class="projects-controls">
+            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Project categories"></div>
+
+            <div class="kind-row">
+              <div class="kind-pills" id="kindPills" role="tablist" aria-label="Project kinds"></div>
+
+              <div class="controls-right">
+                <button type="button" class="sort-btn" id="sortToggle" aria-label="切换排序">
+                  <span id="sortLabel">星标高→低</span>
+                </button>
+
+                <div class="search-field">
+                  <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.8-3.8" />
+                  </svg>
+                  <input
+                    id="searchInput"
+                    type="search"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="搜索开源仓库、技能、语言或场景"
+                    placeholder="搜索仓库、技能或语言… [/]"
+                  />
+                  <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索" hidden>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="repo-list-section" aria-label="Curated repositories">
+          <div class="catalog-status" id="catalogStatus"></div>
+          <div class="repo-list" id="repoList"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-title" data-i18n="emptyTitle">没有找到匹配的开源项目</p>
+            <p class="empty-desc" data-i18n="emptyDesc">试试切换分类、项目形态或清空关键词。</p>
+            <button type="button" class="action-btn" id="resetFiltersBtn" data-i18n="resetFilters">重置筛选</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap projects-wrap footer-inner">
+        <div class="footer-left">
+          <svg class="brand-koi footer-koi" viewBox="0 0 512 512" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+              fill="currentColor"
+            />
+            <circle cx="323" cy="256" r="40" fill="var(--signal)" />
+          </svg>
+          <span>© 2026 余泽楷 / Yu Zekai · YUZK.AI</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="./index.html" data-i18n="footerHome">主页</a>
+          <a href="./agents.html" data-i18n="navAgents">角色库</a>
+          <a href="./theories.html" data-i18n="navTheories">理论集</a>
+          <span class="hide-sm" data-i18n="footerNote">AI Agent 开源仓库 · 技能 · MCP 插件</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./projects-data.js"></script>
+    <script src="./projects.js"></script>
+  </body>
+</html>

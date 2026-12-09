@@ -9,6 +9,7 @@
       docTitle: 'Agent 角色库 — YUZK.AI',
       navAgents: '角色库',
       navTheories: '理论集',
+      navProjects: '开源库',
       navContact: '联系',
       pageTitle: 'Agent 角色库',
       pageSubtitle:
@@ -37,6 +38,7 @@
       docTitle: 'Agent Role Library — YUZK.AI',
       navAgents: 'Roles',
       navTheories: 'Theories',
+      navProjects: 'Open Source',
       navContact: 'Contact',
       pageTitle: 'Agent Role Library',
       pageSubtitle:
