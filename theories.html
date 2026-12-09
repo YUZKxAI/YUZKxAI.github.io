@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090B" />
+    <meta
+      name="description"
+      content="YUZK.AI AI 理论集 — 系统收录影响现代大模型与 AI Agent 系统的核心理论，包含理论简介、作用域与原文/作者/开源仓库引用。"
+    />
+    <title>AI 理论集 — YUZK.AI</title>
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+
+    <meta property="og:title" content="AI 理论集 — YUZK.AI" />
+    <meta
+      property="og:description"
+      content="收录基础架构、推理对齐、Agent 编排与记忆检索核心理论，提供作用域解析与原文/仓库一键引用。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og-cover-1200x630.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./theories.css" />
+  </head>
+  <body class="theories-page">
+    <div class="scroll-rail" aria-hidden="true">
+      <div id="scrollProgress" class="scroll-progress"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap theories-wrap header-inner">
+        <a class="brand" href="./index.html" aria-label="YUZK.AI Home">
+          <svg class="brand-koi" viewBox="0 0 512 512" width="24" height="24" fill="none" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+              fill="currentColor"
+            />
+            <circle cx="323" cy="256" r="40" fill="var(--signal)" />
+          </svg>
+          <span class="brand-name">YUZK<span class="brand-dot">.</span><span class="brand-ai">AI</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./agents.html" data-i18n="navAgents">角色库</a>
+          <a class="nav-link is-active" href="./theories.html" aria-current="page" data-i18n="navTheories">理论集</a>
+          <a class="nav-link" href="./index.html#contact" data-i18n="navContact">联系</a>
+
+          <div class="nav-controls">
+            <button
+              class="ctrl-btn"
+              id="langToggle"
+              type="button"
+              aria-label="切换语言 / Switch language"
+              title="切换语言 [L]"
+            >
+              <span class="lang-zh">中</span><span class="sep">/</span><span class="lang-en">EN</span>
+            </button>
+            <button
+              class="ctrl-btn icon-only"
+              id="themeToggle"
+              type="button"
+              aria-label="切换主题 / Toggle theme"
+              title="切换深浅主题 [T]"
+            >
+              <svg class="icon-sun" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5" />
+                <path
+                  d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path
+                  d="M15.8 12.8A6.3 6.3 0 0 1 7.2 4.2a6.4 6.4 0 1 0 8.6 8.6Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap theories-wrap">
+        <section class="theories-intro" aria-labelledby="theories-title">
+          <h1 id="theories-title" data-i18n="pageTitle">AI 理论集</h1>
+          <p class="theories-subtitle" data-i18n="pageSubtitle">
+            沉淀真正影响模型能力与工程实践的 AI 核心理论。每篇均包含理论简介、作用域与核心作用、机制拆解，以及可核验的论文原文、作者与开源仓库引用。
+          </p>
+
+          <div class="theories-controls">
+            <div class="domain-tabs" id="domainTabs" role="tablist" aria-label="Theory domains"></div>
+
+            <div class="controls-right">
+              <button type="button" class="sort-btn" id="sortToggle" aria-label="切换年份排序">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M3 6h13M3 12h9M3 18h5M17 6v12m0 0-3-3m3 3 3-3" />
+                </svg>
+                <span id="sortLabel">年份新→旧</span>
+              </button>
+
+              <div class="search-field">
+                <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.8-3.8" />
+                </svg>
+                <input
+                  id="searchInput"
+                  type="search"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="搜索理论、作者、作用域或关键词"
+                  placeholder="搜索理论、作者或关键词… [/]"
+                />
+                <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索" hidden>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="catalog-section" aria-label="AI Theory Anthology">
+          <div class="catalog-status" id="catalogStatus"></div>
+          <div class="theory-grid" id="theoryGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-title" data-i18n="emptyTitle">没有找到匹配的 AI 理论条目</p>
+            <p class="empty-desc" data-i18n="emptyDesc">试试切换研究领域或清空搜索关键词。</p>
+            <button type="button" class="action-btn" id="resetFiltersBtn" data-i18n="resetFilters">重置筛选</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Slide-over reading drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside
+      class="reader-drawer"
+      id="readerDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+      hidden
+    >
+      <div class="drawer-header">
+        <div class="drawer-header-meta">
+          <span class="drawer-domain" id="drawerDomain"></span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span class="mono" id="drawerYear"></span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span class="mono" id="drawerReadTime"></span>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭阅读抽屉">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-scroll" id="drawerScroll">
+        <div class="drawer-hero">
+          <h2 id="drawerTitle"></h2>
+          <p class="drawer-alt-title" id="drawerAltTitle"></p>
+          <p class="drawer-authors" id="drawerAuthors"></p>
+        </div>
+
+        <section class="scope-box" aria-label="Scope and impact">
+          <div class="scope-row">
+            <span class="scope-label" data-i18n="scopeLabel">作用域</span>
+            <p class="scope-text" id="drawerScope"></p>
+          </div>
+          <div class="scope-row">
+            <span class="scope-label" data-i18n="impactLabel">核心作用</span>
+            <p class="scope-text" id="drawerImpact"></p>
+          </div>
+        </section>
+
+        <section class="citation-box" aria-label="References and citations">
+          <div class="citation-head">
+            <span class="citation-heading" data-i18n="refHeading">原文 / 网址 / 作者 / 仓库引用</span>
+            <div class="citation-actions">
+              <button type="button" class="cite-btn" id="copyMdBtn">
+                <span id="copyMdLabel">复制 Markdown 引用</span>
+              </button>
+              <button type="button" class="cite-btn" id="copyBibBtn">
+                <span id="copyBibLabel">复制 BibTeX</span>
+              </button>
+            </div>
+          </div>
+
+          <dl class="ref-list" id="drawerRefs"></dl>
+        </section>
+
+        <article class="essay-body" id="drawerEssay"></article>
+
+        <div class="drawer-tags" id="drawerTags"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="drawer-nav-btn" id="prevEntryBtn">← 上一篇</button>
+        <button type="button" class="drawer-nav-btn" id="nextEntryBtn">下一篇 →</button>
+      </div>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="wrap theories-wrap footer-inner">
+        <div class="footer-left">
+          <svg class="brand-koi footer-koi" viewBox="0 0 512 512" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+              fill="currentColor"
+            />
+            <circle cx="323" cy="256" r="40" fill="var(--signal)" />
+          </svg>
+          <span>© 2026 余泽楷 / Yu Zekai · YUZK.AI</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="./index.html" data-i18n="footerHome">主页</a>
+          <a href="./agents.html" data-i18n="navAgents">角色库</a>
+          <span class="hide-sm" data-i18n="footerNote">理论卡片 · 作用域 · 原始引用档案</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./theories-data.js"></script>
+    <script src="./theories.js"></script>
+  </body>
+</html>

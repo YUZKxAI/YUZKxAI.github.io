@@ -4,6 +4,7 @@
       title: 'YUZK.AI — 余泽楷 · AI 原生全栈与私域电商软件',
       skip: '跳至正文',
       navAgents: '角色库',
+      navTheories: '理论集',
       navContact: '联系',
       heroTitle: '让 AI 真正进入日常生意，<br />而不只是停在对话框里。',
       heroLead:
@@ -50,6 +51,7 @@
       title: 'YUZK.AI — Yu Zekai · AI-Native Full-Stack & E-Commerce Software',
       skip: 'Skip to content',
       navAgents: 'Roles',
+      navTheories: 'Theories',
       navContact: 'Contact',
       heroTitle: 'Software where AI runs the real work,<br />not just another chat box.',
       heroLead:

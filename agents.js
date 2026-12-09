@@ -8,6 +8,7 @@
     zh: {
       docTitle: 'Agent 角色库 — YUZK.AI',
       navAgents: '角色库',
+      navTheories: '理论集',
       navContact: '联系',
       pageTitle: 'Agent 角色库',
       pageSubtitle:
@@ -34,6 +35,7 @@
     en: {
       docTitle: 'Agent Role Library — YUZK.AI',
       navAgents: 'Roles',
+      navTheories: 'Theories',
       navContact: 'Contact',
       pageTitle: 'Agent Role Library',
       pageSubtitle:
