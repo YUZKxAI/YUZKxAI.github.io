@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KoiMark from '../components/KoiMark.astro';
 import rolesRaw from '../data/roles.json';
 import theoriesRaw from '../data/theories.json';
 import projectsRaw from '../data/projects.json';
@@ -49,31 +50,69 @@ function formatStars(n: number): string {
   description="AI 理论整理、AI Agent 开源项目与角色提示词索引。"
   active="home"
 >
-  <!-- Quiet Single-Line Status Strip -->
-  <section id="top" class="home-topbar">
-    <div class="opening-meta">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      <span>
-        <a class="topbar-ver" href="/chronicle/">
-          {currentVersion}
-        </a>{' '}
-        ·{' '}
-        <span class="i18n-zh">
-          {theoriesCount} 篇理论 · {projectsCount} 个项目 · {rolesCount} 个角色
-        </span>
+  <!-- Full-Viewport Editorial Cover -->
+  <section id="top" class="home-cover" aria-label="YUZK.AI">
+    <div class="home-cover-main">
+      <div class="home-cover-emblem" aria-hidden="true">
+        <KoiMark size={100} className="home-cover-koi" />
+      </div>
+
+      <h1 class="home-cover-title">
+        YUZK<span class="home-cover-dot">.</span>AI
+      </h1>
+
+      <p class="home-cover-desc">
+        <span class="i18n-zh">AI 理论、Agent 开源项目与角色提示词索引。</span>
         <span class="i18n-en">
-          {theoriesCount} essays · {projectsCount} repos · {rolesCount} roles
+          An index of AI theory, open-source agent projects, and role prompts.
         </span>
-      </span>
+      </p>
+
+      <nav class="home-cover-links" aria-label="Sections">
+        <a class="home-cover-link" href="/theories/">
+          <span class="i18n-zh">理论集</span>
+          <span class="i18n-en">Theories</span>
+          <span class="home-cover-count">{theoriesCount}</span>
+        </a>
+        <a class="home-cover-link" href="/projects/">
+          <span class="i18n-zh">开源库</span>
+          <span class="i18n-en">Open Source</span>
+          <span class="home-cover-count">{projectsCount}</span>
+        </a>
+        <a class="home-cover-link" href="/agents/">
+          <span class="i18n-zh">角色库</span>
+          <span class="i18n-en">Roles</span>
+          <span class="home-cover-count">{rolesCount}</span>
+        </a>
+        <a class="home-cover-link" href="/chronicle/">
+          <span class="i18n-zh">编年史</span>
+          <span class="i18n-en">Chronicle</span>
+          <span class="home-cover-count">{currentVersion}</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="home-cover-foot">
+      <a class="home-cover-ver" href="/chronicle/">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{currentVersion}</span>
+      </a>
+      <a class="home-cover-scroll" href="#index">
+        <span class="i18n-zh">↓ 浏览目录</span>
+        <span class="i18n-en">↓ Browse index</span>
+      </a>
+      <a class="home-cover-llms" href="/llms.txt">
+        /llms.txt
+      </a>
     </div>
   </section>
 
   <!-- Chapter 1: Directory Index -->
   <section id="index" class="chapter chapter-index">
-    <h1 class="chapter-title">
+    <h2 class="chapter-title">
       <span class="i18n-zh">目录</span>
       <span class="i18n-en">Index</span>
-    </h1>
+    </h2>
 
     <div class="index-list">
       <article class="index-row">
