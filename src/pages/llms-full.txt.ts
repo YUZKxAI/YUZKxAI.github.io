@@ -27,6 +27,9 @@ export const GET: APIRoute = () => {
     '- Theories JSON: https://yuzk.ai/api/theories.json',
     '- Projects JSON: https://yuzk.ai/api/projects.json',
     '- Roles JSON: https://yuzk.ai/api/roles.json',
+    '- Raw Theory Markdown: https://yuzk.ai/theories/<id>.md',
+    '- BibTeX Bibliography: https://yuzk.ai/theories.bib',
+    '- RSS Feed: https://yuzk.ai/rss.xml',
     '- Raw Role Markdown: https://yuzk.ai/roles/<id>.md',
     '',
     '---',
@@ -39,7 +42,8 @@ export const GET: APIRoute = () => {
     parts.push(`### ${entry.title_en} / ${entry.title_zh}`);
     parts.push('');
     parts.push(`- ID: \`${entry.id}\``);
-    parts.push(`- URL: https://yuzk.ai/theories/?entry=${encodeURIComponent(entry.id)}`);
+    parts.push(`- URL: https://yuzk.ai/theories/${encodeURIComponent(entry.id)}/`);
+    parts.push(`- Raw Markdown: https://yuzk.ai/theories/${encodeURIComponent(entry.id)}.md`);
     parts.push(
       `- Domain: ${entry.domain_en} (${entry.domain_zh})${entry.subtopic ? ` · ${entry.subtopic_en || entry.subtopic}` : ''}`
     );

@@ -11,10 +11,23 @@ interface Props {
   description: string;
   active: NavSection;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
+  alternateMarkdown?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, titleEn, description, active, noindex = false } = Astro.props;
+const {
+  title,
+  titleEn,
+  description,
+  active,
+  noindex = false,
+  ogType = 'website',
+  alternateMarkdown,
+  jsonLd,
+} = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://yuzk.ai').toString();
+const jsonLdScript = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 
 <!doctype html>
@@ -25,11 +38,18 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://yuzk.ai'
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="YUZK.AI — AI Theory Anthology"
+      href="/rss.xml"
+    />
+    {alternateMarkdown && <link rel="alternate" type="text/markdown" href={alternateMarkdown} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#09090B" id="meta-theme-color" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content="https://yuzk.ai/og-cover-1200x630.png" />
     <meta property="og:image:width" content="1200" />
@@ -49,6 +69,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://yuzk.ai'
       href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
       rel="stylesheet"
     />
+    {jsonLdScript && <script is:inline type="application/ld+json" set:html={jsonLdScript} />}
     <script is:inline>
       (() => {
         try {

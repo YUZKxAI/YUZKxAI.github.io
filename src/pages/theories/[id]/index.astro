@@ -1,0 +1,363 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import theoriesRaw from '../../../data/theories.json';
+import { renderMarkdownHtml } from '../../../lib/markdown-html';
+import type { TheoriesDataset, TheoryEntry } from '../../../types/content';
+
+interface Props {
+  entry: TheoryEntry;
+  prev: { id: string; title_zh: string; title_en: string } | null;
+  next: { id: string; title_zh: string; title_en: string } | null;
+}
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const dataset = theoriesRaw as TheoriesDataset;
+  const sorted = [...dataset.entries].sort((a, b) => {
+    const cmp = String(b.published || b.year || '').localeCompare(
+      String(a.published || a.year || '')
+    );
+    return cmp !== 0 ? cmp : a.id.localeCompare(b.id);
+  });
+
+  return sorted.map((entry, idx) => {
+    const prevEntry = idx > 0 ? sorted[idx - 1] : null;
+    const nextEntry = idx < sorted.length - 1 ? sorted[idx + 1] : null;
+    return {
+      params: { id: entry.id },
+      props: {
+        entry,
+        prev: prevEntry
+          ? { id: prevEntry.id, title_zh: prevEntry.title_zh, title_en: prevEntry.title_en }
+          : null,
+        next: nextEntry
+          ? { id: nextEntry.id, title_zh: nextEntry.title_zh, title_en: nextEntry.title_en }
+          : null,
+      },
+    };
+  });
+};
+
+const { entry, prev, next } = Astro.props;
+const canonicalUrl = `https://yuzk.ai/theories/${encodeURIComponent(entry.id)}/`;
+const rawMarkdownHref = `/theories/${encodeURIComponent(entry.id)}.md`;
+const backHref = entry.domain === 'agents' ? '/theories/?domain=agents' : '/theories/';
+
+const authorList = entry.authors
+  .split(/,|;|\band\b/i)
+  .map((s) => s.trim())
+  .filter(Boolean)
+  .map((name) => ({ '@type': 'Person', name }));
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: entry.title_zh,
+  alternativeHeadline: entry.title_en || entry.title_zh,
+  description: entry.summary_en || entry.summary_zh,
+  datePublished: entry.published || String(entry.year),
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  author: authorList.length > 0 ? authorList : [{ '@type': 'Organization', name: entry.org }],
+  publisher: {
+    '@type': 'Organization',
+    name: 'YUZK.AI',
+    url: 'https://yuzk.ai/',
+  },
+  keywords: entry.tags.join(', '),
+  ...(entry.paper_url ? { sameAs: entry.paper_url } : {}),
+};
+
+const renderedSections = entry.sections.map((sec) => ({
+  heading: sec.heading,
+  html: renderMarkdownHtml(sec.content),
+}));
+---
+
+<BaseLayout
+  title={`${entry.title_zh} — YUZK.AI`}
+  titleEn={`${entry.title_en || entry.title_zh} — YUZK.AI`}
+  description={entry.summary_zh || entry.summary_en}
+  active="theories"
+  ogType="article"
+  alternateMarkdown={rawMarkdownHref}
+  jsonLd={jsonLd}
+>
+  <article class="article-view" data-back-href={backHref}>
+    <div class="article-topbar">
+      <a class="back-btn" href={backHref}>
+        {entry.domain === 'agents' ? (
+          <>
+            <span class="i18n-zh">← 返回 Agent 编排专题</span>
+            <span class="i18n-en">← Back to Agent Orchestration</span>
+          </>
+        ) : (
+          <>
+            <span class="i18n-zh">← 返回理论集</span>
+            <span class="i18n-en">← Back to Anthology</span>
+          </>
+        )}
+      </a>
+
+      <div class="article-top-meta">
+        <span>
+          {entry.read_minutes} <span class="i18n-zh">分钟阅读</span>
+          <span class="i18n-en">min read</span>
+        </span>
+        <span>·</span>
+        <a href={rawMarkdownHref} class="jump-link">
+          Markdown
+        </a>
+        <span>·</span>
+        <a href="#references" class="jump-link">
+          <span class="i18n-zh">引用与原文 ↓</span>
+          <span class="i18n-en">Citations & Links ↓</span>
+        </a>
+      </div>
+    </div>
+
+    <header class="article-header">
+      <div class="article-meta-line">
+        <span class="article-domain">
+          <span class="i18n-zh">{entry.domain_zh}</span>
+          <span class="i18n-en">{entry.domain_en}</span>
+        </span>
+        {(entry.subtopic_zh || entry.subtopic_en) && (
+          <span class="article-subtopic">
+            <span class="i18n-zh">{entry.subtopic_zh || entry.subtopic_en}</span>
+            <span class="i18n-en">{entry.subtopic_en || entry.subtopic_zh}</span>
+          </span>
+        )}
+        <span>·</span>
+        <time class="mono">{entry.published || entry.year}</time>
+        <span>·</span>
+        <span>{entry.org}</span>
+      </div>
+
+      <h1 class="article-title">
+        <span class="i18n-zh">{entry.title_zh}</span>
+        <span class="i18n-en">{entry.title_en || entry.title_zh}</span>
+      </h1>
+      <p class="article-alt-title">
+        <span class="i18n-zh">{entry.title_en || entry.title_zh}</span>
+        <span class="i18n-en">{entry.title_zh}</span>
+      </p>
+      <p class="article-authors">{entry.authors}</p>
+    </header>
+
+    <aside class="scope-lead" aria-label="Scope and impact">
+      <div class="scope-lead-row">
+        <span class="scope-lead-key">
+          <span class="i18n-zh">作用域</span>
+          <span class="i18n-en">Scope</span>
+        </span>
+        <p class="scope-lead-val">
+          <span class="i18n-zh">{entry.scope_zh}</span>
+          <span class="i18n-en">{entry.scope_en}</span>
+        </p>
+      </div>
+      <div class="scope-lead-row">
+        <span class="scope-lead-key">
+          <span class="i18n-zh">作用</span>
+          <span class="i18n-en">Impact</span>
+        </span>
+        <p class="scope-lead-val">
+          <span class="i18n-zh">{entry.impact_zh}</span>
+          <span class="i18n-en">{entry.impact_en}</span>
+        </p>
+      </div>
+    </aside>
+
+    <div class="article-prose">
+      {renderedSections.map((sec) => (
+        <section class="prose-section">
+          <h2>{sec.heading}</h2>
+          <div class="prose-body" set:html={sec.html} />
+        </section>
+      ))}
+    </div>
+
+    <section id="references" class="article-references" aria-labelledby="refs-heading">
+      <div class="refs-header">
+        <h2 id="refs-heading">
+          <span class="i18n-zh">原文 / 网址 / 作者 / 仓库引用</span>
+          <span class="i18n-en">Paper / Website / Authors / Repository</span>
+        </h2>
+        <div class="citation-actions">
+          <button type="button" class="cite-btn" data-copy-text={entry.citation_md}>
+            <span class="cite-label-default">
+              <span class="i18n-zh">复制 Markdown 引用</span>
+              <span class="i18n-en">Copy Markdown Cite</span>
+            </span>
+            <span class="cite-label-copied">
+              <span class="i18n-zh">已复制</span>
+              <span class="i18n-en">Copied</span>
+            </span>
+          </button>
+          <button type="button" class="cite-btn" data-copy-text={entry.citation_bibtex}>
+            <span class="cite-label-default">
+              <span class="i18n-zh">复制 BibTeX</span>
+              <span class="i18n-en">Copy BibTeX</span>
+            </span>
+            <span class="cite-label-copied">
+              <span class="i18n-zh">已复制</span>
+              <span class="i18n-en">Copied</span>
+            </span>
+          </button>
+          <a class="cite-btn" href={rawMarkdownHref}>
+            <span>.md ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <dl class="ref-list">
+        <div class="ref-item">
+          <dt>
+            <span class="i18n-zh">作者 / 机构</span>
+            <span class="i18n-en">Authors / Org</span>
+          </dt>
+          <dd>
+            {entry.authors} ({entry.org})
+          </dd>
+        </div>
+        <div class="ref-item">
+          <dt>
+            <span class="i18n-zh">论文 / 原文</span>
+            <span class="i18n-en">Original Paper</span>
+          </dt>
+          <dd>
+            {entry.paper_url ? (
+              <a class="ref-link" href={entry.paper_url} target="_blank" rel="noopener noreferrer">
+                {entry.paper_title} ↗
+              </a>
+            ) : (
+              entry.paper_title
+            )}
+          </dd>
+        </div>
+        {entry.website_url && (
+          <div class="ref-item">
+            <dt>
+              <span class="i18n-zh">官方网址</span>
+              <span class="i18n-en">Website</span>
+            </dt>
+            <dd>
+              <a
+                class="ref-link"
+                href={entry.website_url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {entry.website_url} ↗
+              </a>
+            </dd>
+          </div>
+        )}
+        {entry.repo_url && (
+          <div class="ref-item">
+            <dt>
+              <span class="i18n-zh">开源仓库</span>
+              <span class="i18n-en">Repository</span>
+            </dt>
+            <dd>
+              <a class="ref-link" href={entry.repo_url} target="_blank" rel="noopener noreferrer">
+                {entry.repo_url} ↗
+              </a>
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      <div class="article-tags">
+        {entry.tags.map((tag) => (
+          <a class="tag-pill" href={`/theories/?q=${encodeURIComponent(tag)}`}>
+            #{tag}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <nav class="article-pager" aria-label="Article navigation">
+      {prev ? (
+        <a class="pager-btn pager-prev" href={`/theories/${encodeURIComponent(prev.id)}/`}>
+          <span class="pager-dir">
+            <span class="i18n-zh">← 上一篇</span>
+            <span class="i18n-en">← Previous</span>
+          </span>
+          <span class="pager-title">
+            <span class="i18n-zh">{prev.title_zh}</span>
+            <span class="i18n-en">{prev.title_en || prev.title_zh}</span>
+          </span>
+        </a>
+      ) : (
+        <div class="pager-btn pager-prev is-disabled" aria-disabled="true">
+          <span class="pager-dir">
+            <span class="i18n-zh">← 上一篇</span>
+            <span class="i18n-en">← Previous</span>
+          </span>
+          <span class="pager-title">
+            <span class="i18n-zh">已是首篇</span>
+            <span class="i18n-en">First essay</span>
+          </span>
+        </div>
+      )}
+
+      {next ? (
+        <a class="pager-btn pager-next" href={`/theories/${encodeURIComponent(next.id)}/`}>
+          <span class="pager-dir">
+            <span class="i18n-zh">下一篇 →</span>
+            <span class="i18n-en">Next →</span>
+          </span>
+          <span class="pager-title">
+            <span class="i18n-zh">{next.title_zh}</span>
+            <span class="i18n-en">{next.title_en || next.title_zh}</span>
+          </span>
+        </a>
+      ) : (
+        <div class="pager-btn pager-next is-disabled" aria-disabled="true">
+          <span class="pager-dir">
+            <span class="i18n-zh">下一篇 →</span>
+            <span class="i18n-en">Next →</span>
+          </span>
+          <span class="pager-title">
+            <span class="i18n-zh">已是末篇</span>
+            <span class="i18n-en">Last essay</span>
+          </span>
+        </div>
+      )}
+    </nav>
+  </article>
+
+  <script>
+    const copyButtons = document.querySelectorAll<HTMLButtonElement>('button[data-copy-text]');
+    const timers = new WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>();
+
+    copyButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy-text') || '';
+        navigator.clipboard?.writeText(text).catch(() => {});
+        btn.classList.add('is-copied');
+        const prevTimer = timers.get(btn);
+        if (prevTimer) clearTimeout(prevTimer);
+        timers.set(
+          btn,
+          setTimeout(() => {
+            btn.classList.remove('is-copied');
+          }, 1800)
+        );
+      });
+    });
+
+    const articleEl = document.querySelector<HTMLElement>('.article-view');
+    const backHref = articleEl?.dataset.backHref || '/theories/';
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const searchModal = document.getElementById('searchModal') as HTMLDialogElement | null;
+      if (searchModal?.open) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable) return;
+      window.location.href = backHref;
+    });
+  </script>
+</BaseLayout>

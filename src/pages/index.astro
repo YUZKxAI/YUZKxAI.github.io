@@ -253,7 +253,7 @@ function formatStars(n: number): string {
           .filter(Boolean)
           .join(' · ');
         return (
-          <a class="recent-row" href={`/theories/?entry=${encodeURIComponent(entry.id)}`}>
+          <a class="recent-row" href={`/theories/${encodeURIComponent(entry.id)}/`}>
             <span class="recent-date">{dateLabel}</span>
             <span class="recent-main">
               <span class="recent-title">
