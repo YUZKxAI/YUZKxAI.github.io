@@ -12,6 +12,10 @@ updates:
       prefix: chore(deps)
     labels:
       - release:skip
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-major
     groups:
       astro-and-react:
         patterns:

@@ -20,9 +20,9 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/react": "^4.2.0",
+    "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^5.7.0",
+    "astro": "^7.4.14",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
