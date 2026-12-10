@@ -4,6 +4,7 @@ const ROUTES = [
   '/',
   '/theories/',
   '/theories/flashattention-io-aware/',
+  '/tracks/',
   '/projects/',
   '/agents/',
   '/chronicle/',
@@ -189,6 +190,47 @@ test('toggles language/theme and serves /llms.txt', async ({ page, request }) =>
   const rssBody = await rssRes.text();
   expect(rssBody).toContain('<rss version="2.0"');
   expect(rssBody).toContain('https://yuzk.ai/theories/flashattention-io-aware/');
+
+  const tracksApi = await request.get('/api/tracks.json');
+  expect(tracksApi.status()).toBe(200);
+  const tracksJson = await tracksApi.json();
+  expect(tracksJson.count).toBe(tracksJson.tracks.length);
+  expect(tracksJson.count).toBeGreaterThanOrEqual(4);
+
+  expect(errors).toEqual([]);
+});
+
+test('renders bidirectional cross-links across theories, projects, roles, and tracks', async ({
+  page,
+}) => {
+  await stubExternalFonts(page);
+  const errors = attachConsoleGuards(page);
+
+  await page.goto('/theories/langchain-anatomy-agent-harness/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.related-panel')).toBeVisible();
+  await expect(
+    page.locator('.related-panel a[href="/tracks/#agent-harness-engineering"]')
+  ).toBeVisible();
+  await expect(
+    page.locator('.related-panel a[href="/projects/?q=langchain-ai%2Fdeepagents"]')
+  ).toBeVisible();
+
+  await page.goto('/projects/?q=langchain-ai%2Fdeepagents', { waitUntil: 'networkidle' });
+  await expect(
+    page.locator('.repo-relations a[href="/theories/langchain-anatomy-agent-harness/"]')
+  ).toBeVisible();
+
+  await page.goto('/agents/?role=code-reviewer', { waitUntil: 'networkidle' });
+  await expect(page.locator('.related-panel')).toBeVisible();
+  await expect(
+    page.locator('.related-panel a[href="/theories/claude-code-best-practices/"]')
+  ).toBeVisible();
+
+  await page.goto('/tracks/', { waitUntil: 'networkidle' });
+  await expect(page.locator('article.track-section')).toHaveCount(4);
+  await expect(
+    page.locator('#agent-harness-engineering a[href="/theories/langchain-anatomy-agent-harness/"]')
+  ).toBeVisible();
 
   expect(errors).toEqual([]);
 });

@@ -3,23 +3,26 @@ import chronicleRaw from '../data/chronicle.json';
 import projectsRaw from '../data/projects.json';
 import rolesRaw from '../data/roles.json';
 import theoriesRaw from '../data/theories.json';
+import tracksRaw from '../data/tracks.json';
 import type {
   ChronicleDataset,
   ProjectsDataset,
   RolesDataset,
   TheoriesDataset,
+  TracksDataset,
 } from '../types/content';
 
 export const GET: APIRoute = () => {
   const theories = theoriesRaw as TheoriesDataset;
   const projects = projectsRaw as ProjectsDataset;
   const roles = rolesRaw as RolesDataset;
+  const tracks = tracksRaw as TracksDataset;
   const chronicle = chronicleRaw as ChronicleDataset;
 
   const parts: string[] = [
     '# YUZK.AI — Full Static Corpus',
     '',
-    `> Release: ${chronicle.current_version} | Theories: ${theories.entries.length} | Open-Source Repos: ${projects.projects.length} | Agent Roles: ${roles.roles.length}`,
+    `> Release: ${chronicle.current_version} | Theories: ${theories.entries.length} | Open-Source Repos: ${projects.projects.length} | Agent Roles: ${roles.roles.length} | Curated Tracks: ${tracks.tracks.length}`,
     '',
     '## Endpoints',
     '',
@@ -27,6 +30,7 @@ export const GET: APIRoute = () => {
     '- Theories JSON: https://yuzk.ai/api/theories.json',
     '- Projects JSON: https://yuzk.ai/api/projects.json',
     '- Roles JSON: https://yuzk.ai/api/roles.json',
+    '- Tracks JSON: https://yuzk.ai/api/tracks.json',
     '- Raw Theory Markdown: https://yuzk.ai/theories/<id>.md',
     '- BibTeX Bibliography: https://yuzk.ai/theories.bib',
     '- RSS Feed: https://yuzk.ai/rss.xml',
@@ -115,6 +119,23 @@ export const GET: APIRoute = () => {
     parts.push(`- Summary (ZH): ${r.summary_zh}`);
     parts.push('');
     parts.push(r.prompt_markdown.trim());
+    parts.push('');
+  }
+
+  parts.push('---');
+  parts.push('');
+  parts.push(`## Part 4: Curated Tracks (${tracks.tracks.length} Tracks)`);
+  parts.push('');
+
+  for (const t of tracks.tracks) {
+    parts.push(`### ${t.title_en} / ${t.title_zh} (\`${t.id}\`)`);
+    parts.push('');
+    parts.push(`- URL: https://yuzk.ai/tracks/#${encodeURIComponent(t.id)}`);
+    parts.push(`- Summary (EN): ${t.summary_en}`);
+    parts.push(`- Summary (ZH): ${t.summary_zh}`);
+    parts.push(`- Ordered Theories: ${t.steps.map((s) => s.theory_id).join(' -> ')}`);
+    parts.push(`- Reference Projects: ${t.projects.join(', ')}`);
+    parts.push(`- Paired Roles: ${t.roles.join(', ')}`);
     parts.push('');
   }
 

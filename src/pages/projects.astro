@@ -2,9 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectsExplorer from '../components/ProjectsExplorer';
 import projectsRaw from '../data/projects.json';
+import { buildProjectRelationsMap } from '../lib/graph';
 import type { ProjectsDataset } from '../types/content';
 
 const dataset = projectsRaw as ProjectsDataset;
+const relations = buildProjectRelationsMap();
 ---
 
 <BaseLayout
@@ -13,5 +15,5 @@ const dataset = projectsRaw as ProjectsDataset;
   description="YUZK.AI AI Agent 开源库 — 收录 AI Agent 相关开源项目、技能规范、MCP 插件、沙箱、记忆检索与评测工具。"
   active="projects"
 >
-  <ProjectsExplorer client:load dataset={dataset} />
+  <ProjectsExplorer client:load dataset={dataset} relations={relations} />
 </BaseLayout>

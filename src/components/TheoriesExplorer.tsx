@@ -30,6 +30,7 @@ const UI = {
     repoLink: '仓库 ↗',
     readMore: '阅读全文 →',
     minRead: '分钟阅读',
+    tracksLink: '专题路径',
     bibLink: 'BibTeX',
     rssLink: 'RSS',
   },
@@ -59,6 +60,7 @@ const UI = {
     repoLink: 'Repo ↗',
     readMore: 'Read Essay →',
     minRead: 'min read',
+    tracksLink: 'Tracks',
     bibLink: 'BibTeX',
     rssLink: 'RSS',
   },
@@ -401,6 +403,8 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoryCatalogDa
               : `${filtered.length} / ${entries.length} ${dict.showingUnit}`}
           </span>
           <span className="catalog-status-links">
+            <a href="/tracks/">{dict.tracksLink}</a>
+            <span>·</span>
             <a href="/theories.bib">{dict.bibLink}</a>
             <span>·</span>
             <a href="/rss.xml">{dict.rssLink}</a>

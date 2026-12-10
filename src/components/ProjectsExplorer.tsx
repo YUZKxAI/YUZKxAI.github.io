@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ProjectRelations } from '../lib/graph';
 import { usePrefs } from '../lib/prefs';
 import type { ProjectsDataset } from '../types/content';
 
@@ -19,6 +20,8 @@ const UI = {
     resetFilters: '重置筛选',
     showingUnit: '个项目',
     bestForLabel: '适用场景:',
+    relatedLabel: '关联理论:',
+    relatedRoleLabel: '关联角色:',
     copyCmd: '复制',
     copiedCmd: '已复制',
   },
@@ -36,6 +39,8 @@ const UI = {
     resetFilters: 'Reset filters',
     showingUnit: 'repos',
     bestForLabel: 'Best for:',
+    relatedLabel: 'Theories:',
+    relatedRoleLabel: 'Roles:',
     copyCmd: 'Copy',
     copiedCmd: 'Copied',
   },
@@ -46,7 +51,13 @@ function formatStars(n: number): string {
   return String(n);
 }
 
-export default function ProjectsExplorer({ dataset }: { dataset: ProjectsDataset }) {
+export default function ProjectsExplorer({
+  dataset,
+  relations = {},
+}: {
+  dataset: ProjectsDataset;
+  relations?: Record<string, ProjectRelations>;
+}) {
   const { lang } = usePrefs();
   const dict = UI[lang];
   const projects = dataset.projects;
@@ -380,6 +391,44 @@ export default function ProjectsExplorer({ dataset }: { dataset: ProjectsDataset
                   <span className="repo-bestfor-key">{dict.bestForLabel}</span>
                   {lang === 'zh' ? p.best_for_zh : p.best_for_en}
                 </p>
+
+                {relations[p.id] &&
+                  (relations[p.id].theories.length > 0 || relations[p.id].roles.length > 0) && (
+                    <div className="repo-relations">
+                      {relations[p.id].theories.length > 0 && (
+                        <div className="repo-rel-row">
+                          <span className="repo-rel-key">{dict.relatedLabel}</span>
+                          <div className="repo-rel-links">
+                            {relations[p.id].theories.slice(0, 3).map((t) => (
+                              <a
+                                key={t.id}
+                                className="repo-rel-link"
+                                href={`/theories/${encodeURIComponent(t.id)}/`}
+                              >
+                                {lang === 'zh' ? t.title_zh : t.title_en}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {relations[p.id].roles.length > 0 && (
+                        <div className="repo-rel-row">
+                          <span className="repo-rel-key">{dict.relatedRoleLabel}</span>
+                          <div className="repo-rel-links">
+                            {relations[p.id].roles.map((r) => (
+                              <a
+                                key={r.id}
+                                className="repo-rel-link"
+                                href={`/agents/?role=${encodeURIComponent(r.id)}`}
+                              >
+                                {lang === 'zh' ? r.name_zh : r.name_en}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                 <div className="repo-foot">
                   <div className="repo-tags">

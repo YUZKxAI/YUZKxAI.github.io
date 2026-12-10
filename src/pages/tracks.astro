@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTracks, resolveTrackEntities } from '../lib/graph';
+
+const resolvedTracks = getTracks().map(resolveTrackEntities);
+
+function formatStars(n: number): string {
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(n);
+}
+---
+
+<BaseLayout
+  title="专题路径 — YUZK.AI"
+  titleEn="Curated Tracks — YUZK.AI"
+  description="按工程主题串联 AI 理论文章、开源参考实现与 Agent 角色提示词的结构化学习与落地路径。"
+  active="theories"
+>
+  <section class="page-intro" aria-labelledby="tracks-title">
+    <h1 id="tracks-title">
+      <span class="i18n-zh">专题路径</span>
+      <span class="i18n-en">Curated Tracks</span>
+    </h1>
+    <p class="page-subtitle">
+      <span class="i18n-zh">串联理论文章、开源实现与角色规范的结构化阅读路线。</span>
+      <span class="i18n-en">
+        Ordered tracks linking theory essays, open-source implementations, and role specs.
+      </span>
+    </p>
+
+    <nav class="track-jump-nav" aria-label="Tracks index">
+      {resolvedTracks.map(({ track, steps }) => (
+        <a class="index-chip" href={`#${track.id}`}>
+          <span class="i18n-zh">{track.title_zh}</span>
+          <span class="i18n-en">{track.title_en}</span>
+          <span class="track-chip-count">{steps.length}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  <section class="track-list" aria-label="Curated tracks">
+    {resolvedTracks.map(({ track, steps, projects, roles }, idx) => (
+      <article id={track.id} class="track-section">
+        <header class="track-head">
+          <div class="track-kicker">
+            <span>0{idx + 1}</span>
+            <span>·</span>
+            <span>
+              {steps.length} <span class="i18n-zh">篇理论</span>
+              <span class="i18n-en">essays</span>
+            </span>
+            <span>·</span>
+            <span>
+              {projects.length} <span class="i18n-zh">个项目</span>
+              <span class="i18n-en">repos</span>
+            </span>
+            <span>·</span>
+            <span>
+              {roles.length} <span class="i18n-zh">个角色</span>
+              <span class="i18n-en">roles</span>
+            </span>
+          </div>
+          <h2 class="track-title">
+            <span class="i18n-zh">{track.title_zh}</span>
+            <span class="i18n-en">{track.title_en}</span>
+          </h2>
+          <p class="track-summary">
+            <span class="i18n-zh">{track.summary_zh}</span>
+            <span class="i18n-en">{track.summary_en}</span>
+          </p>
+          <p class="track-audience">
+            <span class="track-audience-key">
+              <span class="i18n-zh">适用对象:</span>
+              <span class="i18n-en">Audience:</span>
+            </span>
+            <span class="i18n-zh">{track.audience_zh}</span>
+            <span class="i18n-en">{track.audience_en}</span>
+          </p>
+        </header>
+
+        <ol class="track-steps">
+          {steps.map(({ index, note_zh, note_en, entry }) => (
+            <li class="track-step">
+              <a class="track-step-link" href={`/theories/${encodeURIComponent(entry.id)}/`}>
+                <span class="track-step-num">{String(index).padStart(2, '0')}</span>
+                <span class="track-step-body">
+                  <span class="track-step-title">
+                    <span class="i18n-zh">{entry.title_zh}</span>
+                    <span class="i18n-en">{entry.title_en || entry.title_zh}</span>
+                  </span>
+                  <span class="track-step-note">
+                    <span class="i18n-zh">{note_zh}</span>
+                    <span class="i18n-en">{note_en}</span>
+                  </span>
+                  <span class="track-step-meta">
+                    <span class="i18n-zh">{entry.domain_zh}</span>
+                    <span class="i18n-en">{entry.domain_en}</span>
+                    <span>·</span>
+                    <span>{entry.year}</span>
+                    <span>·</span>
+                    <span>{entry.org}</span>
+                  </span>
+                </span>
+                <span class="track-step-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <div class="track-paired">
+          {projects.length > 0 && (
+            <div class="track-paired-group">
+              <h3 class="track-paired-heading">
+                <span class="i18n-zh">配套开源实现</span>
+                <span class="i18n-en">Reference Implementations</span>
+              </h3>
+              <div class="related-chip-list">
+                {projects.map((p) => (
+                  <a class="related-chip" href={`/projects/?q=${encodeURIComponent(p.repo)}`}>
+                    <span class="related-chip-main">{p.repo}</span>
+                    <span class="related-chip-meta">★ {formatStars(p.stars)}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {roles.length > 0 && (
+            <div class="track-paired-group">
+              <h3 class="track-paired-heading">
+                <span class="i18n-zh">配套 Agent 角色</span>
+                <span class="i18n-en">Paired Agent Roles</span>
+              </h3>
+              <div class="related-chip-list">
+                {roles.map((r) => (
+                  <a class="related-chip" href={`/agents/?role=${encodeURIComponent(r.id)}`}>
+                    <span class="related-chip-main">
+                      <span class="i18n-zh">{r.name_zh}</span>
+                      <span class="i18n-en">{r.name_en}</span>
+                    </span>
+                    <span class="related-chip-meta">{r.id}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
