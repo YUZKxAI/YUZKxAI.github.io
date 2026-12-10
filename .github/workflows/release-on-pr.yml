@@ -8,8 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  pages: write
-  id-token: write
+  actions: write
 
 jobs:
   release:
@@ -116,12 +115,7 @@ jobs:
           echo "released=true" >> "$GITHUB_OUTPUT"
           echo "tag=${NEXT}" >> "$GITHUB_OUTPUT"
 
-  deploy:
-    needs: release
-    if: needs.release.outputs.released == 'true'
-    uses: ./.github/workflows/deploy.yml
-    with:
-      ref: ${{ needs.release.outputs.tag }}
+          gh workflow run deploy.yml --ref main
 
   sync-project:
     needs: release
