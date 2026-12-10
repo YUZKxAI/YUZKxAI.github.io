@@ -4,9 +4,30 @@ interface Props {
   className?: string;
   monoDot?: boolean;
   variant?: 'auto' | 'display' | 'optical';
+  preset?: 'emblem' | 'nav' | 'footer';
+  priority?: boolean;
 }
 
-const { size = 24, className = '', monoDot = false, variant = 'auto' } = Astro.props;
+const {
+  size = 24,
+  className = '',
+  monoDot = false,
+  variant = 'auto',
+  preset,
+  priority = false,
+} = Astro.props;
+
+const PRESETS = {
+  emblem: { base: 'koi-emblem', defaultSize: 148 },
+  nav: { base: 'koi-nav', defaultSize: 22 },
+  footer: { base: 'koi-footer', defaultSize: 16 },
+} as const;
+
+const presetConfig = preset ? PRESETS[preset] : null;
+const imgSize = presetConfig ? (size ?? presetConfig.defaultSize) : size;
+const buildSrcSet = (base: string, theme: 'dark' | 'light') =>
+  `/brand/${base}-${theme}-1x.png 1x, /brand/${base}-${theme}-2x.png 2x, /brand/${base}-${theme}-3x.png 3x, /brand/${base}-${theme}-4x.png 4x`;
+
 const useOptical = variant === 'optical' || (variant === 'auto' && size <= 32);
 
 const DISPLAY_PATH =
@@ -20,15 +41,44 @@ const orbCx = useOptical ? 328 : 323;
 const orbR = useOptical ? 48 : 40;
 ---
 
-<svg
-  class={className}
-  viewBox="64 64 384 384"
-  width={size}
-  height={size}
-  fill="none"
-  shape-rendering="geometricPrecision"
-  aria-hidden="true"
->
-  <path fill-rule="evenodd" clip-rule="evenodd" d={koiPath} fill="currentColor" />
-  <circle cx={orbCx} cy="256" r={orbR} fill={monoDot ? 'currentColor' : 'var(--signal)'} />
-</svg>
+{presetConfig ? (
+  <>
+    <img
+      class={`koi-img koi-img-dark${className ? ` ${className}` : ''}`}
+      src={`/brand/${presetConfig.base}-dark-2x.png`}
+      srcset={buildSrcSet(presetConfig.base, 'dark')}
+      width={imgSize}
+      height={imgSize}
+      alt=""
+      aria-hidden="true"
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : undefined}
+      draggable="false"
+    />
+    <img
+      class={`koi-img koi-img-light${className ? ` ${className}` : ''}`}
+      src={`/brand/${presetConfig.base}-light-2x.png`}
+      srcset={buildSrcSet(presetConfig.base, 'light')}
+      width={imgSize}
+      height={imgSize}
+      alt=""
+      aria-hidden="true"
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : undefined}
+      draggable="false"
+    />
+  </>
+) : (
+  <svg
+    class={className}
+    viewBox="64 64 384 384"
+    width={size}
+    height={size}
+    fill="none"
+    shape-rendering="geometricPrecision"
+    aria-hidden="true"
+  >
+    <path fill-rule="evenodd" clip-rule="evenodd" d={koiPath} fill="currentColor" />
+    <circle cx={orbCx} cy="256" r={orbR} fill={monoDot ? 'currentColor' : 'var(--signal)'} />
+  </svg>
+)}
