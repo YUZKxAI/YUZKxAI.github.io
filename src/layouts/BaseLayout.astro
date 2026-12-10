@@ -1,6 +1,7 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SearchModal from '../components/SearchModal.astro';
 import type { NavSection } from '../types/content';
 import '../styles/global.css';
 
@@ -103,8 +104,25 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://yuzk.ai'
 
     <SiteFooter />
 
+    <SearchModal />
+
     <script>
       import { toggleLang, toggleTheme } from '../lib/prefs';
+
+      interface PagefindResultData {
+        url: string;
+        excerpt?: string;
+        meta?: Record<string, string>;
+      }
+
+      interface PagefindSearchResponse {
+        results: Array<{ data: () => Promise<PagefindResultData> }>;
+      }
+
+      interface PagefindModule {
+        init?: () => Promise<void>;
+        search: (query: string) => Promise<PagefindSearchResponse>;
+      }
 
       document.getElementById('langToggle')?.addEventListener('click', toggleLang);
       document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
@@ -119,7 +137,221 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://yuzk.ai'
       window.addEventListener('scroll', updateScroll, { passive: true });
       updateScroll();
 
+      const searchModal = document.getElementById('searchModal') as HTMLDialogElement | null;
+      const searchInput = document.getElementById('searchInput') as HTMLInputElement | null;
+      const searchResultsEl = document.getElementById('searchResults');
+      const searchToggle = document.getElementById('searchToggle');
+      const searchClose = document.getElementById('searchClose');
+
+      let pagefindMod: PagefindModule | null = null;
+      let pagefindPromise: Promise<PagefindModule | null> | null = null;
+      let searchTimer: ReturnType<typeof setTimeout> | undefined;
+      let activeIndex = -1;
+      let searchSeq = 0;
+
+      function currentLang(): 'zh' | 'en' {
+        return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+      }
+
+      function escapeHtml(value: string): string {
+        return value
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeExcerpt(raw: string): string {
+        return escapeHtml(raw)
+          .replace(/&lt;mark&gt;/gi, '<mark>')
+          .replace(/&lt;\/mark&gt;/gi, '</mark>');
+      }
+
+      async function loadPagefind(): Promise<PagefindModule | null> {
+        if (pagefindMod) return pagefindMod;
+        if (!pagefindPromise) {
+          const pagefindUrl = '/pagefind/pagefind.js';
+          pagefindPromise = (async () => {
+            try {
+              const mod = (await import(/* @vite-ignore */ pagefindUrl)) as PagefindModule;
+              if (typeof mod.init === 'function') {
+                await mod.init();
+              }
+              pagefindMod = mod;
+              return mod;
+            } catch {
+              return null;
+            }
+          })();
+        }
+        return pagefindPromise;
+      }
+
+      function renderIdleState() {
+        if (!searchResultsEl) return;
+        activeIndex = -1;
+        const lang = currentLang();
+        const hint =
+          lang === 'en'
+            ? 'Type keywords to search across theories, repositories, roles, and chronicle.'
+            : '输入关键词，跨理论集、开源库、角色库与编年史检索。';
+        searchResultsEl.innerHTML = `<div class="search-empty">${escapeHtml(hint)}</div>`;
+      }
+
+      function setActiveResult(nextIdx: number) {
+        if (!searchResultsEl) return;
+        const items = Array.from(
+          searchResultsEl.querySelectorAll<HTMLAnchorElement>('.search-item')
+        );
+        if (items.length === 0) {
+          activeIndex = -1;
+          return;
+        }
+        activeIndex = ((nextIdx % items.length) + items.length) % items.length;
+        items.forEach((item, idx) => {
+          const isActive = idx === activeIndex;
+          item.classList.toggle('is-active', isActive);
+          item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            item.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      }
+
+      async function runSearch(query: string) {
+        if (!searchResultsEl) return;
+        const trimmed = query.trim();
+        if (!trimmed) {
+          renderIdleState();
+          return;
+        }
+
+        const seq = ++searchSeq;
+        const pf = await loadPagefind();
+        if (seq !== searchSeq) return;
+
+        if (!pf) {
+          const msg =
+            currentLang() === 'en'
+              ? 'Search index is built during production build.'
+              : '搜索索引仅在静态构建产物中提供。';
+          searchResultsEl.innerHTML = `<div class="search-empty">${escapeHtml(msg)}</div>`;
+          return;
+        }
+
+        const res = await pf.search(trimmed);
+        if (seq !== searchSeq) return;
+
+        const top = await Promise.all(res.results.slice(0, 12).map((r) => r.data()));
+        if (seq !== searchSeq) return;
+
+        if (top.length === 0) {
+          const msg = currentLang() === 'en' ? 'No matching entries found.' : '未找到匹配内容。';
+          searchResultsEl.innerHTML = `<div class="search-empty">${escapeHtml(msg)}</div>`;
+          activeIndex = -1;
+          return;
+        }
+
+        const lang = currentLang();
+        searchResultsEl.innerHTML = top
+          .map((item, idx) => {
+            const meta = item.meta || {};
+            const title =
+              lang === 'en'
+                ? meta.title_en || meta.title || item.url
+                : meta.title_zh || meta.title || item.url;
+            const badge =
+              lang === 'en'
+                ? meta.badge_en || meta.section || ''
+                : meta.badge_zh || meta.section || '';
+            const sub = meta.sub || '';
+            const excerpt = item.excerpt ? sanitizeExcerpt(item.excerpt) : '';
+            return `<a class="search-item${idx === 0 ? ' is-active' : ''}" href="${escapeHtml(item.url)}" role="option" aria-selected="${idx === 0 ? 'true' : 'false'}">
+              <div class="search-item-top">
+                <span class="search-item-title">${escapeHtml(title)}</span>
+                ${badge ? `<span class="search-item-badge">${escapeHtml(badge)}</span>` : ''}
+              </div>
+              ${sub ? `<div class="search-item-sub">${escapeHtml(sub)}</div>` : ''}
+              ${excerpt ? `<div class="search-item-excerpt">${excerpt}</div>` : ''}
+            </a>`;
+          })
+          .join('');
+        activeIndex = 0;
+      }
+
+      function openSearch() {
+        if (!searchModal || !searchInput) return;
+        if (!searchModal.open) {
+          searchModal.showModal();
+        }
+        void loadPagefind();
+        if (searchInput.value.trim()) {
+          void runSearch(searchInput.value);
+        } else {
+          renderIdleState();
+        }
+        requestAnimationFrame(() => searchInput.focus());
+      }
+
+      function closeSearch() {
+        if (searchModal?.open) {
+          searchModal.close();
+        }
+      }
+
+      searchToggle?.addEventListener('click', openSearch);
+      searchClose?.addEventListener('click', closeSearch);
+      searchModal?.addEventListener('click', (e) => {
+        if (e.target === searchModal) {
+          closeSearch();
+        }
+      });
+
+      searchResultsEl?.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('.search-item')) {
+          closeSearch();
+        }
+      });
+
+      searchInput?.addEventListener('input', () => {
+        if (searchTimer) clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          void runSearch(searchInput.value);
+        }, 80);
+      });
+
+      searchInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeSearch();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setActiveResult(activeIndex + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setActiveResult(activeIndex - 1);
+        } else if (e.key === 'Enter' && searchResultsEl) {
+          const active = searchResultsEl.querySelector<HTMLAnchorElement>('.search-item.is-active');
+          if (active) {
+            e.preventDefault();
+            closeSearch();
+            window.location.href = active.getAttribute('href') || '/';
+          }
+        }
+      });
+
       document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (searchModal?.open) {
+            closeSearch();
+          } else {
+            openSearch();
+          }
+          return;
+        }
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         const target = e.target as HTMLElement | null;
         const tag = target?.tagName || '';

@@ -134,5 +134,64 @@ test('toggles language/theme and serves /llms.txt', async ({ page, request }) =>
   expect(llmsRes.status()).toBe(200);
   const llmsBody = await llmsRes.text();
   expect(llmsBody).toContain('YUZK.AI');
+  expect(llmsBody).toContain('/llms-full.txt');
+  expect(llmsBody).toContain('/api/theories.json');
+
+  const llmsFullRes = await request.get('/llms-full.txt');
+  expect(llmsFullRes.status()).toBe(200);
+  const llmsFullBody = await llmsFullRes.text();
+  expect(llmsFullBody).toContain('Part 1: AI Theory Anthology');
+  expect(llmsFullBody).toContain('Part 2: AI Agent Open Source Directory');
+  expect(llmsFullBody).toContain('Part 3: Agent Role Library');
+
+  const theoriesApi = await request.get('/api/theories.json');
+  expect(theoriesApi.status()).toBe(200);
+  const theoriesJson = await theoriesApi.json();
+  expect(theoriesJson.count).toBe(theoriesJson.entries.length);
+
+  const projectsApi = await request.get('/api/projects.json');
+  expect(projectsApi.status()).toBe(200);
+  const projectsJson = await projectsApi.json();
+  expect(projectsJson.count).toBe(projectsJson.projects.length);
+
+  const rolesApi = await request.get('/api/roles.json');
+  expect(rolesApi.status()).toBe(200);
+  const rolesJson = await rolesApi.json();
+  expect(rolesJson.count).toBe(rolesJson.roles.length);
+
+  const roleMdRes = await request.get('/roles/code-reviewer.md');
+  expect(roleMdRes.status()).toBe(200);
+  const roleMdBody = await roleMdRes.text();
+  expect(roleMdBody).toContain('id: code-reviewer');
+  expect(roleMdBody).toContain('## 角色定位');
+
+  expect(errors).toEqual([]);
+});
+
+test('opens Cmd+K Pagefind global search and returns results', async ({ page }) => {
+  await stubExternalFonts(page);
+  const errors = attachConsoleGuards(page);
+
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  await page.click('#searchToggle');
+  await expect(page.locator('#searchModal')).toHaveAttribute('open', '');
+
+  await page.fill('#searchInput', 'FlashAttention');
+  const flashLink = page.locator(
+    '#searchResults a.search-item[href="/theories/?entry=flashattention-io-aware"]'
+  );
+  await expect(flashLink).toBeVisible();
+
+  await page.fill('#searchInput', '编排');
+  await expect(page.locator('#searchResults a.search-item').first()).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#searchModal')).not.toHaveAttribute('open', '');
+
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#searchModal')).toHaveAttribute('open', '');
+  await page.keyboard.press('Escape');
+
   expect(errors).toEqual([]);
 });

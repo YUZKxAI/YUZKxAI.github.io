@@ -8,6 +8,8 @@ Public static portal for [yuzk.ai](https://yuzk.ai): AI theory anthology (`/theo
 ## Stack (`TypeScript + Rust`)
 
 - **Web Portal**: Astro 5, React 19, TypeScript (strict), Tailwind CSS v4, Prettier.
+- **Static Agent Endpoints**: Build-time `/llms.txt`, `/llms-full.txt`, `/api/theories.json`, `/api/projects.json`, `/api/roles.json`, and `/roles/<id>.md`.
+- **Global Search**: Static Pagefind index (`dist/pagefind/`) with `Cmd+K` / `Ctrl+K` modal.
 - **Validation & Auditing (`tools/yuzk-check`)**: Rust CLI for deterministic JSON schema validation (`validate`) and concurrent external link auditing (`links`).
 - **Browser Gate**: Playwright desktop (`780px` column, `60px` header) and mobile (`390px` zero-overflow + `.mobile-nav`) regression suite.
 
@@ -18,16 +20,18 @@ Run inside `repos/YUZKxAI.github.io`:
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Regenerate `chronicle.json` and start Astro dev server |
-| `npm run build` | Regenerate `chronicle.json` and build static site into `dist/` |
+| `npm run build` | Regenerate `chronicle.json`, build static site, and build Pagefind index |
+| `npm run search:index` | Rebuild `dist/pagefind/` search index from `src/data/*.json` |
 | `npm run check` | Run `astro check && tsc --noEmit` |
 | `npm run format` / `npm run format:check` | Format or verify code style with Prettier |
 | `npm run test:version` | Run SemVer calculator unit tests (`scripts/compute-next-version.mjs`) |
 | `npm run test:rust` | Run `cargo fmt --check`, `cargo clippy -D warnings`, and `cargo test` |
 | `npm run validate:data` | Run `yuzk-check validate` against `src/data/*.json` |
-| `npm run test:e2e` | Run Playwright layout & console regression suite against `dist/` |
+| `npm run test:e2e` | Run Playwright layout, endpoint, search & console regression suite against `dist/` |
 | `npm run sync-data` | Sync built JSON datasets from sibling private source repositories |
 
 ## Governance
 
 - Planning Board: [YUZKxAI Project #1](https://github.com/orgs/YUZKxAI/projects/1)
+- Community: [GitHub Discussions](https://github.com/YUZKxAI/YUZKxAI.github.io/discussions)
 - Security Policy: [Organization Security Policy](https://github.com/YUZKxAI/.github/blob/main/SECURITY.md)

@@ -21,6 +21,14 @@ export const GET: APIRoute = () => {
     '',
     `> Structured index of AI theory papers & engineering notes (${theories.entries.length}), open-source AI agent repositories (${projects.projects.length}), and agent role prompt specs (${roles.roles.length}). Current release: ${chronicle.current_version}.`,
     '',
+    '## Machine-Readable Endpoints',
+    '',
+    '- [Full Corpus (llms-full.txt)](https://yuzk.ai/llms-full.txt): Complete plain-text anthology, directory, and agent system prompts',
+    `- [Theories JSON](/api/theories.json): https://yuzk.ai/api/theories.json (${theories.entries.length} entries)`,
+    `- [Projects JSON](/api/projects.json): https://yuzk.ai/api/projects.json (${projects.projects.length} repositories)`,
+    `- [Roles JSON](/api/roles.json): https://yuzk.ai/api/roles.json (${roles.roles.length} roles)`,
+    '- [Raw Role Markdown](/roles/code-reviewer.md): Individual raw prompt specs at `https://yuzk.ai/roles/<id>.md`',
+    '',
     '## Sections',
     '',
     `- [Home](https://yuzk.ai/): Directory overview, latest theories, and top open-source repositories`,
@@ -47,7 +55,7 @@ export const GET: APIRoute = () => {
     '',
     ...roles.roles.map(
       (r) =>
-        `- [${r.name_en} (${r.name_zh})](https://yuzk.ai/agents/?role=${encodeURIComponent(r.id)}): ${r.summary_en}`
+        `- [${r.name_en} (${r.name_zh})](https://yuzk.ai/agents/?role=${encodeURIComponent(r.id)}) ([raw .md](https://yuzk.ai/roles/${encodeURIComponent(r.id)}.md)): ${r.summary_en}`
     ),
     '',
   ];
