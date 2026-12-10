@@ -1,4 +1,4 @@
-export type NavSection = 'home' | 'agents' | 'theories' | 'projects';
+export type NavSection = 'home' | 'agents' | 'theories' | 'projects' | 'chronicle';
 
 export interface RoleCategory {
   id: string;
@@ -136,4 +136,34 @@ export interface ProjectsDataset {
   categories: ProjectCategory[];
   kinds: ProjectKind[];
   projects: OpenSourceProject[];
+}
+
+export interface ChronicleMilestone {
+  date: string;
+  title_zh: string;
+  title_en: string;
+  note_zh: string;
+  note_en: string;
+  commit?: string;
+  href?: string;
+  link_label_zh?: string;
+  link_label_en?: string;
+}
+
+export interface ChronicleRelease {
+  version: string;
+  current?: boolean;
+  date_range: string;
+  title_zh: string;
+  title_en: string;
+  summary_zh: string;
+  summary_en: string;
+  snapshot_zh: string[];
+  snapshot_en: string[];
+  milestones: ChronicleMilestone[];
+}
+
+export interface ChronicleDataset {
+  current_version: string;
+  releases: ChronicleRelease[];
 }

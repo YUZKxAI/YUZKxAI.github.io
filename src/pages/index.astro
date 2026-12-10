@@ -3,16 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import rolesRaw from '../data/roles.json';
 import theoriesRaw from '../data/theories.json';
 import projectsRaw from '../data/projects.json';
-import type { RolesDataset, TheoriesDataset, ProjectsDataset, OpenSourceProject } from '../types/content';
+import chronicleRaw from '../data/chronicle.json';
+import type {
+  RolesDataset,
+  TheoriesDataset,
+  ProjectsDataset,
+  ChronicleDataset,
+  OpenSourceProject,
+} from '../types/content';
 
 const rolesData = rolesRaw as RolesDataset;
 const theoriesData = theoriesRaw as TheoriesDataset;
 const projectsData = projectsRaw as ProjectsDataset;
+const chronicleData = chronicleRaw as ChronicleDataset;
 
 const theoriesCount = theoriesData.entries.length;
 const agentTopicCount = theoriesData.entries.filter((e) => e.domain === 'agents').length;
 const projectsCount = projectsData.projects.length;
 const rolesCount = rolesData.roles.length;
+const currentVersion = chronicleData.current_version;
 
 const recentTheories = [...theoriesData.entries]
   .sort((a, b) => String(b.published || b.year || '').localeCompare(String(a.published || a.year || '')))
@@ -43,8 +52,11 @@ function formatStars(n: number): string {
   <section id="top" class="home-topbar">
     <div class="opening-meta">
       <span class="pulse-dot" aria-hidden="true"></span>
-      <span class="i18n-zh">YUZK.AI · {theoriesCount} 篇理论 · {projectsCount} 个项目 · {rolesCount} 个角色</span>
-      <span class="i18n-en">YUZK.AI · {theoriesCount} essays · {projectsCount} repos · {rolesCount} roles</span>
+      <span>
+        YUZK.AI · <a class="topbar-ver" href="/chronicle/">{currentVersion}</a> ·{' '}
+        <span class="i18n-zh">{theoriesCount} 篇理论 · {projectsCount} 个项目 · {rolesCount} 个角色</span>
+        <span class="i18n-en">{theoriesCount} essays · {projectsCount} repos · {rolesCount} roles</span>
+      </span>
     </div>
     <div class="opening-keys hide-sm">
       <span><kbd>T</kbd> <span class="i18n-zh">主题</span><span class="i18n-en">Theme</span></span>
@@ -130,6 +142,20 @@ function formatStars(n: number): string {
         <p class="index-row-desc">
           <span class="i18n-zh">常用 Agent 角色提示词整理，支持检索与 Markdown / .mdc / JSON / YAML 导出。</span>
           <span class="i18n-en">Collected agent role prompts with search and Markdown / Cursor .mdc / JSON / YAML export.</span>
+        </p>
+      </article>
+
+      <article class="index-row">
+        <a class="index-row-head" href="/chronicle/">
+          <span class="index-row-title">
+            <span class="i18n-zh">编年史</span><span class="i18n-en">Chronicle</span>
+          </span>
+          <span class="index-row-count">{currentVersion}</span>
+          <span class="index-row-arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="index-row-desc">
+          <span class="i18n-zh">记录 yuzk.ai 从第一版开始的版本演进、架构变更与内容节点。</span>
+          <span class="i18n-en">Version history, architectural shifts, and milestones of yuzk.ai starting from v1.0.</span>
         </p>
       </article>
     </div>

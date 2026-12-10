@@ -38,6 +38,13 @@ const { active } = Astro.props;
       >
         <span class="i18n-zh">角色库</span><span class="i18n-en">Roles</span>
       </a>
+      <a
+        class={`nav-link${active === 'chronicle' ? ' is-active' : ''}`}
+        href="/chronicle/"
+        aria-current={active === 'chronicle' ? 'page' : undefined}
+      >
+        <span class="i18n-zh">编年史</span><span class="i18n-en">Chronicle</span>
+      </a>
 
       <div class="nav-controls">
         <button

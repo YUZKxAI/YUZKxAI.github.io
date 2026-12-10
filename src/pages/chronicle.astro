@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import chronicleRaw from '../data/chronicle.json';
+import type { ChronicleDataset } from '../types/content';
+
+const dataset = chronicleRaw as ChronicleDataset;
+const releases = dataset.releases;
+const totalMilestones = releases.reduce((sum, r) => sum + r.milestones.length, 0);
+const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
+---
+
+<BaseLayout
+  title="编年史 — YUZK.AI"
+  titleEn="Chronicle — YUZK.AI"
+  description="记录 yuzk.ai 从 v1.0 开始的版本演进、架构变更与内容节点。"
+  active="chronicle"
+>
+  <section id="top" class="page-intro">
+    <h1>
+      <span class="i18n-zh">编年史</span>
+      <span class="i18n-en">Chronicle</span>
+    </h1>
+    <p class="page-subtitle">
+      <span class="i18n-zh">记录 yuzk.ai 从第一版开始的版本演进、架构变更与内容节点。</span>
+      <span class="i18n-en">Version history, architectural shifts, and content milestones of yuzk.ai starting from v1.0.</span>
+    </p>
+
+    <div class="chronicle-meta">
+      <span class="i18n-zh">
+        当前版本 <span class="mono">{dataset.current_version}</span> · {releases.length} 个版本 · {totalMilestones} 条记录
+      </span>
+      <span class="i18n-en">
+        Current <span class="mono">{dataset.current_version}</span> · {releases.length} release · {totalMilestones} entries
+      </span>
+    </div>
+  </section>
+
+  <section class="chronicle-releases" aria-label="Release timeline">
+    {
+      releases.map((release) => (
+        <article class="chronicle-release" id={release.version}>
+          <header class="release-head">
+            <div class="release-top">
+              <div class="release-ver-group">
+                <span class="release-ver">{release.version}</span>
+                {release.current && (
+                  <span class="release-current">
+                    <span class="status-dot" aria-hidden="true" />
+                    <span class="i18n-zh">当前版本</span>
+                    <span class="i18n-en">Current</span>
+                  </span>
+                )}
+              </div>
+              <span class="release-dates">{release.date_range}</span>
+            </div>
+
+            <h2 class="release-title">
+              <span class="i18n-zh">{release.title_zh}</span>
+              <span class="i18n-en">{release.title_en}</span>
+            </h2>
+
+            <p class="release-summary">
+              <span class="i18n-zh">{release.summary_zh}</span>
+              <span class="i18n-en">{release.summary_en}</span>
+            </p>
+
+            <div class="release-snapshot">
+              <span class="i18n-zh">{release.snapshot_zh.join(' · ')}</span>
+              <span class="i18n-en">{release.snapshot_en.join(' · ')}</span>
+            </div>
+          </header>
+
+          <div class="timeline-list">
+            {release.milestones.map((item) => (
+              <div class="timeline-row">
+                <time class="timeline-date" datetime={item.date}>
+                  {item.date}
+                </time>
+                <div class="timeline-body">
+                  <h3 class="timeline-title">
+                    <span class="i18n-zh">{item.title_zh}</span>
+                    <span class="i18n-en">{item.title_en}</span>
+                  </h3>
+                  <p class="timeline-note">
+                    <span class="i18n-zh">{item.note_zh}</span>
+                    <span class="i18n-en">{item.note_en}</span>
+                  </p>
+                  {(item.href || item.commit) && (
+                    <div class="timeline-links">
+                      {item.href && (
+                        <a class="timeline-link" href={item.href}>
+                          <span class="i18n-zh">{item.link_label_zh || '查看页面'} →</span>
+                          <span class="i18n-en">{item.link_label_en || 'View'} →</span>
+                        </a>
+                      )}
+                      {item.commit && (
+                        <a
+                          class="timeline-commit"
+                          href={`${repoCommitBase}${item.commit}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.commit} ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

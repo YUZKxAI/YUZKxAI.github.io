@@ -353,6 +353,185 @@ kbd {
   padding-top: 40px;
 }
 
+.topbar-ver {
+  color: var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.topbar-ver:hover {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+}
+
+/* Chronicle Page */
+.chronicle-meta {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.chronicle-meta .mono {
+  color: var(--ink);
+}
+
+.chronicle-releases {
+  padding: 28px 0 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.chronicle-release {
+  min-width: 0;
+}
+
+.release-head {
+  padding-bottom: 22px;
+}
+
+.release-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.release-ver-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.release-ver {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 2px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.release-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.release-dates {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.release-title {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.release-summary {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.74;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+.release-snapshot {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.timeline-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.timeline-row {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 8px 20px;
+  align-items: baseline;
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timeline-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeline-title {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.timeline-note {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
+.timeline-links {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.timeline-link {
+  color: var(--ink-secondary);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.timeline-link:hover {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+}
+
+.timeline-commit {
+  color: var(--ink-muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.timeline-commit:hover {
+  color: var(--ink);
+  border-bottom-color: var(--border-strong);
+}
+
 .home-masthead {
   padding: 52px 0 36px;
   border-bottom: 1px solid var(--hairline);
@@ -2311,25 +2490,7 @@ a.contact-value:hover {
     display: none;
   }
 
-  .home-topbar {
-  padding: 28px 0 18px;
-  border-bottom: 1px solid var(--hairline);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.chapter-index {
-  padding-top: 40px;
-}
-
-.home-masthead {
+  .home-masthead {
     padding: 34px 0 26px;
   }
 
@@ -2446,6 +2607,15 @@ a.contact-value:hover {
   .pager-next {
     text-align: left;
     align-items: flex-start;
+  }
+
+  .chapter-index {
+    padding-top: 32px;
+  }
+
+  .timeline-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 
   .cmd-chip {
