@@ -376,6 +376,12 @@ kbd {
   color: var(--ink);
 }
 
+.chronicle-auto-rule {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
 .chronicle-releases {
   padding: 28px 0 72px;
   display: flex;

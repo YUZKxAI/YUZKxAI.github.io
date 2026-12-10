@@ -33,6 +33,10 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
         Current <span class="mono">{dataset.current_version}</span> · {releases.length}{' '}
         {releases.length === 1 ? 'release' : 'releases'} · {totalMilestones} entries
       </span>
+      <p class="chronicle-auto-rule">
+        <span class="i18n-zh">自动生成规则：Git Tag（v*）划分版本 · feat: / milestone: / [chronicle] 提交自动入史</span>
+        <span class="i18n-en">Auto-generated from v* Git tags and feat: / milestone: / [chronicle] commits</span>
+      </p>
     </div>
   </section>
 
@@ -82,10 +86,12 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
                     <span class="i18n-zh">{item.title_zh}</span>
                     <span class="i18n-en">{item.title_en}</span>
                   </h3>
-                  <p class="timeline-note">
-                    <span class="i18n-zh">{item.note_zh}</span>
-                    <span class="i18n-en">{item.note_en}</span>
-                  </p>
+                  {(item.note_zh || item.note_en) && (
+                    <p class="timeline-note">
+                      <span class="i18n-zh">{item.note_zh}</span>
+                      <span class="i18n-en">{item.note_en}</span>
+                    </p>
+                  )}
                   {(item.href || item.commit) && (
                     <div class="timeline-links">
                       {item.href && (

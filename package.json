@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/generate-chronicle.mjs && astro dev",
+    "build": "node scripts/generate-chronicle.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
+    "chronicle": "node scripts/generate-chronicle.mjs",
     "sync-data": "node scripts/sync-data.mjs"
   },
   "dependencies": {

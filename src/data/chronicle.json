@@ -120,7 +120,7 @@
           "date": "2026-12-08",
           "title_zh": "上线图形标志与基础站点资源",
           "title_en": "Deploy geometric koi mark and favicon assets",
-          "note_zh": "发布 YUZK.AI 图形标志、多尺寸 SVG/PNG Favicon 以及 1200×630 Open Graph 分享封面。",
+          "note_zh": "发布 YUZK.AI 图形标志、多尺寸 Favicon 与 1200×630 Open Graph 分享封面。",
           "note_en": "Added SVG/PNG favicon suite, apple-touch-icon, and 1200×630 Open Graph cover image.",
           "commit": "5dbffbd"
         },
