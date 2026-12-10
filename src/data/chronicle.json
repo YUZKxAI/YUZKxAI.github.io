@@ -1,35 +1,44 @@
 {
-  "current_version": "v1.0",
+  "current_version": "v2.0",
   "releases": [
     {
-      "version": "v1.0",
+      "version": "v2.0",
       "current": true,
-      "date_range": "2026-11-17 — 2026-12-10",
-      "title_zh": "第一版 · 基础架构与三大索引库成型",
-      "title_en": "First Edition · Core Architecture & Three Index Libraries",
-      "summary_zh": "从空白域名与 Coming Soon 页起步，逐步完成视觉配色确立、三大资料库上线、全站 780px 栏宽统一、Astro 5 + React 架构迁移与文案去人化整理。",
-      "summary_en": "Started from an empty custom domain and coming-soon page, evolving through design system establishment, three structured AI directories, Astro 5 + React migration on a unified 780px layout, and persona removal.",
+      "date_range": "2026-12-10 —",
+      "title_zh": "第二版 · Astro 框架重构与布局统一",
+      "title_en": "Second Edition · Astro Framework & Unified Layout",
+      "summary_zh": "从零框架多份手写页面迁移至 Astro 5 + React + TypeScript 工程架构，全站统一 780px 栏宽、改为 GitHub Actions 自动部署，并去掉个人人设与修饰文案，收敛为平实的 AI 资料索引。",
+      "summary_en": "Migrated from standalone static HTML files to Astro 5 + React + TypeScript with a shared 780px layout, automated GitHub Actions builds, and plain de-personalized copy.",
       "snapshot_zh": [
         "Astro 5 + React + TypeScript",
-        "统一 780px 栏宽",
-        "56 篇 AI 理论",
-        "47 个开源项目",
-        "6 个 Agent 角色"
+        "全站统一 780px 栏宽",
+        "GitHub Actions 自动构建",
+        "56 篇理论 · 47 个开源项目 · 6 个角色"
       ],
       "snapshot_en": [
         "Astro 5 + React + TypeScript",
         "Unified 780px column",
-        "56 AI theories",
-        "47 open-source repos",
-        "6 agent roles"
+        "GitHub Actions deploy",
+        "56 theories · 47 repos · 6 roles"
       ],
       "milestones": [
         {
           "date": "2026-12-10",
-          "title_zh": "去人化收束与建立编年史",
-          "title_en": "De-personalize site copy and launch Chronicle",
-          "note_zh": "移除个人介绍、/about/ 页面与宣传措辞，将 yuzk.ai 收敛为纯 AI 资料索引，并建立 v1.0 编年史。",
-          "note_en": "Removed personal bio, /about/, and promotional wording to keep yuzk.ai a plain AI index, and started the v1.0 Chronicle.",
+          "title_zh": "上线 yuzk.ai 编年史并校准版本划分",
+          "title_en": "Launch yuzk.ai Chronicle with v1.0 / v2.0 split",
+          "note_zh": "建立编年史页面，将零框架静态时代归档为 v1.0，当前 Astro 框架重构版本确立为 v2.0。",
+          "note_en": "Added /chronicle/ separating the zero-framework static era (v1.0) from the Astro + React edition (v2.0).",
+          "commit": "705a82a",
+          "href": "/chronicle/",
+          "link_label_zh": "编年史",
+          "link_label_en": "Chronicle"
+        },
+        {
+          "date": "2026-12-10",
+          "title_zh": "去人化收束与文案洗素",
+          "title_en": "De-personalize site copy and remove /about/",
+          "note_zh": "移除个人介绍、/about/ 页面与宣传措辞，将 yuzk.ai 收敛为纯 AI 资料索引。",
+          "note_en": "Removed personal bio, /about/, and promotional wording to keep yuzk.ai a plain AI index.",
           "commit": "247c636",
           "href": "/",
           "link_label_zh": "首页",
@@ -39,15 +48,46 @@
           "date": "2026-12-10",
           "title_zh": "迁移至 Astro 5 + React + TypeScript",
           "title_en": "Migrate to Astro 5 + React + TypeScript",
-          "note_zh": "告别零框架多份静态 HTML，引入共享布局外壳，全站页眉、正文与页脚统一锁定 780px 栏宽，改为 GitHub Actions 自动构建部署。",
-          "note_en": "Replaced standalone HTML pages with a shared layout locking header, main column, and footer to 780px, deployed via GitHub Actions.",
+          "note_zh": "引入共享布局外壳，消除四页宽度跳动（统一 780px），切换至 GitHub Actions 自动部署，并将角色库统一为单栏阅读模式。",
+          "note_en": "Introduced a shared layout locking header, main column, and footer to 780px, switched to GitHub Actions deployment, and unified Roles into a single-column reader.",
           "commit": "9b65305"
+        }
+      ]
+    },
+    {
+      "version": "v1.0",
+      "current": false,
+      "date_range": "2026-11-17 — 2026-12-10",
+      "title_zh": "第一版 · 零框架原生静态站点",
+      "title_en": "First Edition · Zero-Framework Static HTML",
+      "summary_zh": "纯手写 HTML + CSS + 原生 JavaScript 配合 Python 数据构建脚本直推 GitHub Pages。完成品牌图形、深/浅配色与三大资料库上线，各页独立维护容器宽度（740 / 760 / 780 / 1120px）。",
+      "summary_en": "Hand-written HTML, CSS, and vanilla JS paired with Python index builders pushed directly to GitHub Pages — establishing the visual palette and launching all three directories with per-page container widths (740 / 760 / 780 / 1120px).",
+      "snapshot_zh": [
+        "原生 HTML / CSS / JS",
+        "无前端框架",
+        "Python 数据脚本",
+        "GitHub Pages 分支直出"
+      ],
+      "snapshot_en": [
+        "Plain HTML / CSS / JS",
+        "Zero framework",
+        "Python data scripts",
+        "GitHub Pages branch deploy"
+      ],
+      "milestones": [
+        {
+          "date": "2026-12-10",
+          "title_zh": "首页整合三大模块入口与近期收录",
+          "title_en": "Integrate directory links and recent notes on homepage",
+          "note_zh": "零框架阶段最后一版，为静态首页补齐理论集、开源库、角色库索引与近期收录动态列表。",
+          "note_en": "Final zero-framework update adding directory shortcuts and dynamic recent notes on the static homepage.",
+          "commit": "5513a2c"
         },
         {
           "date": "2026-12-09",
           "title_zh": "上线 AI Agent 开源库",
           "title_en": "Launch AI Agent Open Source Directory",
-          "note_zh": "收录 47 个活跃开源项目（编码代理、编排框架、SKILL.md 技能、MCP 插件、沙箱、记忆检索、评测网关），支持分类/形态筛选与命令复制。",
+          "note_zh": "收录 47 个开源项目（编码代理、编排框架、SKILL.md 技能、MCP 插件、沙箱、记忆检索、评测网关），支持分类/形态筛选与命令复制。",
           "note_en": "Cataloged 47 active repos across coding agents, orchestration, skills, MCP servers, sandboxes, memory, and evals with filterable views and command copy.",
           "commit": "7cacbae",
           "href": "/projects/",
@@ -58,7 +98,7 @@
           "date": "2026-12-09",
           "title_zh": "上线 AI 理论集（7 大领域 · Agent 编排专题）",
           "title_en": "Launch AI Theory Anthology (7 Domains & Agent Orchestration)",
-          "note_zh": "按 7 个 AI 领域整理 56 篇论文与工程文章，采用单栏博客列表与整页阅读视图，默认按年份新→旧排列。",
+          "note_zh": "按 7 个 AI 领域整理 56 篇论文与文章，采用单栏列表与整页阅读视图，默认按年份新→旧排列。",
           "note_en": "Organized 56 papers and technical essays across 7 domains with a single-column catalog, full-page reader, and newest-first ordering.",
           "commit": "0cfb292",
           "href": "/theories/",

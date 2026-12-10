@@ -30,7 +30,8 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
         当前版本 <span class="mono">{dataset.current_version}</span> · {releases.length} 个版本 · {totalMilestones} 条记录
       </span>
       <span class="i18n-en">
-        Current <span class="mono">{dataset.current_version}</span> · {releases.length} release · {totalMilestones} entries
+        Current <span class="mono">{dataset.current_version}</span> · {releases.length}{' '}
+        {releases.length === 1 ? 'release' : 'releases'} · {totalMilestones} entries
       </span>
     </div>
   </section>
