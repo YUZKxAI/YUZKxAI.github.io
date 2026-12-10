@@ -37,7 +37,7 @@ const UI = {
   en: {
     pageTitle: 'Agent Role Library',
     pageSubtitle:
-      'Structured System Prompt specs for private-domain commerce, full-stack engineering, and product strategy — built around role identity, core principles, workflow, output format, and strict boundaries.',
+      'Structured agent role prompt specs organized by role identity, core principles, workflow, output format, and boundaries — searchable and exportable.',
     allCategory: 'All',
     searchPlaceholder: 'Search roles, tags, or spec keywords… [/]',
     searchAria: 'Search roles, tags, or keywords',

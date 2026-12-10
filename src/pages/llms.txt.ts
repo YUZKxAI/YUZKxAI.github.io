@@ -1,0 +1,60 @@
+import type { APIRoute } from 'astro';
+import chronicleRaw from '../data/chronicle.json';
+import projectsRaw from '../data/projects.json';
+import rolesRaw from '../data/roles.json';
+import theoriesRaw from '../data/theories.json';
+import type {
+  ChronicleDataset,
+  ProjectsDataset,
+  RolesDataset,
+  TheoriesDataset,
+} from '../types/content';
+
+export const GET: APIRoute = () => {
+  const theories = theoriesRaw as TheoriesDataset;
+  const projects = projectsRaw as ProjectsDataset;
+  const roles = rolesRaw as RolesDataset;
+  const chronicle = chronicleRaw as ChronicleDataset;
+
+  const lines: string[] = [
+    '# YUZK.AI',
+    '',
+    `> Structured index of AI theory papers & engineering notes (${theories.entries.length}), open-source AI agent repositories (${projects.projects.length}), and agent role prompt specs (${roles.roles.length}). Current release: ${chronicle.current_version}.`,
+    '',
+    '## Sections',
+    '',
+    `- [Home](https://yuzk.ai/): Directory overview, latest theories, and top open-source repositories`,
+    `- [AI Theory Anthology](https://yuzk.ai/theories/): ${theories.entries.length} entries across ${theories.domains.length} domains with citations`,
+    `- [AI Agent Open Source Directory](https://yuzk.ai/projects/): ${projects.projects.length} curated repositories across ${projects.categories.length} categories`,
+    `- [Agent Role Library](https://yuzk.ai/agents/): ${roles.roles.length} structured agent system prompts exportable as Markdown, .mdc, JSON, and YAML`,
+    `- [Chronicle](https://yuzk.ai/chronicle/): SemVer release timeline starting from v1.0.0`,
+    '',
+    '## Theory Domains',
+    '',
+    ...theories.domains.map((d) => {
+      const count = theories.entries.filter((e) => e.domain === d.id).length;
+      return `- [${d.en} / ${d.zh}](https://yuzk.ai/theories/?domain=${encodeURIComponent(d.id)}): ${count} entries`;
+    }),
+    '',
+    '## Open Source Categories',
+    '',
+    ...projects.categories.map((c) => {
+      const count = projects.projects.filter((p) => p.category === c.id).length;
+      return `- [${c.en} / ${c.zh}](https://yuzk.ai/projects/?category=${encodeURIComponent(c.id)}): ${count} repos`;
+    }),
+    '',
+    '## Agent Roles',
+    '',
+    ...roles.roles.map(
+      (r) =>
+        `- [${r.name_en} (${r.name_zh})](https://yuzk.ai/agents/?role=${encodeURIComponent(r.id)}): ${r.summary_en}`
+    ),
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  });
+};
