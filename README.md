@@ -12,6 +12,7 @@ Public static portal for [yuzk.ai](https://yuzk.ai): AI theory anthology (`/theo
 - **Global Search**: Static Pagefind index (`dist/pagefind/`) with `Cmd+K` / `Ctrl+K` modal.
 - **Validation & Auditing (`tools/yuzk-check`)**: Rust CLI for deterministic JSON schema validation (`validate`) and concurrent external link auditing (`links`).
 - **Browser Gate**: Playwright desktop (`780px` column, `60px` header) and mobile (`390px` zero-overflow + `.mobile-nav`) regression suite.
+- **Automation & Tooling**: Issue-driven `ai:ingest` draft PRs, cross-repo `repository_dispatch` sync, and standalone Rust MCP server + CLI ([`YUZKxAI/yuzk-mcp`](https://github.com/YUZKxAI/yuzk-mcp)).
 
 ## Commands
 
@@ -25,6 +26,7 @@ Run inside `repos/YUZKxAI.github.io`:
 | `npm run check` | Run `astro check && tsc --noEmit` |
 | `npm run format` / `npm run format:check` | Format or verify code style with Prettier |
 | `npm run test:version` | Run SemVer calculator unit tests (`scripts/compute-next-version.mjs`) |
+| `npm run test:ingest` | Run Issue ingest parser & draft builder unit tests |
 | `npm run test:rust` | Run `cargo fmt --check`, `cargo clippy -D warnings`, and `cargo test` |
 | `npm run validate:data` | Run `yuzk-check validate` against `src/data/*.json` |
 | `npm run test:e2e` | Run Playwright layout, endpoint, search & console regression suite against `dist/` |

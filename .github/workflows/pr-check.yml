@@ -36,6 +36,9 @@ jobs:
       - name: Run SemVer calculator self-tests
         run: npm run test:version
 
+      - name: Run issue ingest self-tests
+        run: npm run test:ingest
+
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
