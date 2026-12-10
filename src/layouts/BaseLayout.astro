@@ -9,9 +9,11 @@ interface Props {
   titleEn: string;
   description: string;
   active: NavSection;
+  noindex?: boolean;
 }
 
-const { title, titleEn, description, active } = Astro.props;
+const { title, titleEn, description, active, noindex = false } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://yuzk.ai').toString();
 ---
 
 <!doctype html>
@@ -21,11 +23,13 @@ const { title, titleEn, description, active } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#09090B" id="meta-theme-color" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yuzk.ai/" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content="https://yuzk.ai/og-cover-1200x630.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

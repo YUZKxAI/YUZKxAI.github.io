@@ -1,10 +1,47 @@
 {
-  "current_version": "v2.0.0",
+  "current_version": "v2.0.1",
   "releases": [
     {
-      "version": "v2.0.0",
+      "version": "v2.0.1",
       "current": true,
       "date_range": "2026-12-10 —",
+      "title_zh": "接入 Prettier 代码格式化与 PR CI 校验",
+      "title_en": "接入 Prettier 代码格式化与 PR CI 校验",
+      "summary_zh": "",
+      "summary_en": "",
+      "snapshot_zh": [
+        "Astro 5 + React + TypeScript",
+        "56 篇理论 · 47 个开源项目 · 6 个角色"
+      ],
+      "snapshot_en": [
+        "Astro 5 + React + TypeScript",
+        "56 theories · 47 repos · 6 roles"
+      ],
+      "pr_number": 4,
+      "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/4",
+      "issues": [
+        1
+      ],
+      "milestones": [
+        {
+          "date": "2026-12-10",
+          "title_zh": "接入 Prettier 代码格式化与 PR CI 校验",
+          "title_en": "接入 Prettier 代码格式化与 PR CI 校验",
+          "note_zh": "Co-authored-by: YUZK.AI <dev@yuzk.ai>",
+          "note_en": "Co-authored-by: YUZK.AI <dev@yuzk.ai>",
+          "commit": "c7cc4d9",
+          "pr_number": 4,
+          "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/4",
+          "issues": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v2.0.0",
+      "current": false,
+      "date_range": "2026-12-10 — 2026-12-10",
       "title_zh": "第二版 · Astro 框架重构与布局统一",
       "title_en": "Second Edition · Astro Framework & Unified Layout",
       "summary_zh": "从零框架多份手写页面迁移至 Astro 5 + React + TypeScript 工程架构，全站统一 780px 栏宽、改为 GitHub Actions 自动部署，并去掉个人人设与修饰文案，收敛为平实的 AI 资料索引。",
@@ -12,14 +49,12 @@
       "snapshot_zh": [
         "Astro 5 + React + TypeScript",
         "全站统一 780px 栏宽",
-        "GitHub Actions 自动构建",
-        "56 篇理论 · 47 个开源项目 · 6 个角色"
+        "GitHub Actions 自动构建"
       ],
       "snapshot_en": [
         "Astro 5 + React + TypeScript",
         "Unified 780px column",
-        "GitHub Actions deploy",
-        "56 theories · 47 repos · 6 roles"
+        "GitHub Actions deploy"
       ],
       "milestones": [
         {

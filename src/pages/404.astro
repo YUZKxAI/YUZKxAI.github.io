@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 · 页面不存在 — YUZK.AI"
+  titleEn="404 · Page Not Found — YUZK.AI"
+  description="请求的页面不存在或已被移动。"
+  active="home"
+  noindex={true}
+>
+  <section id="top" class="page-intro">
+    <p class="chronicle-meta" style="margin-top: 0; margin-bottom: 12px;">
+      <span class="release-ver">404</span>
+    </p>
+    <h1>
+      <span class="i18n-zh">页面不存在</span>
+      <span class="i18n-en">Page not found</span>
+    </h1>
+    <p class="page-subtitle">
+      <span class="i18n-zh">
+        访问的路径没有对应内容，可能已归档或输入有误。可以直接前往以下目录：
+      </span>
+      <span class="i18n-en">
+        The requested path could not be found. Browse one of the sections below:
+      </span>
+    </p>
+  </section>
+
+  <section class="chapter chapter-last">
+    <div class="index-list">
+      <article class="index-row">
+        <a class="index-row-head" href="/">
+          <span class="index-row-title">
+            <span class="i18n-zh">首页</span>
+            <span class="i18n-en">Home</span>
+          </span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </article>
+      <article class="index-row">
+        <a class="index-row-head" href="/theories/">
+          <span class="index-row-title">
+            <span class="i18n-zh">AI 理论集</span>
+            <span class="i18n-en">AI Theory Anthology</span>
+          </span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </article>
+      <article class="index-row">
+        <a class="index-row-head" href="/projects/">
+          <span class="index-row-title">
+            <span class="i18n-zh">AI Agent 开源库</span>
+            <span class="i18n-en">AI Agent Open Source Directory</span>
+          </span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </article>
+      <article class="index-row">
+        <a class="index-row-head" href="/agents/">
+          <span class="index-row-title">
+            <span class="i18n-zh">Agent 角色库</span>
+            <span class="i18n-en">Agent Role Library</span>
+          </span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </article>
+      <article class="index-row">
+        <a class="index-row-head" href="/chronicle/">
+          <span class="index-row-title">
+            <span class="i18n-zh">编年史</span>
+            <span class="i18n-en">Chronicle</span>
+          </span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
