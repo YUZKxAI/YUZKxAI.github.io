@@ -27,7 +27,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: Install npm dependencies
         run: npm ci
 
       - name: Run Prettier format check
@@ -36,11 +36,30 @@ jobs:
       - name: Run SemVer calculator self-tests
         run: npm run test:version
 
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/yuzk-check
+
+      - name: Run Rust checks and dataset schema gate
+        run: npm run test:rust && npm run validate:data
+
       - name: Run Astro & TypeScript check
         run: npm run check
 
       - name: Build Astro site
         run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright layout regression tests
+        run: npm run test:e2e
 
       - name: Predict SemVer release on merge
         env:

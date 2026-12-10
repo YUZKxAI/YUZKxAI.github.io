@@ -1367,6 +1367,7 @@
     font-weight: 600;
     line-height: 1.32;
     color: var(--ink);
+    overflow-wrap: anywhere;
     transition: color 140ms ease;
   }
 
@@ -1387,6 +1388,7 @@
     font-size: 0.96rem;
     line-height: 1.76;
     color: var(--ink-secondary);
+    overflow-wrap: anywhere;
   }
 
   .post-foot {

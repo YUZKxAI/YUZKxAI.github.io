@@ -3,3 +3,6 @@ dist/
 node_modules/
 src/data/*.json
 package-lock.json
+tools/yuzk-check/target/
+playwright-report/
+test-results/

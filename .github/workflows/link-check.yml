@@ -1,0 +1,43 @@
+name: Weekly Link Audit
+
+on:
+  schedule:
+    # Mondays at 11:00 Asia/Shanghai (03:00 UTC)
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/yuzk-check
+
+      - name: Audit external links
+        run: cargo run --manifest-path tools/yuzk-check/Cargo.toml --release -- links --data-dir src/data --json-out /tmp/link-report.json --no-fail
+
+      - name: Sync broken links to GitHub Issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/report-broken-links.mjs --report /tmp/link-report.json
