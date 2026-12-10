@@ -1,0 +1,30 @@
+name: 新功能 / 模块 (Feature)
+description: 规划新的页面能力、脚本工作流或结构性扩展（合入 PR 默认触发 minor 升版）
+title: "feat: "
+labels: ["feat"]
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景与目标
+      description: 清晰说明要解决什么问题，或希望新增什么能力。
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 期望改动范围
+      options:
+        - label: 首页 (/)
+        - label: AI 理论集 (/theories)
+        - label: AI Agent 开源库 (/projects)
+        - label: Agent 角色库 (/agents)
+        - label: 编年史 (/chronicle)
+        - label: 构建与工作流 (scripts / .github)
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 列出合入前必须满足的检查项（如 npm run check、页面布局一致性等）。
+    validations:
+      required: true

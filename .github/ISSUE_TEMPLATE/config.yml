@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: YUZK.AI 规划看板 (Project #1)
+    url: https://github.com/orgs/YUZKxAI/projects/1
+    about: 查看当前 Todo / In Progress / Done 状态与发版版本号记录
+  - name: 版本编年史 (/chronicle)
+    url: https://yuzk.ai/chronicle/
+    about: 查看已发布的 SemVer 版本与里程碑时间线

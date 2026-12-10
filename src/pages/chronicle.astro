@@ -6,7 +6,8 @@ import type { ChronicleDataset } from '../types/content';
 const dataset = chronicleRaw as ChronicleDataset;
 const releases = dataset.releases;
 const totalMilestones = releases.reduce((sum, r) => sum + r.milestones.length, 0);
-const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
+const repoBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io';
+const repoCommitBase = `${repoBase}/commit/`;
 ---
 
 <BaseLayout
@@ -34,8 +35,8 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
         {releases.length === 1 ? 'release' : 'releases'} · {totalMilestones} entries
       </span>
       <p class="chronicle-auto-rule">
-        <span class="i18n-zh">遵循 SemVer（vMAJOR.MINOR.PATCH）：架构换代升主号 · 新模块/能力升次号 · 局部修复升修订号 · Git Tag 与 feat:/milestone:/[chronicle] 自动同步</span>
-        <span class="i18n-en">SemVer (vMAJOR.MINOR.PATCH): breaking shifts bump major · features bump minor · fixes bump patch · synced from Git tags &amp; feat:/milestone:/[chronicle]</span>
+        <span class="i18n-zh">遵循 SemVer（vMAJOR.MINOR.PATCH）：PR 合入 main 时由 release:* 标签优先、Conventional 标题兜底自动打 Tag 发版并同步编年史</span>
+        <span class="i18n-en">SemVer (vMAJOR.MINOR.PATCH): automatically tagged and released on merged PRs via release:* labels or Conventional PR titles</span>
       </p>
     </div>
   </section>
@@ -48,6 +49,16 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
             <div class="release-top">
               <div class="release-ver-group">
                 <span class="release-ver">{release.version}</span>
+                {release.pr_number && (
+                  <a
+                    class="release-pr"
+                    href={release.pr_url || `${repoBase}/pull/${release.pr_number}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    PR #{release.pr_number} ↗
+                  </a>
+                )}
                 {release.current && (
                   <span class="release-current">
                     <span class="status-dot" aria-hidden="true" />
@@ -92,7 +103,7 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
                       <span class="i18n-en">{item.note_en}</span>
                     </p>
                   )}
-                  {(item.href || item.commit) && (
+                  {(item.href || item.commit || item.pr_number || (item.issues && item.issues.length > 0)) && (
                     <div class="timeline-links">
                       {item.href && (
                         <a class="timeline-link" href={item.href}>
@@ -100,6 +111,27 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
                           <span class="i18n-en">{item.link_label_en || 'View'} →</span>
                         </a>
                       )}
+                      {item.pr_number && (
+                        <a
+                          class="timeline-pr"
+                          href={item.pr_url || `${repoBase}/pull/${item.pr_number}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          PR #{item.pr_number} ↗
+                        </a>
+                      )}
+                      {item.issues &&
+                        item.issues.map((issueNum) => (
+                          <a
+                            class="timeline-issue"
+                            href={`${repoBase}/issues/${issueNum}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            #{issueNum} ↗
+                          </a>
+                        ))}
                       {item.commit && (
                         <a
                           class="timeline-commit"

@@ -1,0 +1,52 @@
+name: Project Sync
+
+on:
+  issues:
+    types: [opened, closed, reopened]
+  pull_request:
+    types: [opened, ready_for_review, reopened, closed]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  sync:
+    # Merged PRs are handled by release-on-pr.yml after computing the SemVer tag.
+    if: ${{ !(github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync with Project #1 (YUZK.AI)
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          PR_MERGED: ${{ github.event.pull_request.merged }}
+          CONTENT_NODE_ID: ${{ github.event.issue.node_id }}
+          PR_NODE_ID: ${{ github.event.pull_request.node_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT_NAME" = "issues" ]; then
+            if [ "$EVENT_ACTION" = "closed" ]; then
+              node scripts/project-sync.mjs --mode issue-closed
+            else
+              node scripts/project-sync.mjs --mode issue-opened
+            fi
+          elif [ "$EVENT_NAME" = "pull_request" ]; then
+            if [ "$EVENT_ACTION" = "closed" ]; then
+              echo "PR closed without merge; leaving linked issues as-is."
+            else
+              node scripts/project-sync.mjs --mode pr-active
+            fi
+          fi

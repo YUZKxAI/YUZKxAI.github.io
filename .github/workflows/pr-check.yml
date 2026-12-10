@@ -1,0 +1,64 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run SemVer calculator self-tests
+        run: npm run test:version
+
+      - name: Run Astro & TypeScript check
+        run: npm run check
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Predict SemVer release on merge
+        env:
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          RESULT=$(node scripts/compute-next-version.mjs --json)
+          echo "$RESULT"
+          node -e '
+            const fs = require("node:fs");
+            const r = JSON.parse(process.argv[1]);
+            const lines = [
+              "### Predicted SemVer on Merge",
+              "",
+              "| Field | Value |",
+              "| --- | --- |",
+              `| Current | \`${r.current}\` |`,
+              `| Bump | \`${r.bump}\` (${r.reason}) |`,
+              `| Next | ${r.should_release ? `\`${r.next}\`` : "_No release tag_"} |`,
+              `| Linked Issues | ${r.linked_issues.length ? r.linked_issues.map(n => `#${n}`).join(", ") : "_None_"} |`,
+            ];
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          ' "$RESULT"

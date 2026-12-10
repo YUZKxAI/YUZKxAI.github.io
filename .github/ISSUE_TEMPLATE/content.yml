@@ -1,0 +1,27 @@
+name: 内容收录 (Content)
+description: 收录新的 AI 理论、AI Agent 开源项目或 Agent 角色提示词（合入 PR 默认触发 patch 升版，或加 release:minor）
+title: "content: "
+labels: ["content"]
+body:
+  - type: dropdown
+    id: content_type
+    attributes:
+      label: 收录类型
+      options:
+        - AI 理论条目 (/theories)
+        - AI Agent 开源项目 (/projects)
+        - Agent 角色提示词 (/agents)
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 条目名称与来源链接
+      description: 请附上论文 URL、官方项目主页或 GitHub 仓库地址（禁止编造引用）。
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明
+      description: 所属领域、核心作用域或分类建议。

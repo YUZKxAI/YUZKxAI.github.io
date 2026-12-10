@@ -148,6 +148,9 @@ export interface ChronicleMilestone {
   href?: string;
   link_label_zh?: string;
   link_label_en?: string;
+  pr_number?: number;
+  pr_url?: string;
+  issues?: number[];
 }
 
 export interface ChronicleRelease {
@@ -160,6 +163,9 @@ export interface ChronicleRelease {
   summary_en: string;
   snapshot_zh: string[];
   snapshot_en: string[];
+  pr_number?: number;
+  pr_url?: string;
+  issues?: number[];
   milestones: ChronicleMilestone[];
 }
 

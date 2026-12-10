@@ -431,6 +431,19 @@ kbd {
   color: var(--ink-secondary);
 }
 
+.release-pr {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.release-pr:hover {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+}
+
 .release-dates {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -527,15 +540,19 @@ kbd {
   border-bottom-color: var(--signal);
 }
 
-.timeline-commit {
+.timeline-commit,
+.timeline-pr,
+.timeline-issue {
   color: var(--ink-muted);
   border-bottom: 1px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.timeline-commit:hover {
-  color: var(--ink);
-  border-bottom-color: var(--border-strong);
+.timeline-commit:hover,
+.timeline-pr:hover,
+.timeline-issue:hover {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
 }
 
 .home-masthead {

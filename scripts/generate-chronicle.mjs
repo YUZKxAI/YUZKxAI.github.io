@@ -47,18 +47,62 @@ function compareVersionsAsc(a, b) {
   return pa.prerelease.localeCompare(pb.prerelease);
 }
 
+const REPO_BASE = 'https://github.com/YUZKxAI/YUZKxAI.github.io';
+
 function cleanCommitTitle(subject) {
   return subject
-    .replace(/^(feat|milestone|release)(\([^)]+\))?:\s*/i, '')
+    .replace(/^(feat|milestone|release|fix|perf|refactor|style|content)(\([^)]+\))?!?:\s*/i, '')
+    .replace(/\s*\(#\d+\)\s*$/, '')
     .replace(/\s*\[chronicle\]\s*/gi, ' ')
     .trim();
 }
 
 function firstParagraph(body) {
   if (!body) return '';
-  const cleaned = body.replace(/\s*\[chronicle\]\s*/gi, ' ').trim();
+  const filteredLines = body
+    .split('\n')
+    .filter((line) => !/^\s*(PR|URL|Bump|Issues):\s*/i.test(line));
+  const cleaned = filteredLines.join('\n').replace(/\s*\[chronicle\]\s*/gi, ' ').trim();
   const blocks = cleaned.split(/\n\s*\n/).map((b) => b.replace(/\s+/g, ' ').trim());
   return blocks.find(Boolean) || '';
+}
+
+function parsePrInfo(text, repoBase = REPO_BASE) {
+  if (!text) return {};
+  let prNumber;
+  let prUrl;
+  const tagPrMatch = /^\s*PR:\s*#(\d+)/im.exec(text);
+  const tagUrlMatch = /^\s*URL:\s*(https:\/\/\S+)/im.exec(text);
+  const subjectPrMatch = /\(#(\d+)\)(?:\s|$)/.exec(text);
+  const mergePrMatch = /Merge pull request #(\d+)/i.exec(text);
+
+  if (tagPrMatch) prNumber = Number(tagPrMatch[1]);
+  else if (subjectPrMatch) prNumber = Number(subjectPrMatch[1]);
+  else if (mergePrMatch) prNumber = Number(mergePrMatch[1]);
+
+  if (tagUrlMatch) prUrl = tagUrlMatch[1].trim();
+  else if (prNumber) prUrl = `${repoBase}/pull/${prNumber}`;
+
+  return prNumber ? { pr_number: prNumber, pr_url: prUrl } : {};
+}
+
+function parseIssues(text) {
+  if (!text) return [];
+  const nums = new Set();
+  const issuesLineMatch = /^\s*Issues:\s*(.+)$/gim;
+  let m;
+  while ((m = issuesLineMatch.exec(text)) !== null) {
+    const hashRe = /#(\d+)/g;
+    let hm;
+    while ((hm = hashRe.exec(m[1])) !== null) {
+      nums.add(Number(hm[1]));
+    }
+  }
+  const refRe = /(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/gi;
+  while ((m = refRe.exec(text)) !== null) {
+    nums.add(Number(m[1]));
+  }
+  return [...nums].sort((a, b) => a - b);
 }
 
 function getTags() {
@@ -141,29 +185,51 @@ function main() {
     const earliestDate = allCommits.length > 0 ? allCommits[allCommits.length - 1].date : '';
     const latestDate = allCommits.length > 0 ? allCommits[0].date : earliestDate;
     const ro = releaseOverrides[tag.version] || {};
+    const tagPr = parsePrInfo(tag.body);
+    const tagIssues = parseIssues(tag.body);
 
     let milestones;
     if (Array.isArray(ro.pinned_milestones)) {
       milestones = ro.pinned_milestones;
     } else {
-      milestones = allCommits
-        .filter((c) => shouldIncludeCommit(c, includeSet, excludeSet))
-        .map((c) => {
-          const co = commitOverrides[c.hash] || {};
-          const cleanTitle = cleanCommitTitle(c.subject);
-          const noteFromBody = firstParagraph(c.body);
-          return {
-            date: c.date,
-            title_zh: co.title_zh || cleanTitle,
-            title_en: co.title_en || co.title_zh || cleanTitle,
-            note_zh: co.note_zh ?? noteFromBody,
-            note_en: co.note_en ?? co.note_zh ?? noteFromBody,
-            commit: c.hash,
-            ...(co.href ? { href: co.href } : {}),
-            ...(co.link_label_zh ? { link_label_zh: co.link_label_zh } : {}),
-            ...(co.link_label_en ? { link_label_en: co.link_label_en } : {}),
-          };
-        });
+      let selectedCommits = allCommits.filter((c) => shouldIncludeCommit(c, includeSet, excludeSet));
+      if (selectedCommits.length === 0 && allCommits.length > 0 && tagPr.pr_number) {
+        const tagCommit =
+          allCommits.find((c) => c.hash && tag.commitSha.startsWith(c.hash)) ||
+          allCommits[allCommits.length - 1];
+        if (tagCommit && !excludeSet.has(tagCommit.hash)) {
+          selectedCommits = [tagCommit];
+        }
+      }
+
+      milestones = selectedCommits.map((c) => {
+        const co = commitOverrides[c.hash] || {};
+        const cleanTitle = cleanCommitTitle(c.subject);
+        const noteFromBody = firstParagraph(c.body);
+        const commitPr = parsePrInfo(`${c.subject}\n${c.body}`);
+        const prInfo = commitPr.pr_number ? commitPr : tagPr.pr_number && tag.commitSha.startsWith(c.hash) ? tagPr : {};
+        const commitIssues = parseIssues(`${c.subject}\n${c.body}`);
+        const issues =
+          commitIssues.length > 0
+            ? commitIssues
+            : tagIssues.length > 0 && tag.commitSha.startsWith(c.hash)
+              ? tagIssues
+              : [];
+
+        return {
+          date: c.date,
+          title_zh: co.title_zh || cleanTitle,
+          title_en: co.title_en || co.title_zh || cleanTitle,
+          note_zh: co.note_zh ?? noteFromBody,
+          note_en: co.note_en ?? co.note_zh ?? noteFromBody,
+          commit: c.hash,
+          ...(co.href ? { href: co.href } : {}),
+          ...(co.link_label_zh ? { link_label_zh: co.link_label_zh } : {}),
+          ...(co.link_label_en ? { link_label_en: co.link_label_en } : {}),
+          ...(prInfo.pr_number ? prInfo : {}),
+          ...(issues.length > 0 ? { issues } : {}),
+        };
+      });
     }
 
     const baseSnapZh = Array.isArray(ro.snapshot_zh) ? [...ro.snapshot_zh] : ['Astro 5 + React + TypeScript'];
@@ -183,6 +249,8 @@ function main() {
       summary_en: ro.summary_en || ro.summary_zh || firstParagraph(tag.body) || '',
       snapshot_zh: baseSnapZh,
       snapshot_en: baseSnapEn,
+      ...(tagPr.pr_number ? tagPr : {}),
+      ...(tagIssues.length > 0 ? { issues: tagIssues } : {}),
       milestones,
     };
   });

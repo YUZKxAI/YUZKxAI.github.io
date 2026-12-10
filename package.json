@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
     "chronicle": "node scripts/generate-chronicle.mjs",
-    "sync-data": "node scripts/sync-data.mjs"
+    "sync-data": "node scripts/sync-data.mjs",
+    "test:version": "node scripts/compute-next-version.mjs --test"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",

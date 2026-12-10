@@ -1,0 +1,145 @@
+name: Release on Merged PR
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.bump.outputs.released }}
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - name: Checkout main with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compute next SemVer and create Release
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          RESULT=$(node scripts/compute-next-version.mjs --json)
+          echo "SemVer result: $RESULT"
+
+          SHOULD_RELEASE=$(node -e 'console.log(JSON.parse(process.argv[1]).should_release)' "$RESULT")
+          if [ "$SHOULD_RELEASE" != "true" ]; then
+            echo "released=false" >> "$GITHUB_OUTPUT"
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            echo "No release triggered for PR #$PR_NUMBER." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          NEXT=$(node -e 'console.log(JSON.parse(process.argv[1]).next)' "$RESULT")
+          BUMP=$(node -e 'console.log(JSON.parse(process.argv[1]).bump)' "$RESULT")
+          REASON=$(node -e 'console.log(JSON.parse(process.argv[1]).reason)' "$RESULT")
+          CLEAN_TITLE=$(node -e 'console.log(JSON.parse(process.argv[1]).clean_title)' "$RESULT")
+          ISSUES_CSV=$(node -e 'console.log(JSON.parse(process.argv[1]).linked_issues.map(n => `#${n}`).join(", "))' "$RESULT")
+
+          if git rev-parse -q --verify "refs/tags/$NEXT" >/dev/null; then
+            echo "::error::Tag $NEXT already exists."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          export CLEAN_TITLE BUMP REASON ISSUES_CSV
+          TAG_MSG=$(node -e '
+            const cleanTitle = process.env.CLEAN_TITLE;
+            const prNum = process.env.PR_NUMBER;
+            const prUrl = process.env.PR_URL;
+            const bump = process.env.BUMP;
+            const reason = process.env.REASON;
+            const issues = process.env.ISSUES_CSV;
+            const lines = [
+              cleanTitle,
+              "",
+              `PR: #${prNum}`,
+              `URL: ${prUrl}`,
+              `Bump: ${bump} (${reason})`,
+            ];
+            if (issues) lines.push(`Issues: ${issues}`);
+            process.stdout.write(lines.join("\n"));
+          ')
+
+          git tag -a "$NEXT" "$MERGE_SHA" -m "$TAG_MSG"
+          git push origin "refs/tags/$NEXT"
+
+          NOTES_FILE=$(mktemp)
+          {
+            echo "## ${CLEAN_TITLE}"
+            echo ""
+            echo "- Pull Request: #${PR_NUMBER} (${PR_URL})"
+            if [ -n "$ISSUES_CSV" ]; then
+              echo "- Linked Issues: ${ISSUES_CSV}"
+            fi
+            echo "- SemVer Bump: \`${BUMP}\` (${REASON})"
+            echo "- Chronicle: https://yuzk.ai/chronicle/#${NEXT}"
+          } > "$NOTES_FILE"
+
+          gh release create "$NEXT" \
+            --target "$MERGE_SHA" \
+            --title "${NEXT} — ${CLEAN_TITLE}" \
+            --notes-file "$NOTES_FILE"
+
+          COMMENT_FILE=$(mktemp)
+          {
+            echo "Released **${NEXT}** (\`${BUMP}\` via \`${REASON}\`)."
+            echo "- GitHub Release: https://github.com/${{ github.repository }}/releases/tag/${NEXT}"
+            echo "- Chronicle: https://yuzk.ai/chronicle/#${NEXT}"
+          } > "$COMMENT_FILE"
+          gh pr comment "$PR_NUMBER" --body-file "$COMMENT_FILE" || true
+
+          echo "released=true" >> "$GITHUB_OUTPUT"
+          echo "tag=${NEXT}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.release.outputs.tag }}
+
+  sync-project:
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync Project #1 Status & Version
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          RELEASE_VERSION: ${{ needs.release.outputs.tag }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NODE_ID: ${{ github.event.pull_request.node_id }}
+          REPO: ${{ github.repository }}
+        run: node scripts/project-sync.mjs --mode pr-merged
