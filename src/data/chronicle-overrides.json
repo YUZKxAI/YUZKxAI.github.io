@@ -15,13 +15,15 @@
       "summary_en": "Migrated from standalone static HTML files to Astro 5 + React + TypeScript with a shared 780px layout, automated GitHub Actions builds, and plain de-personalized copy.",
       "snapshot_zh": [
         "Astro 5 + React + TypeScript",
+        "Tailwind CSS v4",
         "全站统一 780px 栏宽",
-        "GitHub Actions 自动构建"
+        "GitHub Actions 自动发版"
       ],
       "snapshot_en": [
         "Astro 5 + React + TypeScript",
+        "Tailwind CSS v4",
         "Unified 780px column",
-        "GitHub Actions deploy"
+        "GitHub Actions release loop"
       ]
     },
     "v1.0.0": {

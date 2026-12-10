@@ -4,8 +4,9 @@ import chronicleRaw from '../data/chronicle.json';
 import type { ChronicleDataset } from '../types/content';
 
 const dataset = chronicleRaw as ChronicleDataset;
-const releases = dataset.releases;
-const totalMilestones = releases.reduce((sum, r) => sum + r.milestones.length, 0);
+const eras = dataset.releases;
+const totalTags = dataset.total_tags || eras.reduce((sum, e) => sum + (e.versions?.length || 1), 0);
+const totalMilestones = eras.reduce((sum, r) => sum + r.milestones.length, 0);
 const repoBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io';
 const repoCommitBase = `${repoBase}/commit/`;
 ---
@@ -22,85 +23,108 @@ const repoCommitBase = `${repoBase}/commit/`;
       <span class="i18n-en">Chronicle</span>
     </h1>
     <p class="page-subtitle">
-      <span class="i18n-zh">记录 yuzk.ai 从第一版开始的版本演进、架构变更与内容节点。</span>
+      <span class="i18n-zh">以大版本阶段统筹记录 yuzk.ai 的架构演进、能力迭代与版本节点。</span>
       <span class="i18n-en">
-        Version history, architectural shifts, and content milestones of yuzk.ai starting from
-        v1.0.0.
+        Cohesive version history of yuzk.ai grouped by major era, unifying minor and patch releases
+        into one timeline.
       </span>
     </p>
 
     <div class="chronicle-meta">
       <span class="i18n-zh">
-        当前版本 <span class="mono">{dataset.current_version}</span> · {releases.length} 个版本 ·{' '}
-        {totalMilestones} 条记录
+        当前版本 <span class="mono">{dataset.current_version}</span> · {eras.length} 个大版本阶段 ·{' '}
+        {totalTags} 次发版 · {totalMilestones} 条记录
       </span>
       <span class="i18n-en">
-        Current <span class="mono">{dataset.current_version}</span> · {releases.length}{' '}
-        {releases.length === 1 ? 'release' : 'releases'} · {totalMilestones} entries
+        Current <span class="mono">{dataset.current_version}</span> · {eras.length}{' '}
+        {eras.length === 1 ? 'major era' : 'major eras'} · {totalTags}{' '}
+        {totalTags === 1 ? 'release' : 'releases'} · {totalMilestones} entries
       </span>
       <p class="chronicle-auto-rule">
         <span class="i18n-zh">
-          遵循 SemVer（vMAJOR.MINOR.PATCH）：PR 合入 main 时由 release:* 标签优先、Conventional
-          标题兜底自动打 Tag 发版并同步编年史
+          按主版本（v1.x / v2.x）统筹时间线 · 次版本与修订号嵌入行内节点 · PR 合入 main
+          自动发版并同步
         </span>
         <span class="i18n-en">
-          SemVer (vMAJOR.MINOR.PATCH): automatically tagged and released on merged PRs via release:*
-          labels or Conventional PR titles
+          Organized by major era (v1.x / v2.x) · minor &amp; patch tags appear inline · auto-tagged
+          on merged PRs
         </span>
       </p>
     </div>
   </section>
 
   <section class="chronicle-releases" aria-label="Release timeline">
-    {releases.map((release) => (
-      <article class="chronicle-release" id={release.version}>
+    {eras.map((era) => (
+      <article class="chronicle-release" id={era.series || era.version}>
         <header class="release-head">
           <div class="release-top">
             <div class="release-ver-group">
-              <span class="release-ver">{release.version}</span>
-              {release.pr_number && (
-                <a
-                  class="release-pr"
-                  href={release.pr_url || `${repoBase}/pull/${release.pr_number}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  PR #{release.pr_number} ↗
-                </a>
-              )}
-              {release.current && (
+              <span class="release-ver">{era.series || era.version}</span>
+              {era.current ? (
                 <span class="release-current">
                   <span class="status-dot" aria-hidden="true" />
-                  <span class="i18n-zh">当前版本</span>
-                  <span class="i18n-en">Current</span>
+                  <span class="i18n-zh">当前 {dataset.current_version}</span>
+                  <span class="i18n-en">Current {dataset.current_version}</span>
                 </span>
+              ) : (
+                <span class="era-latest-ver">{era.version}</span>
               )}
             </div>
-            <span class="release-dates">{release.date_range}</span>
+            <span class="release-dates">{era.date_range}</span>
           </div>
 
           <h2 class="release-title">
-            <span class="i18n-zh">{release.title_zh}</span>
-            <span class="i18n-en">{release.title_en}</span>
+            <span class="i18n-zh">{era.title_zh}</span>
+            <span class="i18n-en">{era.title_en}</span>
           </h2>
 
           <p class="release-summary">
-            <span class="i18n-zh">{release.summary_zh}</span>
-            <span class="i18n-en">{release.summary_en}</span>
+            <span class="i18n-zh">{era.summary_zh}</span>
+            <span class="i18n-en">{era.summary_en}</span>
           </p>
 
           <div class="release-snapshot">
-            <span class="i18n-zh">{release.snapshot_zh.join(' · ')}</span>
-            <span class="i18n-en">{release.snapshot_en.join(' · ')}</span>
+            <span class="i18n-zh">{era.snapshot_zh.join(' · ')}</span>
+            <span class="i18n-en">{era.snapshot_en.join(' · ')}</span>
           </div>
+
+          {era.versions && era.versions.length > 1 && (
+            <nav class="era-versions" aria-label={`${era.series} versions`}>
+              <span class="era-versions-label">
+                <span class="i18n-zh">包含发版</span>
+                <span class="i18n-en">Releases</span>
+              </span>
+              {era.versions.map((ver) => (
+                <a class="era-ver-chip" href={`#${ver}`}>
+                  {ver}
+                </a>
+              ))}
+            </nav>
+          )}
         </header>
 
         <div class="timeline-list">
-          {release.milestones.map((item) => (
-            <div class="timeline-row">
-              <time class="timeline-date" datetime={item.date}>
-                {item.date}
-              </time>
+          {era.milestones.map((item) => (
+            <div
+              class="timeline-row"
+              id={item.is_release_head && item.version ? item.version : undefined}
+            >
+              <div class="timeline-aside">
+                <time class="timeline-date" datetime={item.date}>
+                  {item.date}
+                </time>
+                {item.is_release_head && item.version && (
+                  <a
+                    class={`timeline-ver timeline-ver--${item.bump || 'minor'}`}
+                    href={`${repoBase}/releases/tag/${item.version}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`GitHub Release ${item.version}`}
+                  >
+                    {item.version}
+                  </a>
+                )}
+              </div>
               <div class="timeline-body">
                 <h3 class="timeline-title">
                   <span class="i18n-zh">{item.title_zh}</span>
