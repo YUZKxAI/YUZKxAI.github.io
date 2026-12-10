@@ -62,13 +62,13 @@ jobs:
 
       - name: Checkout portal repository
         if: steps.plan.outputs.has_token == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: portal
 
       - name: Checkout ai-theories
         if: steps.plan.outputs.has_token == 'true' && (steps.plan.outputs.scope == 'all' || steps.plan.outputs.scope == 'theories')
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: YUZKxAI/ai-theories
           token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
@@ -76,7 +76,7 @@ jobs:
 
       - name: Checkout ai-ecosystem
         if: steps.plan.outputs.has_token == 'true' && (steps.plan.outputs.scope == 'all' || steps.plan.outputs.scope == 'projects')
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: YUZKxAI/ai-ecosystem
           token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
@@ -84,7 +84,7 @@ jobs:
 
       - name: Checkout agent-roles
         if: steps.plan.outputs.has_token == 'true' && (steps.plan.outputs.scope == 'all' || steps.plan.outputs.scope == 'roles')
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: YUZKxAI/agent-roles
           token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
