@@ -62,7 +62,10 @@ function firstParagraph(body) {
   const filteredLines = body
     .split('\n')
     .filter((line) => !/^\s*(PR|URL|Bump|Issues):\s*/i.test(line));
-  const cleaned = filteredLines.join('\n').replace(/\s*\[chronicle\]\s*/gi, ' ').trim();
+  const cleaned = filteredLines
+    .join('\n')
+    .replace(/\s*\[chronicle\]\s*/gi, ' ')
+    .trim();
   const blocks = cleaned.split(/\n\s*\n/).map((b) => b.replace(/\s+/g, ' ').trim());
   return blocks.find(Boolean) || '';
 }
@@ -114,8 +117,16 @@ function getTags() {
     .filter((t) => Boolean(t) && parseSemver(t) !== null)
     .map((version) => {
       const commitSha = git(['rev-list', '-n', '1', version]).trim();
-      const subject = git(['for-each-ref', '--format=%(contents:subject)', `refs/tags/${version}`]).trim();
-      const body = git(['for-each-ref', '--format=%(contents:body)', `refs/tags/${version}`]).trim();
+      const subject = git([
+        'for-each-ref',
+        '--format=%(contents:subject)',
+        `refs/tags/${version}`,
+      ]).trim();
+      const body = git([
+        'for-each-ref',
+        '--format=%(contents:body)',
+        `refs/tags/${version}`,
+      ]).trim();
       return { version, commitSha, subject, body };
     })
     .sort(compareVersionsAsc);
@@ -168,9 +179,14 @@ function main() {
   const releaseOverrides = overrides.release_overrides || {};
   const commitOverrides = overrides.commit_overrides || {};
 
-  const theoriesCount = (readJson(resolve(root, 'src/data/theories.json'), { entries: [] }).entries || []).length;
-  const projectsCount = (readJson(resolve(root, 'src/data/projects.json'), { projects: [] }).projects || []).length;
-  const rolesCount = (readJson(resolve(root, 'src/data/roles.json'), { roles: [] }).roles || []).length;
+  const theoriesCount = (
+    readJson(resolve(root, 'src/data/theories.json'), { entries: [] }).entries || []
+  ).length;
+  const projectsCount = (
+    readJson(resolve(root, 'src/data/projects.json'), { projects: [] }).projects || []
+  ).length;
+  const rolesCount = (readJson(resolve(root, 'src/data/roles.json'), { roles: [] }).roles || [])
+    .length;
 
   const tags = getTags();
   if (tags.length === 0) {
@@ -192,7 +208,9 @@ function main() {
     if (Array.isArray(ro.pinned_milestones)) {
       milestones = ro.pinned_milestones;
     } else {
-      let selectedCommits = allCommits.filter((c) => shouldIncludeCommit(c, includeSet, excludeSet));
+      let selectedCommits = allCommits.filter((c) =>
+        shouldIncludeCommit(c, includeSet, excludeSet)
+      );
       if (selectedCommits.length === 0 && allCommits.length > 0 && tagPr.pr_number) {
         const tagCommit =
           allCommits.find((c) => c.hash && tag.commitSha.startsWith(c.hash)) ||
@@ -207,7 +225,11 @@ function main() {
         const cleanTitle = cleanCommitTitle(c.subject);
         const noteFromBody = firstParagraph(c.body);
         const commitPr = parsePrInfo(`${c.subject}\n${c.body}`);
-        const prInfo = commitPr.pr_number ? commitPr : tagPr.pr_number && tag.commitSha.startsWith(c.hash) ? tagPr : {};
+        const prInfo = commitPr.pr_number
+          ? commitPr
+          : tagPr.pr_number && tag.commitSha.startsWith(c.hash)
+            ? tagPr
+            : {};
         const commitIssues = parseIssues(`${c.subject}\n${c.body}`);
         const issues =
           commitIssues.length > 0
@@ -232,10 +254,16 @@ function main() {
       });
     }
 
-    const baseSnapZh = Array.isArray(ro.snapshot_zh) ? [...ro.snapshot_zh] : ['Astro 5 + React + TypeScript'];
-    const baseSnapEn = Array.isArray(ro.snapshot_en) ? [...ro.snapshot_en] : ['Astro 5 + React + TypeScript'];
+    const baseSnapZh = Array.isArray(ro.snapshot_zh)
+      ? [...ro.snapshot_zh]
+      : ['Astro 5 + React + TypeScript'];
+    const baseSnapEn = Array.isArray(ro.snapshot_en)
+      ? [...ro.snapshot_en]
+      : ['Astro 5 + React + TypeScript'];
     if (isCurrent) {
-      baseSnapZh.push(`${theoriesCount} 篇理论 · ${projectsCount} 个开源项目 · ${rolesCount} 个角色`);
+      baseSnapZh.push(
+        `${theoriesCount} 篇理论 · ${projectsCount} 个开源项目 · ${rolesCount} 个角色`
+      );
       baseSnapEn.push(`${theoriesCount} theories · ${projectsCount} repos · ${rolesCount} roles`);
     }
 
@@ -265,7 +293,9 @@ function main() {
 
   writeFileSync(outPath, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
   const totalMilestones = releases.reduce((sum, r) => sum + r.milestones.length, 0);
-  console.log(`Generated chronicle.json: ${releases.length} releases (${output.current_version}), ${totalMilestones} entries`);
+  console.log(
+    `Generated chronicle.json: ${releases.length} releases (${output.current_version}), ${totalMilestones} entries`
+  );
 }
 
 main();

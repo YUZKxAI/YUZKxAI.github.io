@@ -24,6 +24,14 @@
       "milestones": [
         {
           "date": "2026-12-10",
+          "title_zh": "建立 Issues / PR / Project / SemVer 自动发版闭环",
+          "title_en": "建立 Issues / PR / Project / SemVer 自动发版闭环",
+          "note_zh": "",
+          "note_en": "",
+          "commit": "79b3ae0"
+        },
+        {
+          "date": "2026-12-10",
           "title_zh": "接入 Git Tag 与提交规范自动生成编年史",
           "title_en": "Auto-generate Chronicle from Git tags and commit conventions",
           "note_zh": "构建前自动扫描 SemVer Git Tag 区间与 feat:/milestone:/[chronicle] 提交，过滤常规修复与杂项提交，并注入实时统计数。",

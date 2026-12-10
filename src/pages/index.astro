@@ -24,15 +24,16 @@ const rolesCount = rolesData.roles.length;
 const currentVersion = chronicleData.current_version;
 
 const recentTheories = [...theoriesData.entries]
-  .sort((a, b) => String(b.published || b.year || '').localeCompare(String(a.published || a.year || '')))
+  .sort((a, b) =>
+    String(b.published || b.year || '').localeCompare(String(a.published || a.year || ''))
+  )
   .slice(0, 5);
 
 const featuredCategories = ['coding-agents', 'skills', 'orchestration', 'mcp-plugins'] as const;
 const featuredRepos = featuredCategories
-  .map((cat) =>
-    projectsData.projects
-      .filter((p) => p.category === cat)
-      .sort((a, b) => b.stars - a.stars)[0]
+  .map(
+    (cat) =>
+      projectsData.projects.filter((p) => p.category === cat).sort((a, b) => b.stars - a.stars)[0]
   )
   .filter((p): p is OpenSourceProject => Boolean(p));
 
@@ -53,37 +54,58 @@ function formatStars(n: number): string {
     <div class="opening-meta">
       <span class="pulse-dot" aria-hidden="true"></span>
       <span>
-        YUZK.AI · <a class="topbar-ver" href="/chronicle/">{currentVersion}</a> ·{' '}
-        <span class="i18n-zh">{theoriesCount} 篇理论 · {projectsCount} 个项目 · {rolesCount} 个角色</span>
-        <span class="i18n-en">{theoriesCount} essays · {projectsCount} repos · {rolesCount} roles</span>
+        YUZK.AI ·{' '}
+        <a class="topbar-ver" href="/chronicle/">
+          {currentVersion}
+        </a>{' '}
+        ·{' '}
+        <span class="i18n-zh">
+          {theoriesCount} 篇理论 · {projectsCount} 个项目 · {rolesCount} 个角色
+        </span>
+        <span class="i18n-en">
+          {theoriesCount} essays · {projectsCount} repos · {rolesCount} roles
+        </span>
       </span>
     </div>
     <div class="opening-keys hide-sm">
-      <span><kbd>T</kbd> <span class="i18n-zh">主题</span><span class="i18n-en">Theme</span></span>
-      <span><kbd>L</kbd> <span class="i18n-zh">语言</span><span class="i18n-en">Lang</span></span>
+      <span>
+        <kbd>T</kbd> <span class="i18n-zh">主题</span>
+        <span class="i18n-en">Theme</span>
+      </span>
+      <span>
+        <kbd>L</kbd> <span class="i18n-zh">语言</span>
+        <span class="i18n-en">Lang</span>
+      </span>
     </div>
   </section>
 
   <!-- Chapter 1: Directory Index -->
   <section id="index" class="chapter chapter-index">
     <h1 class="chapter-title">
-      <span class="i18n-zh">目录</span><span class="i18n-en">Index</span>
+      <span class="i18n-zh">目录</span>
+      <span class="i18n-en">Index</span>
     </h1>
 
     <div class="index-list">
       <article class="index-row">
         <a class="index-row-head" href="/theories/">
           <span class="index-row-title">
-            <span class="i18n-zh">AI 理论集</span><span class="i18n-en">AI Theory Anthology</span>
+            <span class="i18n-zh">AI 理论集</span>
+            <span class="i18n-en">AI Theory Anthology</span>
           </span>
           <span class="index-row-count">
-            <span class="i18n-zh">{theoriesCount} 篇</span><span class="i18n-en">{theoriesCount} essays</span>
+            <span class="i18n-zh">{theoriesCount} 篇</span>
+            <span class="i18n-en">{theoriesCount} essays</span>
           </span>
-          <span class="index-row-arrow" aria-hidden="true">→</span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
         <p class="index-row-desc">
           <span class="i18n-zh">按 7 个领域整理的 AI 论文、技术文章与原始引用。</span>
-          <span class="i18n-en">AI papers, technical notes, and source citations organized across 7 domains.</span>
+          <span class="i18n-en">
+            AI papers, technical notes, and source citations organized across 7 domains.
+          </span>
         </p>
         <div class="index-shortcuts">
           <a class="index-chip" href="/theories/?domain=agents">
@@ -91,10 +113,12 @@ function formatStars(n: number): string {
             <span class="i18n-en">Agent Orchestration ({agentTopicCount})</span>
           </a>
           <a class="index-chip" href="/theories/?domain=agents&subtopic=harness">
-            <span class="i18n-zh">Harness 工程</span><span class="i18n-en">Harness Engineering</span>
+            <span class="i18n-zh">Harness 工程</span>
+            <span class="i18n-en">Harness Engineering</span>
           </a>
           <a class="index-chip" href="/theories/?domain=agents&subtopic=context">
-            <span class="i18n-zh">上下文工程</span><span class="i18n-en">Context Engineering</span>
+            <span class="i18n-zh">上下文工程</span>
+            <span class="i18n-en">Context Engineering</span>
           </a>
         </div>
       </article>
@@ -102,29 +126,42 @@ function formatStars(n: number): string {
       <article class="index-row">
         <a class="index-row-head" href="/projects/">
           <span class="index-row-title">
-            <span class="i18n-zh">AI Agent 开源库</span><span class="i18n-en">AI Agent Open Source Directory</span>
+            <span class="i18n-zh">AI Agent 开源库</span>
+            <span class="i18n-en">AI Agent Open Source Directory</span>
           </span>
           <span class="index-row-count">
-            <span class="i18n-zh">{projectsCount} 个项目</span><span class="i18n-en">{projectsCount} repos</span>
+            <span class="i18n-zh">{projectsCount} 个项目</span>
+            <span class="i18n-en">{projectsCount} repos</span>
           </span>
-          <span class="index-row-arrow" aria-hidden="true">→</span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
         <p class="index-row-desc">
-          <span class="i18n-zh">收录编码代理、编排框架、技能规范、MCP 插件、沙箱、记忆检索与评测相关开源仓库。</span>
-          <span class="i18n-en">Open-source coding agents, orchestration frameworks, skill specs, MCP servers, sandboxes, memory, and eval tools.</span>
+          <span class="i18n-zh">
+            收录编码代理、编排框架、技能规范、MCP 插件、沙箱、记忆检索与评测相关开源仓库。
+          </span>
+          <span class="i18n-en">
+            Open-source coding agents, orchestration frameworks, skill specs, MCP servers,
+            sandboxes, memory, and eval tools.
+          </span>
         </p>
         <div class="index-shortcuts">
           <a class="index-chip" href="/projects/?category=coding-agents">
-            <span class="i18n-zh">编码代理</span><span class="i18n-en">Coding Agents</span>
+            <span class="i18n-zh">编码代理</span>
+            <span class="i18n-en">Coding Agents</span>
           </a>
           <a class="index-chip" href="/projects/?category=skills">
-            <span class="i18n-zh">技能规范</span><span class="i18n-en">Skills Specs</span>
+            <span class="i18n-zh">技能规范</span>
+            <span class="i18n-en">Skills Specs</span>
           </a>
           <a class="index-chip" href="/projects/?category=mcp-plugins">
-            <span class="i18n-zh">MCP 插件</span><span class="i18n-en">MCP Plugins</span>
+            <span class="i18n-zh">MCP 插件</span>
+            <span class="i18n-en">MCP Plugins</span>
           </a>
           <a class="index-chip" href="/projects/?category=orchestration">
-            <span class="i18n-zh">编排框架</span><span class="i18n-en">Orchestration</span>
+            <span class="i18n-zh">编排框架</span>
+            <span class="i18n-en">Orchestration</span>
           </a>
         </div>
       </article>
@@ -132,30 +169,44 @@ function formatStars(n: number): string {
       <article class="index-row">
         <a class="index-row-head" href="/agents/">
           <span class="index-row-title">
-            <span class="i18n-zh">Agent 角色库</span><span class="i18n-en">Agent Role Library</span>
+            <span class="i18n-zh">Agent 角色库</span>
+            <span class="i18n-en">Agent Role Library</span>
           </span>
           <span class="index-row-count">
-            <span class="i18n-zh">{rolesCount} 个角色</span><span class="i18n-en">{rolesCount} roles</span>
+            <span class="i18n-zh">{rolesCount} 个角色</span>
+            <span class="i18n-en">{rolesCount} roles</span>
           </span>
-          <span class="index-row-arrow" aria-hidden="true">→</span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
         <p class="index-row-desc">
-          <span class="i18n-zh">常用 Agent 角色提示词整理，支持检索与 Markdown / .mdc / JSON / YAML 导出。</span>
-          <span class="i18n-en">Collected agent role prompts with search and Markdown / Cursor .mdc / JSON / YAML export.</span>
+          <span class="i18n-zh">
+            常用 Agent 角色提示词整理，支持检索与 Markdown / .mdc / JSON / YAML 导出。
+          </span>
+          <span class="i18n-en">
+            Collected agent role prompts with search and Markdown / Cursor .mdc / JSON / YAML
+            export.
+          </span>
         </p>
       </article>
 
       <article class="index-row">
         <a class="index-row-head" href="/chronicle/">
           <span class="index-row-title">
-            <span class="i18n-zh">编年史</span><span class="i18n-en">Chronicle</span>
+            <span class="i18n-zh">编年史</span>
+            <span class="i18n-en">Chronicle</span>
           </span>
           <span class="index-row-count">{currentVersion}</span>
-          <span class="index-row-arrow" aria-hidden="true">→</span>
+          <span class="index-row-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
         <p class="index-row-desc">
           <span class="i18n-zh">记录 yuzk.ai 从第一版开始的版本演进、架构变更与内容节点。</span>
-          <span class="i18n-en">Version history, architectural shifts, and milestones of yuzk.ai starting from v1.0.0.</span>
+          <span class="i18n-en">
+            Version history, architectural shifts, and milestones of yuzk.ai starting from v1.0.0.
+          </span>
         </p>
       </article>
     </div>
@@ -165,7 +216,8 @@ function formatStars(n: number): string {
   <section id="recent" class="chapter">
     <div class="chapter-head">
       <h2 class="chapter-title">
-        <span class="i18n-zh">最近收录</span><span class="i18n-en">Recent</span>
+        <span class="i18n-zh">最近收录</span>
+        <span class="i18n-en">Recent</span>
       </h2>
       <a class="chapter-more" href="/theories/">
         <span class="i18n-zh">全部 {theoriesCount} 篇 →</span>
@@ -174,31 +226,35 @@ function formatStars(n: number): string {
     </div>
 
     <div class="recent-list">
-      {
-        recentTheories.map((entry) => {
-          const dateLabel = String(entry.published || entry.year || '').slice(0, 7);
-          const metaZh = [entry.domain_zh, entry.subtopic_zh, entry.org].filter(Boolean).join(' · ');
-          const metaEn = [entry.domain_en || entry.domain_zh, entry.subtopic_en || entry.subtopic_zh, entry.org]
-            .filter(Boolean)
-            .join(' · ');
-          return (
-            <a class="recent-row" href={`/theories/?entry=${encodeURIComponent(entry.id)}`}>
-              <span class="recent-date">{dateLabel}</span>
-              <span class="recent-main">
-                <span class="recent-title">
-                  <span class="i18n-zh">{entry.title_zh}</span>
-                  <span class="i18n-en">{entry.title_en || entry.title_zh}</span>
-                </span>
-                <span class="recent-meta">
-                  <span class="i18n-zh">{metaZh}</span>
-                  <span class="i18n-en">{metaEn}</span>
-                </span>
+      {recentTheories.map((entry) => {
+        const dateLabel = String(entry.published || entry.year || '').slice(0, 7);
+        const metaZh = [entry.domain_zh, entry.subtopic_zh, entry.org].filter(Boolean).join(' · ');
+        const metaEn = [
+          entry.domain_en || entry.domain_zh,
+          entry.subtopic_en || entry.subtopic_zh,
+          entry.org,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        return (
+          <a class="recent-row" href={`/theories/?entry=${encodeURIComponent(entry.id)}`}>
+            <span class="recent-date">{dateLabel}</span>
+            <span class="recent-main">
+              <span class="recent-title">
+                <span class="i18n-zh">{entry.title_zh}</span>
+                <span class="i18n-en">{entry.title_en || entry.title_zh}</span>
               </span>
-              <span class="recent-arrow" aria-hidden="true">→</span>
-            </a>
-          );
-        })
-      }
+              <span class="recent-meta">
+                <span class="i18n-zh">{metaZh}</span>
+                <span class="i18n-en">{metaEn}</span>
+              </span>
+            </span>
+            <span class="recent-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        );
+      })}
     </div>
   </section>
 
@@ -206,7 +262,8 @@ function formatStars(n: number): string {
   <section id="featured-repos" class="chapter chapter-last">
     <div class="chapter-head">
       <h2 class="chapter-title">
-        <span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span>
+        <span class="i18n-zh">开源项目</span>
+        <span class="i18n-en">Open Source</span>
       </h2>
       <a class="chapter-more" href="/projects/">
         <span class="i18n-zh">全部 {projectsCount} 个项目 →</span>
@@ -215,36 +272,29 @@ function formatStars(n: number): string {
     </div>
 
     <div class="featured-repo-list">
-      {
-        featuredRepos.map((repo) => (
-          <a
-            class="featured-repo-row"
-            href={repo.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="featured-repo-top">
-              <span class="featured-repo-name">
-                <span class="featured-repo-owner">{repo.owner}/</span>
-                <span>{repo.name}</span>
+      {featuredRepos.map((repo) => (
+        <a class="featured-repo-row" href={repo.url} target="_blank" rel="noopener noreferrer">
+          <div class="featured-repo-top">
+            <span class="featured-repo-name">
+              <span class="featured-repo-owner">{repo.owner}/</span>
+              <span>{repo.name}</span>
+            </span>
+            <span class="featured-repo-meta">
+              <span class="featured-repo-cat">
+                <span class="i18n-zh">{repo.category_zh}</span>
+                <span class="i18n-en">{repo.category_en}</span>
               </span>
-              <span class="featured-repo-meta">
-                <span class="featured-repo-cat">
-                  <span class="i18n-zh">{repo.category_zh}</span>
-                  <span class="i18n-en">{repo.category_en}</span>
-                </span>
-                <span>·</span>
-                <span>★ {formatStars(repo.stars)}</span>
-                <span aria-hidden="true">↗</span>
-              </span>
-            </div>
-            <p class="featured-repo-desc">
-              <span class="i18n-zh">{repo.summary_zh}</span>
-              <span class="i18n-en">{repo.summary_en}</span>
-            </p>
-          </a>
-        ))
-      }
+              <span>·</span>
+              <span>★ {formatStars(repo.stars)}</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </div>
+          <p class="featured-repo-desc">
+            <span class="i18n-zh">{repo.summary_zh}</span>
+            <span class="i18n-en">{repo.summary_en}</span>
+          </p>
+        </a>
+      ))}
     </div>
   </section>
 </BaseLayout>

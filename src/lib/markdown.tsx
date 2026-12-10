@@ -42,7 +42,13 @@ export function renderInline(text: string): React.ReactNode[] {
   return nodes;
 }
 
-export function MarkdownBlocks({ markdown, skipHeading }: { markdown: string; skipHeading?: boolean }) {
+export function MarkdownBlocks({
+  markdown,
+  skipHeading,
+}: {
+  markdown: string;
+  skipHeading?: boolean;
+}) {
   const lines = markdown.split('\n');
   const blocks: React.ReactNode[] = [];
   let i = 0;

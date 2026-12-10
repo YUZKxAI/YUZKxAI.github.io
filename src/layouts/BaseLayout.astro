@@ -70,7 +70,8 @@ const { title, titleEn, description, active } = Astro.props;
           root.setAttribute('data-lang', lang);
           root.lang = lang === 'en' ? 'en' : 'zh-CN';
           const metaTheme = document.getElementById('meta-theme-color');
-          if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#09090B');
+          if (metaTheme)
+            metaTheme.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#09090B');
           if (lang === 'en' && root.dataset.titleEn) {
             document.title = root.dataset.titleEn;
           }
@@ -84,7 +85,8 @@ const { title, titleEn, description, active } = Astro.props;
     </div>
 
     <a class="skip-link" href="#main">
-      <span class="i18n-zh">跳至正文</span><span class="i18n-en">Skip to content</span>
+      <span class="i18n-zh">跳至正文</span>
+      <span class="i18n-en">Skip to content</span>
     </a>
 
     <SiteHeader active={active} />
