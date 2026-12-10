@@ -20,6 +20,7 @@ async function main() {
   const theories = readJson('theories.json');
   const projects = readJson('projects.json');
   const roles = readJson('roles.json');
+  const tracks = readJson('tracks.json');
   const chronicle = readJson('chronicle.json');
 
   const { index, errors: createErrors } = await pagefind.createIndex();
@@ -136,6 +137,41 @@ async function main() {
         section: 'agents',
         badge_zh: '角色库',
         badge_en: 'Roles',
+        sub: subParts.join(' · '),
+      },
+    });
+  }
+
+  for (const track of tracks.tracks || []) {
+    const subParts = [
+      `${track.steps.length} essays`,
+      `${track.projects.length} repos`,
+      `${track.roles.length} roles`,
+    ];
+    await addRecord({
+      url: `/tracks/#${encodeURIComponent(track.id)}`,
+      language: 'zh',
+      content: [
+        track.id,
+        track.title_zh,
+        track.title_en,
+        track.summary_zh,
+        track.summary_en,
+        track.audience_zh,
+        track.audience_en,
+        ...track.steps.flatMap((s) => [s.theory_id, s.note_zh, s.note_en]),
+        ...(track.projects || []),
+        ...(track.roles || []),
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      meta: {
+        title: `${track.title_zh} ${track.title_en}`,
+        title_zh: track.title_zh,
+        title_en: track.title_en || track.title_zh,
+        section: 'tracks',
+        badge_zh: '专题路径',
+        badge_en: 'Tracks',
         sub: subParts.join(' · '),
       },
     });

@@ -11,6 +11,7 @@ pub struct ValidationSummary {
     pub theories: usize,
     pub projects: usize,
     pub roles: usize,
+    pub tracks: usize,
 }
 
 #[derive(Debug, Deserialize)]
@@ -69,6 +70,12 @@ struct TheoryEntry {
     source_path: String,
     sections: Vec<SectionItem>,
     body_markdown: String,
+    #[serde(default)]
+    related_theories: Vec<String>,
+    #[serde(default)]
+    related_projects: Vec<String>,
+    #[serde(default)]
+    related_roles: Vec<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -102,6 +109,12 @@ struct ProjectEntry {
     category_en: String,
     kind_zh: String,
     kind_en: String,
+    #[serde(default)]
+    related_theories: Vec<String>,
+    #[serde(default)]
+    related_projects: Vec<String>,
+    #[serde(default)]
+    related_roles: Vec<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -129,44 +142,105 @@ struct RoleEntry {
     source_path: String,
     sections: Vec<SectionItem>,
     prompt_markdown: String,
+    #[serde(default)]
+    related_theories: Vec<String>,
+    #[serde(default)]
+    related_projects: Vec<String>,
+    #[serde(default)]
+    related_roles: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct TracksDataset {
+    count: usize,
+    tracks: Vec<TrackEntry>,
+}
+
+#[derive(Debug, Deserialize)]
+struct TrackEntry {
+    id: String,
+    title_zh: String,
+    title_en: String,
+    summary_zh: String,
+    summary_en: String,
+    audience_zh: String,
+    audience_en: String,
+    steps: Vec<TrackStep>,
+    projects: Vec<String>,
+    roles: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct TrackStep {
+    theory_id: String,
+    note_zh: String,
+    note_en: String,
 }
 
 /// Validate all dataset JSON files under `data_dir`.
 pub fn run(data_dir: &Path) -> Result<ValidationSummary, Vec<String>> {
     let mut errors = Vec::new();
 
-    let theories_count = match read_json::<TheoriesDataset>(&data_dir.join("theories.json")) {
+    let theories_ds = match read_json::<TheoriesDataset>(&data_dir.join("theories.json")) {
         Ok(ds) => {
             validate_theories(&ds, &mut errors);
-            ds.entries.len()
+            Some(ds)
         }
         Err(err) => {
             errors.push(err);
-            0
+            None
         }
     };
 
-    let projects_count = match read_json::<ProjectsDataset>(&data_dir.join("projects.json")) {
+    let projects_ds = match read_json::<ProjectsDataset>(&data_dir.join("projects.json")) {
         Ok(ds) => {
             validate_projects(&ds, &mut errors);
-            ds.projects.len()
+            Some(ds)
         }
         Err(err) => {
             errors.push(err);
-            0
+            None
         }
     };
 
-    let roles_count = match read_json::<RolesDataset>(&data_dir.join("roles.json")) {
+    let roles_ds = match read_json::<RolesDataset>(&data_dir.join("roles.json")) {
         Ok(ds) => {
             validate_roles(&ds, &mut errors);
-            ds.roles.len()
+            Some(ds)
         }
         Err(err) => {
             errors.push(err);
-            0
+            None
         }
     };
+
+    let tracks_ds = match read_json::<TracksDataset>(&data_dir.join("tracks.json")) {
+        Ok(ds) => Some(ds),
+        Err(err) => {
+            errors.push(err);
+            None
+        }
+    };
+
+    if let (Some(theories), Some(projects), Some(roles)) = (&theories_ds, &projects_ds, &roles_ds) {
+        let theory_ids: HashSet<&str> = theories.entries.iter().map(|e| e.id.as_str()).collect();
+        let project_ids: HashSet<&str> = projects.projects.iter().map(|p| p.id.as_str()).collect();
+        let role_ids: HashSet<&str> = roles.roles.iter().map(|r| r.id.as_str()).collect();
+
+        validate_cross_references(
+            theories,
+            projects,
+            roles,
+            &theory_ids,
+            &project_ids,
+            &role_ids,
+            &mut errors,
+        );
+
+        if let Some(tracks) = &tracks_ds {
+            validate_tracks(tracks, &theory_ids, &project_ids, &role_ids, &mut errors);
+        }
+    }
 
     match read_json::<Value>(&data_dir.join("chronicle-overrides.json")) {
         Ok(val) => {
@@ -179,9 +253,10 @@ pub fn run(data_dir: &Path) -> Result<ValidationSummary, Vec<String>> {
 
     if errors.is_empty() {
         Ok(ValidationSummary {
-            theories: theories_count,
-            projects: projects_count,
-            roles: roles_count,
+            theories: theories_ds.map_or(0, |ds| ds.entries.len()),
+            projects: projects_ds.map_or(0, |ds| ds.projects.len()),
+            roles: roles_ds.map_or(0, |ds| ds.roles.len()),
+            tracks: tracks_ds.map_or(0, |ds| ds.tracks.len()),
         })
     } else {
         Err(errors)
@@ -603,6 +678,192 @@ fn validate_roles(ds: &RolesDataset, errors: &mut Vec<String>) {
     }
 }
 
+fn validate_ref_list(
+    ctx: &str,
+    field: &str,
+    refs: &[String],
+    valid_ids: &HashSet<&str>,
+    self_id: Option<&str>,
+    errors: &mut Vec<String>,
+) {
+    let mut seen = HashSet::new();
+    for raw in refs {
+        let id = raw.trim();
+        if id.is_empty() {
+            errors.push(format!("{ctx}: '{field}' contains an empty ID"));
+            continue;
+        }
+        if !seen.insert(id) {
+            errors.push(format!("{ctx}: '{field}' contains duplicate ID '{id}'"));
+        }
+        if self_id == Some(id) {
+            errors.push(format!("{ctx}: '{field}' must not self-reference '{id}'"));
+        }
+        if !valid_ids.contains(id) {
+            errors.push(format!("{ctx}: '{field}' references unknown ID '{id}'"));
+        }
+    }
+}
+
+fn validate_cross_references(
+    theories: &TheoriesDataset,
+    projects: &ProjectsDataset,
+    roles: &RolesDataset,
+    theory_ids: &HashSet<&str>,
+    project_ids: &HashSet<&str>,
+    role_ids: &HashSet<&str>,
+    errors: &mut Vec<String>,
+) {
+    for entry in &theories.entries {
+        let ctx = format!("theories.json[{}]", entry.id);
+        validate_ref_list(
+            &ctx,
+            "related_theories",
+            &entry.related_theories,
+            theory_ids,
+            Some(entry.id.as_str()),
+            errors,
+        );
+        validate_ref_list(
+            &ctx,
+            "related_projects",
+            &entry.related_projects,
+            project_ids,
+            None,
+            errors,
+        );
+        validate_ref_list(
+            &ctx,
+            "related_roles",
+            &entry.related_roles,
+            role_ids,
+            None,
+            errors,
+        );
+    }
+
+    for project in &projects.projects {
+        let ctx = format!("projects.json[{}]", project.id);
+        validate_ref_list(
+            &ctx,
+            "related_theories",
+            &project.related_theories,
+            theory_ids,
+            None,
+            errors,
+        );
+        validate_ref_list(
+            &ctx,
+            "related_projects",
+            &project.related_projects,
+            project_ids,
+            Some(project.id.as_str()),
+            errors,
+        );
+        validate_ref_list(
+            &ctx,
+            "related_roles",
+            &project.related_roles,
+            role_ids,
+            None,
+            errors,
+        );
+    }
+
+    for role in &roles.roles {
+        let ctx = format!("roles.json[{}]", role.id);
+        validate_ref_list(
+            &ctx,
+            "related_theories",
+            &role.related_theories,
+            theory_ids,
+            None,
+            errors,
+        );
+        validate_ref_list(
+            &ctx,
+            "related_projects",
+            &role.related_projects,
+            project_ids,
+            None,
+            errors,
+        );
+        validate_ref_list(
+            &ctx,
+            "related_roles",
+            &role.related_roles,
+            role_ids,
+            Some(role.id.as_str()),
+            errors,
+        );
+    }
+}
+
+fn validate_tracks(
+    ds: &TracksDataset,
+    theory_ids: &HashSet<&str>,
+    project_ids: &HashSet<&str>,
+    role_ids: &HashSet<&str>,
+    errors: &mut Vec<String>,
+) {
+    if ds.count != ds.tracks.len() {
+        errors.push(format!(
+            "tracks.json: count ({}) does not match tracks.len() ({})",
+            ds.count,
+            ds.tracks.len()
+        ));
+    }
+    if ds.tracks.is_empty() {
+        errors.push("tracks.json: 'tracks' must not be empty".to_string());
+    }
+
+    let mut seen_ids = HashSet::new();
+    for track in &ds.tracks {
+        let ctx = format!("tracks.json[{}]", track.id);
+        require_non_empty(&ctx, "id", &track.id, errors);
+        if !track.id.trim().is_empty() && !seen_ids.insert(track.id.clone()) {
+            errors.push(format!("tracks.json: duplicate id '{}'", track.id));
+        }
+
+        for (field, val) in [
+            ("title_zh", &track.title_zh),
+            ("title_en", &track.title_en),
+            ("summary_zh", &track.summary_zh),
+            ("summary_en", &track.summary_en),
+            ("audience_zh", &track.audience_zh),
+            ("audience_en", &track.audience_en),
+        ] {
+            require_non_empty(&ctx, field, val, errors);
+        }
+
+        if track.steps.is_empty() {
+            errors.push(format!("{ctx}: 'steps' must not be empty"));
+        }
+        let mut seen_step_theories = HashSet::new();
+        for (idx, step) in track.steps.iter().enumerate() {
+            let step_ctx = format!("{ctx}.steps[{idx}]");
+            let tid = step.theory_id.trim();
+            if tid.is_empty() {
+                errors.push(format!("{step_ctx}: 'theory_id' must not be empty"));
+            } else {
+                if !seen_step_theories.insert(tid) {
+                    errors.push(format!(
+                        "{step_ctx}: duplicate theory_id '{tid}' in track steps"
+                    ));
+                }
+                if !theory_ids.contains(tid) {
+                    errors.push(format!("{step_ctx}: unknown theory_id '{tid}'"));
+                }
+            }
+            require_non_empty(&step_ctx, "note_zh", &step.note_zh, errors);
+            require_non_empty(&step_ctx, "note_en", &step.note_en, errors);
+        }
+
+        validate_ref_list(&ctx, "projects", &track.projects, project_ids, None, errors);
+        validate_ref_list(&ctx, "roles", &track.roles, role_ids, None, errors);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -727,6 +988,30 @@ mod tests {
         )
         .expect("write roles");
 
+        fs::write(
+            dir.join("tracks.json"),
+            r#"{
+  "count": 1,
+  "tracks": [{
+    "id": "starter-track",
+    "title_zh": "示例路径",
+    "title_en": "Starter Track",
+    "summary_zh": "路径简介",
+    "summary_en": "Track summary",
+    "audience_zh": "工程师",
+    "audience_en": "Engineers",
+    "steps": [{
+      "theory_id": "sample-theory",
+      "note_zh": "起点",
+      "note_en": "Starting point"
+    }],
+    "projects": ["demo-agent"],
+    "roles": ["code-reviewer"]
+  }]
+}"#,
+        )
+        .expect("write tracks");
+
         fs::write(dir.join("chronicle-overrides.json"), r#"{"v2": {}}"#).expect("write overrides");
     }
 
@@ -741,6 +1026,7 @@ mod tests {
                 theories: 1,
                 projects: 1,
                 roles: 1,
+                tracks: 1,
             }
         );
         let _ = fs::remove_dir_all(&dir);
@@ -793,6 +1079,50 @@ mod tests {
         let joined = errs.join("\n");
         assert!(joined.contains("does not match projects.len()"), "{joined}");
         assert!(joined.contains("does not match repo"), "{joined}");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rejects_broken_or_self_cross_references_and_bad_tracks() {
+        let dir = make_temp_dir("graph_bad");
+        write_valid_fixtures(&dir);
+
+        let bad_theories = fs::read_to_string(dir.join("theories.json"))
+            .expect("read")
+            .replace(
+                "\"tags\": [\"agents\"],",
+                "\"tags\": [\"agents\"],\n    \"related_theories\": [\"sample-theory\"],\n    \"related_projects\": [\"missing-project\"],\n    \"related_roles\": [\"missing-role\"],",
+            );
+        fs::write(dir.join("theories.json"), bad_theories).expect("write");
+
+        let bad_tracks = fs::read_to_string(dir.join("tracks.json"))
+            .expect("read")
+            .replace("\"sample-theory\"", "\"nonexistent-theory\"")
+            .replace("\"demo-agent\"", "\"ghost-repo\"");
+        fs::write(dir.join("tracks.json"), bad_tracks).expect("write");
+
+        let errs = run(&dir).expect_err("expected cross-reference errors");
+        let joined = errs.join("\n");
+        assert!(
+            joined.contains("must not self-reference 'sample-theory'"),
+            "{joined}"
+        );
+        assert!(
+            joined.contains("references unknown ID 'missing-project'"),
+            "{joined}"
+        );
+        assert!(
+            joined.contains("references unknown ID 'missing-role'"),
+            "{joined}"
+        );
+        assert!(
+            joined.contains("unknown theory_id 'nonexistent-theory'"),
+            "{joined}"
+        );
+        assert!(
+            joined.contains("references unknown ID 'ghost-repo'"),
+            "{joined}"
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 }

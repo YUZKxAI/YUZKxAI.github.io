@@ -53,8 +53,8 @@ async fn main() -> ExitCode {
         Commands::Validate { data_dir } => match validate::run(&data_dir) {
             Ok(summary) => {
                 println!(
-                    "Schema validation passed: {} theories, {} projects, {} roles.",
-                    summary.theories, summary.projects, summary.roles
+                    "Schema validation passed: {} theories, {} projects, {} roles, {} tracks.",
+                    summary.theories, summary.projects, summary.roles, summary.tracks
                 );
                 ExitCode::SUCCESS
             }

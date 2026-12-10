@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { RoleRelations } from '../lib/graph';
 import { MarkdownBlocks } from '../lib/markdown';
 import { usePrefs } from '../lib/prefs';
 import type { AgentRole, RolesDataset } from '../types/content';
@@ -25,6 +26,11 @@ const UI = {
     nextLabel: '下一个角色 →',
     nonePrev: '已是首个角色',
     noneNext: '已是末个角色',
+    connectedHeading: '关联图谱',
+    relatedTheories: '理论依据',
+    relatedProjects: '配套开源工具',
+    relatedTracks: '所属专题路径',
+    relatedRoles: '协作角色',
     tiers: {
       frontier: '高推理',
       balanced: '通用',
@@ -50,6 +56,11 @@ const UI = {
     nextLabel: 'Next Role →',
     nonePrev: 'First role',
     noneNext: 'Last role',
+    connectedHeading: 'Connected Knowledge',
+    relatedTheories: 'Related Theories',
+    relatedProjects: 'Paired Open Source',
+    relatedTracks: 'Curated Tracks',
+    relatedRoles: 'Companion Roles',
     tiers: {
       frontier: 'Frontier',
       balanced: 'Balanced',
@@ -150,7 +161,13 @@ function buildExportPayload(role: AgentRole, format: ExportFormat, forDownload: 
   ].join('\n');
 }
 
-export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
+export default function AgentsExplorer({
+  dataset,
+  relations = {},
+}: {
+  dataset: RolesDataset;
+  relations?: Record<string, RoleRelations>;
+}) {
   const { lang } = usePrefs();
   const dict = UI[lang];
   const roles = dataset.roles;
@@ -310,6 +327,14 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
   if (activeRole) {
     const tierLabel = dict.tiers[activeRole.model_tier] || activeRole.model_tier;
     const codeText = format === 'markdown' ? '' : buildExportPayload(activeRole, format, false);
+    const activeRel = relations[activeRole.id];
+    const hasRel = Boolean(
+      activeRel &&
+      (activeRel.theories.length > 0 ||
+        activeRel.projects.length > 0 ||
+        activeRel.tracks.length > 0 ||
+        activeRel.roles.length > 0)
+    );
 
     return (
       <article className="article-view">
@@ -418,6 +443,90 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
             </pre>
           )}
         </div>
+
+        {hasRel && activeRel && (
+          <section className="related-panel" aria-label={dict.connectedHeading}>
+            <h2 className="related-panel-title">{dict.connectedHeading}</h2>
+
+            {activeRel.tracks.length > 0 && (
+              <div className="related-group">
+                <h3 className="related-group-label">{dict.relatedTracks}</h3>
+                <div className="related-chip-list">
+                  {activeRel.tracks.map((track) => (
+                    <a
+                      key={track.id}
+                      className="related-chip related-chip-track"
+                      href={`/tracks/#${track.id}`}
+                    >
+                      <span className="related-chip-main">
+                        {lang === 'zh' ? track.title_zh : track.title_en}
+                      </span>
+                      <span className="related-chip-meta">{track.total_steps}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeRel.theories.length > 0 && (
+              <div className="related-group">
+                <h3 className="related-group-label">{dict.relatedTheories}</h3>
+                <div className="related-chip-list">
+                  {activeRel.theories.map((t) => (
+                    <a
+                      key={t.id}
+                      className="related-chip"
+                      href={`/theories/${encodeURIComponent(t.id)}/`}
+                    >
+                      <span className="related-chip-main">
+                        {lang === 'zh' ? t.title_zh : t.title_en}
+                      </span>
+                      <span className="related-chip-meta">{t.year}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeRel.projects.length > 0 && (
+              <div className="related-group">
+                <h3 className="related-group-label">{dict.relatedProjects}</h3>
+                <div className="related-chip-list">
+                  {activeRel.projects.map((p) => (
+                    <a
+                      key={p.id}
+                      className="related-chip"
+                      href={`/projects/?q=${encodeURIComponent(p.repo)}`}
+                    >
+                      <span className="related-chip-main">{p.repo}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeRel.roles.length > 0 && (
+              <div className="related-group">
+                <h3 className="related-group-label">{dict.relatedRoles}</h3>
+                <div className="related-chip-list">
+                  {activeRel.roles.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      className="related-chip"
+                      onClick={() => openRole(r.id)}
+                    >
+                      <span className="related-chip-main">
+                        {lang === 'zh' ? r.name_zh : r.name_en}
+                      </span>
+                      <span className="related-chip-meta">{r.id}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         <nav className="article-pager" aria-label="Role navigation">
           <button

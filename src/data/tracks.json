@@ -1,0 +1,241 @@
+{
+  "count": 4,
+  "tracks": [
+    {
+      "id": "agent-harness-engineering",
+      "title_zh": "Agent Harness 工程",
+      "title_en": "Agent Harness Engineering",
+      "summary_zh": "从 Agent-Computer Interface、基础工作流到长程应用外壳、沙箱隔离与回归评测的完整工程路线。",
+      "summary_en": "End-to-end engineering path from Agent-Computer Interfaces and basic workflows to long-running harnesses, sandboxes, and evals.",
+      "audience_zh": "构建编码代理或长程自治 Agent 运行时的工程师",
+      "audience_en": "Engineers building coding agents or long-running autonomous harnesses",
+      "steps": [
+        {
+          "theory_id": "swe-agent-aci",
+          "note_zh": "理解工具接口（ACI）如何直接决定代理操作代码库的上限。",
+          "note_en": "Why Agent-Computer Interface design bounds repo editing reliability."
+        },
+        {
+          "theory_id": "building-effective-agents",
+          "note_zh": "区分确定性工作流与自治循环，避免过早引入重型抽象。",
+          "note_en": "Distinguish deterministic workflows from autonomous loops before adding abstractions."
+        },
+        {
+          "theory_id": "twelve-factor-agents",
+          "note_zh": "以显式控制流、小粒度工具与结构化状态约束生产级代理。",
+          "note_en": "Keep control flow explicit with focused tools and structured state."
+        },
+        {
+          "theory_id": "anthropic-long-running-harnesses",
+          "note_zh": "通过初始化/进度交接清单解决跨上下文窗口的长程任务漂移。",
+          "note_en": "Prevent drift across context windows via initializer and progress artifacts."
+        },
+        {
+          "theory_id": "openai-harness-engineering",
+          "note_zh": "将仓库文档、静态门禁与验证闭环纳入 Agent-first 工程环境。",
+          "note_en": "Treat repo docs, linters, and feedback loops as first-class harness infrastructure."
+        },
+        {
+          "theory_id": "anthropic-harness-design-apps",
+          "note_zh": "拆分 Planner / Generator / Evaluator 角色，提升全栈应用交付稳定性。",
+          "note_en": "Separate planning, generation, and evaluation for multi-session app delivery."
+        },
+        {
+          "theory_id": "langchain-anatomy-agent-harness",
+          "note_zh": "梳理规划工具、虚拟文件系统、Middleware 与子代理派发的标准壳层组成。",
+          "note_en": "Reference blueprint of planning tools, virtual FS offloading, middleware, and subagents."
+        },
+        {
+          "theory_id": "anthropic-agent-evals",
+          "note_zh": "建立可复现的任务评分器与轨迹评测体系，量化 Harness 改动收益。",
+          "note_en": "Design deterministic graders and trajectory evals to measure harness changes."
+        }
+      ],
+      "projects": [
+        "claude-code",
+        "codex",
+        "deepagents",
+        "claude-agent-sdk",
+        "e2b",
+        "promptfoo"
+      ],
+      "roles": ["fullstack-architect", "code-reviewer", "requirement-decomposer"]
+    },
+    {
+      "id": "context-and-memory",
+      "title_zh": "上下文工程与记忆架构",
+      "title_en": "Context Engineering & Agent Memory",
+      "summary_zh": "覆盖检索增强、分层内存操作系统、缓存友好的上下文压缩与长程演进记忆综述。",
+      "summary_en": "Covers retrieval augmentation, tiered memory operating systems, cache-aware context compaction, and long-horizon agent memory.",
+      "audience_zh": "需要处理长会话、跨任务知识沉淀或高准确检索的团队",
+      "audience_en": "Teams designing long-horizon sessions, persistent memory, or grounded retrieval",
+      "steps": [
+        {
+          "theory_id": "rag-retrieval-augmented",
+          "note_zh": "检索增强生成的基线范式：把非参数外部知识接入推理路径。",
+          "note_en": "Baseline RAG paradigm combining parametric weights with external retrieval."
+        },
+        {
+          "theory_id": "memgpt-context-os",
+          "note_zh": "借鉴虚拟内存分层管理 Core / Recall / Archival 记忆。",
+          "note_en": "Virtual-memory paging across Core, Recall, and Archival tiers."
+        },
+        {
+          "theory_id": "contextual-retrieval",
+          "note_zh": "通过块级上下文前缀与 BM25 混合重排降低检索漏召回。",
+          "note_en": "Contextual chunk prefixes plus BM25 hybrid reranking to reduce missed facts."
+        },
+        {
+          "theory_id": "manus-context-engineering",
+          "note_zh": "围绕 KV-Cache 命中率、工具掩码与文件系统卸载设计上下文策略。",
+          "note_en": "Optimize KV-cache stability, tool masking, and filesystem offloading."
+        },
+        {
+          "theory_id": "anthropic-context-engineering",
+          "note_zh": "系统化梳理按需检索、历史压缩与子代理上下文隔离实践。",
+          "note_en": "Systematize just-in-time retrieval, compaction, and subagent context isolation."
+        },
+        {
+          "theory_id": "survey-agent-memory-evolution",
+          "note_zh": "从静态存储走向经验抽象：对照梳理各类 Agent 记忆演化路径。",
+          "note_en": "Taxonomy of how agent memory evolves from raw storage to distilled experience."
+        },
+        {
+          "theory_id": "survey-agent-memory-second-half",
+          "note_zh": "面向长程自演进代理的记忆写入、遗忘与验证前沿问题。",
+          "note_en": "Open challenges in memory write policies, forgetting, and verification."
+        }
+      ],
+      "projects": ["letta", "mem0", "graphiti", "ragflow", "context7", "llama-index"],
+      "roles": ["fullstack-architect", "private-domain-consultant"]
+    },
+    {
+      "id": "multi-agent-and-protocols",
+      "title_zh": "多智能体编排与开放协议",
+      "title_en": "Multi-Agent Orchestration & Open Protocols",
+      "summary_zh": "串联循环图状态机、轻量交接、多代理协作利弊权衡，以及 MCP、A2A、Agent Skills 与 AGENTS.md 开放标准。",
+      "summary_en": "Connects cyclic graph runtimes, handoffs, multi-agent trade-offs, and open protocols including MCP, A2A, Agent Skills, and AGENTS.md.",
+      "audience_zh": "设计跨工具生态、多角色协作与标准化技能包体系的架构师",
+      "audience_en": "Architects designing tool ecosystems, multi-agent delegation, and portable skills",
+      "steps": [
+        {
+          "theory_id": "react-synergy",
+          "note_zh": "推理轨迹与外部动作交错执行的基础代理循环。",
+          "note_en": "Foundational loop interleaving reasoning traces with external tool actions."
+        },
+        {
+          "theory_id": "multi-agent-autogen-handoffs",
+          "note_zh": "早期多角色对话协作与动态移交编排模型。",
+          "note_en": "Conversational multi-agent coordination and role handoff patterns."
+        },
+        {
+          "theory_id": "stateful-graph-orchestration",
+          "note_zh": "以持久化检查点与有环状态图支撑可恢复工作流与人工介入。",
+          "note_en": "Durable checkpointing and cyclic state graphs for resumable HITL workflows."
+        },
+        {
+          "theory_id": "model-context-protocol",
+          "note_zh": "统一客户端与外部数据源/工具交互边界的 MCP 开放协议。",
+          "note_en": "Standardized client-server protocol connecting agents to external tools and data."
+        },
+        {
+          "theory_id": "openai-agents-sdk-handoffs",
+          "note_zh": "用极简原语实现 Agent、Handoff 与并发护栏校验。",
+          "note_en": "Minimal primitives for agent delegation, handoffs, and guardrails."
+        },
+        {
+          "theory_id": "a2a-agent2agent-protocol",
+          "note_zh": "跨框架代理能力发现（Agent Card）与长任务异步委托协议。",
+          "note_en": "Cross-framework discovery via Agent Cards and async task delegation."
+        },
+        {
+          "theory_id": "anthropic-multi-agent-research",
+          "note_zh": "研究型任务中 Orchestrator-Worker 并行检索架构的实证经验。",
+          "note_en": "Empirical lessons from parallel orchestrator-worker search architectures."
+        },
+        {
+          "theory_id": "cognition-dont-build-multi-agents",
+          "note_zh": "反面边界：共享上下文缺失时拆分子代理导致的决策冲突与开销。",
+          "note_en": "Counter-perspective on hidden context fragmentation and coordination failure modes."
+        },
+        {
+          "theory_id": "agent-skills-open-standard",
+          "note_zh": "以渐进式加载的 SKILL.md 打包跨宿主可复用专业流程。",
+          "note_en": "Progressive-disclosure SKILL.md bundles portable across agent hosts."
+        },
+        {
+          "theory_id": "agents-md-and-aaif",
+          "note_zh": "仓库级代理约束文件 AGENTS.md 与 AAIF 生态治理规范。",
+          "note_en": "Repository-level AGENTS.md conventions and AAIF open governance."
+        }
+      ],
+      "projects": [
+        "langgraph",
+        "openai-agents-python",
+        "mcp-reference-servers",
+        "a2a-protocol",
+        "agentskills-spec",
+        "agents-md-standard"
+      ],
+      "roles": ["customer-intent-router", "requirement-decomposer"]
+    },
+    {
+      "id": "reasoning-and-inference",
+      "title_zh": "推理增强与高效系统",
+      "title_en": "Reasoning & Inference Systems",
+      "summary_zh": "从 Transformer 与 Attention 硬件感知优化，到 KV-Cache 分页、量化压缩、偏好对齐与测试时扩展。",
+      "summary_en": "From Transformer fundamentals and IO-aware attention to paged KV-cache serving, quantization, alignment, and test-time compute scaling.",
+      "audience_zh": "关注模型推理成本、延迟优化与强化推理机制的开发者",
+      "audience_en": "Developers optimizing inference latency, cost, and reasoning-model capabilities",
+      "steps": [
+        {
+          "theory_id": "transformer-attention",
+          "note_zh": "自注意力与并行序列建模的起点。",
+          "note_en": "Self-attention foundation enabling parallel sequence modeling."
+        },
+        {
+          "theory_id": "chain-of-thought",
+          "note_zh": "显式中间推理步骤解锁复杂多步求解能力。",
+          "note_en": "Explicit intermediate reasoning steps unlocking multi-step problem solving."
+        },
+        {
+          "theory_id": "flashattention-io-aware",
+          "note_zh": "按 GPU SRAM/HBM 访存层级重排计算，消除精确注意力显存墙。",
+          "note_en": "Hardware-aware tiling across SRAM/HBM removing the exact-attention memory bottleneck."
+        },
+        {
+          "theory_id": "speculative-decoding",
+          "note_zh": "小模型起草 + 大模型并行校验，实现无损解码加速。",
+          "note_en": "Draft-and-verify decoding for lossless latency reduction."
+        },
+        {
+          "theory_id": "pagedattention-vllm",
+          "note_zh": "以虚拟分页消除 KV-Cache 碎片，显著提升在线吞吐。",
+          "note_en": "Non-contiguous KV-cache paging dramatically raising serving throughput."
+        },
+        {
+          "theory_id": "awq-quantization-inference",
+          "note_zh": "依据激活显著性保护关键权重，实现高精度低比特推理。",
+          "note_en": "Activation-aware weight protection for low-bit inference compression."
+        },
+        {
+          "theory_id": "rlhf-and-dpo",
+          "note_zh": "对比基于奖励模型的 RLHF 与闭式目标 DPO 的对齐权衡。",
+          "note_en": "Trade-offs between reward-model RLHF and direct preference optimization."
+        },
+        {
+          "theory_id": "test-time-compute",
+          "note_zh": "将部分算力从预训练转移到推理期搜索与验证。",
+          "note_en": "Shifting compute budgets toward inference-time search and verification."
+        },
+        {
+          "theory_id": "deepseek-r1-grpo-rlvr",
+          "note_zh": "基于可验证奖励的纯强化学习（GRPO / RLVR）激发长思维链推理。",
+          "note_en": "Verifiable-reward RL (GRPO/RLVR) eliciting long-horizon reasoning behaviors."
+        }
+      ],
+      "projects": ["litellm", "langfuse", "phoenix", "promptfoo"],
+      "roles": ["code-reviewer", "fullstack-architect"]
+    }
+  ]
+}

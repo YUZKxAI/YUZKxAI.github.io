@@ -27,6 +27,9 @@ export interface AgentRole {
   source_path: string;
   sections: RoleSection[];
   prompt_markdown: string;
+  related_theories?: string[];
+  related_projects?: string[];
+  related_roles?: string[];
 }
 
 export interface RolesDataset {
@@ -85,6 +88,9 @@ export interface TheoryEntry {
   source_path: string;
   sections: TheorySection[];
   body_markdown: string;
+  related_theories?: string[];
+  related_projects?: string[];
+  related_roles?: string[];
 }
 
 export type TheorySummary = Omit<
@@ -141,6 +147,33 @@ export interface OpenSourceProject {
   category_en: string;
   kind_zh: string;
   kind_en: string;
+  related_theories?: string[];
+  related_projects?: string[];
+  related_roles?: string[];
+}
+
+export interface TrackStep {
+  theory_id: string;
+  note_zh: string;
+  note_en: string;
+}
+
+export interface CuratedTrack {
+  id: string;
+  title_zh: string;
+  title_en: string;
+  summary_zh: string;
+  summary_en: string;
+  audience_zh: string;
+  audience_en: string;
+  steps: TrackStep[];
+  projects: string[];
+  roles: string[];
+}
+
+export interface TracksDataset {
+  count: number;
+  tracks: CuratedTrack[];
 }
 
 export interface ProjectsDataset {

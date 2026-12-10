@@ -2,9 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AgentsExplorer from '../components/AgentsExplorer';
 import rolesRaw from '../data/roles.json';
+import { buildRoleRelationsMap } from '../lib/graph';
 import type { RolesDataset } from '../types/content';
 
 const dataset = rolesRaw as RolesDataset;
+const relations = buildRoleRelationsMap();
 ---
 
 <BaseLayout
@@ -13,5 +15,5 @@ const dataset = rolesRaw as RolesDataset;
   description="YUZK.AI Agent 角色库 — 常用 Agent 角色提示词整理，支持检索与多格式导出。"
   active="agents"
 >
-  <AgentsExplorer client:load dataset={dataset} />
+  <AgentsExplorer client:load dataset={dataset} relations={relations} />
 </BaseLayout>

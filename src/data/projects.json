@@ -86,6 +86,10 @@
         "plugins"
       ],
       "install_cmd": "gh repo clone openclaw/openclaw",
+      "related_theories": [
+        "agent-skills-open-standard",
+        "memgpt-context-os"
+      ],
       "owner": "openclaw",
       "name": "openclaw",
       "category_zh": "编码代理",
@@ -114,6 +118,15 @@
         "worktrees"
       ],
       "install_cmd": "gh repo clone obra/superpowers",
+      "related_theories": [
+        "agent-skills-open-standard",
+        "claude-code-best-practices",
+        "metagpt-sop-assembly"
+      ],
+      "related_roles": [
+        "code-reviewer",
+        "requirement-decomposer"
+      ],
       "owner": "obra",
       "name": "superpowers",
       "category_zh": "技能规范",
@@ -142,6 +155,10 @@
         "coding"
       ],
       "install_cmd": "npm i -g opencode-ai",
+      "related_theories": [
+        "swe-agent-aci",
+        "agents-md-and-aaif"
+      ],
       "owner": "anomalyco",
       "name": "opencode",
       "category_zh": "编码代理",
@@ -170,6 +187,10 @@
         "typescript"
       ],
       "install_cmd": "gh repo clone firecrawl/firecrawl",
+      "related_theories": [
+        "rag-retrieval-augmented",
+        "contextual-retrieval"
+      ],
       "owner": "firecrawl",
       "name": "firecrawl",
       "category_zh": "沙箱浏览器",
@@ -198,6 +219,10 @@
         "mcp-builder"
       ],
       "install_cmd": "gh repo clone anthropics/skills",
+      "related_theories": [
+        "agent-skills-open-standard",
+        "claude-code-best-practices"
+      ],
       "owner": "anthropics",
       "name": "skills",
       "category_zh": "技能规范",
@@ -226,6 +251,9 @@
         "frontend"
       ],
       "install_cmd": "gh repo clone nextlevelbuilder/ui-ux-pro-max-skill",
+      "related_theories": [
+        "agent-skills-open-standard"
+      ],
       "owner": "nextlevelbuilder",
       "name": "ui-ux-pro-max-skill",
       "category_zh": "技能规范",
@@ -254,6 +282,15 @@
         "hooks"
       ],
       "install_cmd": "npm i -g @anthropic-ai/claude-code",
+      "related_theories": [
+        "claude-code-best-practices",
+        "anthropic-harness-design-apps",
+        "agents-md-and-aaif"
+      ],
+      "related_roles": [
+        "code-reviewer",
+        "fullstack-architect"
+      ],
       "owner": "anthropics",
       "name": "claude-code",
       "category_zh": "编码代理",
@@ -282,6 +319,14 @@
         "harness"
       ],
       "install_cmd": "npm i -g @openai/codex",
+      "related_theories": [
+        "openai-harness-engineering",
+        "agents-md-and-aaif",
+        "swe-agent-aci"
+      ],
+      "related_roles": [
+        "code-reviewer"
+      ],
       "owner": "openai",
       "name": "codex",
       "category_zh": "编码代理",
@@ -310,6 +355,9 @@
         "skills"
       ],
       "install_cmd": "gh repo clone pbakaus/impeccable",
+      "related_theories": [
+        "agent-skills-open-standard"
+      ],
       "owner": "pbakaus",
       "name": "impeccable",
       "category_zh": "技能规范",
@@ -338,6 +386,9 @@
         "automation"
       ],
       "install_cmd": "pip install browser-use",
+      "related_theories": [
+        "manus-context-engineering"
+      ],
       "owner": "browser-use",
       "name": "browser-use",
       "category_zh": "沙箱浏览器",
@@ -366,6 +417,10 @@
         "gemini"
       ],
       "install_cmd": "npm i -g @google/gemini-cli",
+      "related_theories": [
+        "model-context-protocol",
+        "agents-md-and-aaif"
+      ],
       "owner": "google-gemini",
       "name": "gemini-cli",
       "category_zh": "编码代理",
@@ -394,6 +449,9 @@
         "awesome"
       ],
       "install_cmd": "gh repo clone punkpeye/awesome-mcp-servers",
+      "related_theories": [
+        "model-context-protocol"
+      ],
       "owner": "punkpeye",
       "name": "awesome-mcp-servers",
       "category_zh": "MCP 插件",
@@ -422,6 +480,10 @@
         "grounded-citations"
       ],
       "install_cmd": "gh repo clone infiniflow/ragflow",
+      "related_theories": [
+        "rag-retrieval-augmented",
+        "contextual-retrieval"
+      ],
       "owner": "infiniflow",
       "name": "ragflow",
       "category_zh": "记忆检索",
@@ -450,6 +512,10 @@
         "runtime"
       ],
       "install_cmd": "gh repo clone OpenHands/OpenHands",
+      "related_theories": [
+        "swe-agent-aci",
+        "anthropic-long-running-harnesses"
+      ],
       "owner": "OpenHands",
       "name": "OpenHands",
       "category_zh": "编码代理",
@@ -478,6 +544,10 @@
         "typescript"
       ],
       "install_cmd": "gh repo clone modelcontextprotocol/servers",
+      "related_theories": [
+        "model-context-protocol",
+        "anthropic-code-execution-mcp"
+      ],
       "owner": "modelcontextprotocol",
       "name": "servers",
       "category_zh": "MCP 插件",
@@ -506,6 +576,10 @@
         "hitl"
       ],
       "install_cmd": "gh repo clone cline/cline",
+      "related_theories": [
+        "swe-agent-aci",
+        "model-context-protocol"
+      ],
       "owner": "cline",
       "name": "cline",
       "category_zh": "编码代理",
@@ -534,6 +608,13 @@
         "crm"
       ],
       "install_cmd": "pip install mem0ai",
+      "related_theories": [
+        "survey-agent-memory-evolution",
+        "survey-agent-memory-second-half"
+      ],
+      "related_roles": [
+        "private-domain-consultant"
+      ],
       "owner": "mem0ai",
       "name": "mem0",
       "category_zh": "记忆检索",
@@ -562,6 +643,11 @@
         "upstash"
       ],
       "install_cmd": "npx -y @upstash/context7-mcp",
+      "related_theories": [
+        "model-context-protocol",
+        "anthropic-context-engineering",
+        "rag-retrieval-augmented"
+      ],
       "owner": "upstash",
       "name": "context7",
       "category_zh": "MCP 插件",
@@ -590,6 +676,9 @@
         "cost-control"
       ],
       "install_cmd": "pip install 'litellm[proxy]'",
+      "related_theories": [
+        "compound-ai-systems-berkeley"
+      ],
       "owner": "BerriAI",
       "name": "litellm",
       "category_zh": "评测网关",
@@ -618,6 +707,9 @@
         "debugging"
       ],
       "install_cmd": "npx -y chrome-devtools-mcp@latest",
+      "related_theories": [
+        "model-context-protocol"
+      ],
       "owner": "ChromeDevTools",
       "name": "chrome-devtools-mcp",
       "category_zh": "MCP 插件",
@@ -646,6 +738,10 @@
         "orchestration"
       ],
       "install_cmd": "pip install crewai",
+      "related_theories": [
+        "multi-agent-autogen-handoffs",
+        "metagpt-sop-assembly"
+      ],
       "owner": "crewAIInc",
       "name": "crewAI",
       "category_zh": "编排框架",
@@ -674,6 +770,10 @@
         "recipes"
       ],
       "install_cmd": "gh repo clone aaif-goose/goose",
+      "related_theories": [
+        "agents-md-and-aaif",
+        "model-context-protocol"
+      ],
       "owner": "aaif-goose",
       "name": "goose",
       "category_zh": "编码代理",
@@ -702,6 +802,10 @@
         "low-token"
       ],
       "install_cmd": "npm i -g agent-browser",
+      "related_theories": [
+        "manus-context-engineering",
+        "swe-agent-aci"
+      ],
       "owner": "vercel-labs",
       "name": "agent-browser",
       "category_zh": "沙箱浏览器",
@@ -730,6 +834,10 @@
         "python"
       ],
       "install_cmd": "pip install llama-index",
+      "related_theories": [
+        "rag-retrieval-augmented",
+        "contextual-retrieval"
+      ],
       "owner": "run-llama",
       "name": "llama_index",
       "category_zh": "记忆检索",
@@ -758,6 +866,9 @@
         "pair-programming"
       ],
       "install_cmd": "pip install aider-chat",
+      "related_theories": [
+        "swe-agent-aci"
+      ],
       "owner": "Aider-AI",
       "name": "aider",
       "category_zh": "编码代理",
@@ -786,6 +897,15 @@
         "python"
       ],
       "install_cmd": "pip install langgraph",
+      "related_theories": [
+        "stateful-graph-orchestration",
+        "building-effective-agents",
+        "anthropic-multi-agent-research"
+      ],
+      "related_roles": [
+        "fullstack-architect",
+        "customer-intent-router"
+      ],
       "owner": "langchain-ai",
       "name": "langgraph",
       "category_zh": "编排框架",
@@ -814,6 +934,10 @@
         "browser"
       ],
       "install_cmd": "npx -y @playwright/mcp@latest",
+      "related_theories": [
+        "model-context-protocol",
+        "anthropic-harness-design-apps"
+      ],
       "owner": "microsoft",
       "name": "playwright-mcp",
       "category_zh": "MCP 插件",
@@ -842,6 +966,10 @@
         "evals"
       ],
       "install_cmd": "gh repo clone langfuse/langfuse",
+      "related_theories": [
+        "anthropic-agent-evals",
+        "compound-ai-systems-berkeley"
+      ],
       "owner": "langfuse",
       "name": "langfuse",
       "category_zh": "评测网关",
@@ -870,6 +998,12 @@
         "devops"
       ],
       "install_cmd": "gh repo clone github/github-mcp-server",
+      "related_theories": [
+        "model-context-protocol"
+      ],
+      "related_roles": [
+        "code-reviewer"
+      ],
       "owner": "github",
       "name": "github-mcp-server",
       "category_zh": "MCP 插件",
@@ -898,6 +1032,10 @@
         "zep"
       ],
       "install_cmd": "pip install graphiti-core",
+      "related_theories": [
+        "survey-agent-memory-evolution",
+        "survey-agent-memory-second-half"
+      ],
       "owner": "getzep",
       "name": "graphiti",
       "category_zh": "记忆检索",
@@ -926,6 +1064,14 @@
         "python"
       ],
       "install_cmd": "pip install deepagents",
+      "related_theories": [
+        "langchain-anatomy-agent-harness",
+        "anthropic-context-engineering",
+        "manus-context-engineering"
+      ],
+      "related_roles": [
+        "requirement-decomposer"
+      ],
       "owner": "langchain-ai",
       "name": "deepagents",
       "category_zh": "编排框架",
@@ -954,6 +1100,13 @@
         "sdk"
       ],
       "install_cmd": "pip install openai-agents",
+      "related_theories": [
+        "openai-agents-sdk-handoffs",
+        "building-effective-agents"
+      ],
+      "related_roles": [
+        "customer-intent-router"
+      ],
       "owner": "openai",
       "name": "openai-agents-python",
       "category_zh": "编排框架",
@@ -982,6 +1135,14 @@
         "mcp"
       ],
       "install_cmd": "npx create-mastra@latest",
+      "related_theories": [
+        "vercel-ai-sdk-generative-ui",
+        "twelve-factor-agents",
+        "stateful-graph-orchestration"
+      ],
+      "related_roles": [
+        "fullstack-architect"
+      ],
       "owner": "mastra-ai",
       "name": "mastra",
       "category_zh": "编排框架",
@@ -1010,6 +1171,13 @@
         "generative-ui"
       ],
       "install_cmd": "npm i ai",
+      "related_theories": [
+        "vercel-ai-sdk-generative-ui",
+        "toolformer-self-supervised-tools"
+      ],
+      "related_roles": [
+        "fullstack-architect"
+      ],
       "owner": "vercel",
       "name": "ai",
       "category_zh": "编排框架",
@@ -1038,6 +1206,13 @@
         "cli"
       ],
       "install_cmd": "npx promptfoo@latest init",
+      "related_theories": [
+        "anthropic-agent-evals"
+      ],
+      "related_roles": [
+        "code-reviewer",
+        "brutal-product-critic"
+      ],
       "owner": "promptfoo",
       "name": "promptfoo",
       "category_zh": "评测网关",
@@ -1066,6 +1241,10 @@
         "standard"
       ],
       "install_cmd": "gh repo clone agentskills/agentskills",
+      "related_theories": [
+        "agent-skills-open-standard",
+        "voyager-skill-library"
+      ],
       "owner": "agentskills",
       "name": "agentskills",
       "category_zh": "技能规范",
@@ -1094,6 +1273,14 @@
         "hitl"
       ],
       "install_cmd": "gh repo clone humanlayer/12-factor-agents",
+      "related_theories": [
+        "twelve-factor-agents",
+        "cognition-dont-build-multi-agents"
+      ],
+      "related_roles": [
+        "fullstack-architect",
+        "brutal-product-critic"
+      ],
       "owner": "humanlayer",
       "name": "12-factor-agents",
       "category_zh": "技能规范",
@@ -1122,6 +1309,9 @@
         "multi-agent"
       ],
       "install_cmd": "gh repo clone a2aproject/A2A",
+      "related_theories": [
+        "a2a-agent2agent-protocol"
+      ],
       "owner": "a2aproject",
       "name": "A2A",
       "category_zh": "MCP 插件",
@@ -1150,6 +1340,9 @@
         "rpa"
       ],
       "install_cmd": "npm i @browserbasehq/stagehand",
+      "related_theories": [
+        "swe-agent-aci"
+      ],
       "owner": "browserbase",
       "name": "stagehand",
       "category_zh": "沙箱浏览器",
@@ -1178,6 +1371,10 @@
         "docs"
       ],
       "install_cmd": "gh repo clone agentsmd/agents.md",
+      "related_theories": [
+        "agents-md-and-aaif",
+        "openai-harness-engineering"
+      ],
       "owner": "agentsmd",
       "name": "agents.md",
       "category_zh": "技能规范",
@@ -1206,6 +1403,14 @@
         "server"
       ],
       "install_cmd": "pip install letta",
+      "related_theories": [
+        "memgpt-context-os",
+        "survey-agent-memory-evolution",
+        "survey-agent-memory-second-half"
+      ],
+      "related_roles": [
+        "private-domain-consultant"
+      ],
       "owner": "letta-ai",
       "name": "letta",
       "category_zh": "记忆检索",
@@ -1234,6 +1439,10 @@
         "composition"
       ],
       "install_cmd": "pip install google-adk",
+      "related_theories": [
+        "a2a-agent2agent-protocol",
+        "multi-agent-autogen-handoffs"
+      ],
       "owner": "google",
       "name": "adk-python",
       "category_zh": "编排框架",
@@ -1262,6 +1471,13 @@
         "structured-output"
       ],
       "install_cmd": "pip install pydantic-ai",
+      "related_theories": [
+        "twelve-factor-agents",
+        "building-effective-agents"
+      ],
+      "related_roles": [
+        "customer-intent-router"
+      ],
       "owner": "pydantic",
       "name": "pydantic-ai",
       "category_zh": "编排框架",
@@ -1290,6 +1506,11 @@
         "code-execution"
       ],
       "install_cmd": "pip install e2b-code-interpreter",
+      "related_theories": [
+        "anthropic-code-execution-mcp",
+        "anthropic-managed-agents",
+        "manus-context-engineering"
+      ],
       "owner": "e2b-dev",
       "name": "E2B",
       "category_zh": "沙箱浏览器",
@@ -1318,6 +1539,10 @@
         "python"
       ],
       "install_cmd": "pip install arize-phoenix",
+      "related_theories": [
+        "anthropic-agent-evals",
+        "compound-ai-systems-berkeley"
+      ],
       "owner": "Arize-ai",
       "name": "phoenix",
       "category_zh": "评测网关",
@@ -1346,6 +1571,10 @@
         "official"
       ],
       "install_cmd": "npx @modelcontextprotocol/inspector",
+      "related_theories": [
+        "model-context-protocol",
+        "anthropic-code-execution-mcp"
+      ],
       "owner": "modelcontextprotocol",
       "name": "inspector",
       "category_zh": "MCP 插件",
@@ -1374,6 +1603,15 @@
         "python"
       ],
       "install_cmd": "pip install claude-agent-sdk",
+      "related_theories": [
+        "anthropic-managed-agents",
+        "anthropic-long-running-harnesses",
+        "claude-code-best-practices"
+      ],
+      "related_roles": [
+        "fullstack-architect",
+        "requirement-decomposer"
+      ],
       "owner": "anthropics",
       "name": "claude-agent-sdk-python",
       "category_zh": "编排框架",

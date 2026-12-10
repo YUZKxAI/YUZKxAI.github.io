@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import theoriesRaw from '../../../data/theories.json';
+import { getTheoryConnections } from '../../../lib/graph';
 import { renderMarkdownHtml } from '../../../lib/markdown-html';
 import type { TheoriesDataset, TheoryEntry } from '../../../types/content';
 
@@ -72,6 +73,18 @@ const renderedSections = entry.sections.map((sec) => ({
   heading: sec.heading,
   html: renderMarkdownHtml(sec.content),
 }));
+
+const connections = getTheoryConnections(entry.id);
+const hasConnections =
+  connections.tracks.length > 0 ||
+  connections.projects.length > 0 ||
+  connections.roles.length > 0 ||
+  connections.theories.length > 0;
+
+function formatStars(n: number): string {
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(n);
+}
 ---
 
 <BaseLayout
@@ -276,6 +289,113 @@ const renderedSections = entry.sections.map((sec) => ({
         ))}
       </div>
     </section>
+
+    {hasConnections && (
+      <section class="related-panel" aria-labelledby="connected-heading">
+        <h2 id="connected-heading" class="related-panel-title">
+          <span class="i18n-zh">关联图谱</span>
+          <span class="i18n-en">Connected Knowledge</span>
+        </h2>
+
+        {connections.tracks.length > 0 && (
+          <div class="related-group">
+            <h3 class="related-group-label">
+              <span class="i18n-zh">所属专题路径</span>
+              <span class="i18n-en">Curated Tracks</span>
+            </h3>
+            <div class="related-chip-list">
+              {connections.tracks.map((track) => (
+                <a class="related-chip related-chip-track" href={`/tracks/#${track.id}`}>
+                  <span class="related-chip-main">
+                    <span class="i18n-zh">{track.title_zh}</span>
+                    <span class="i18n-en">{track.title_en}</span>
+                  </span>
+                  {track.step_index && (
+                    <span class="related-chip-meta">
+                      {track.step_index}/{track.total_steps}
+                    </span>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {connections.projects.length > 0 && (
+          <div class="related-group">
+            <h3 class="related-group-label">
+              <span class="i18n-zh">关联开源实现</span>
+              <span class="i18n-en">Open-Source Implementations</span>
+            </h3>
+            <div class="related-list">
+              {connections.projects.map((p) => (
+                <a class="related-row" href={`/projects/?q=${encodeURIComponent(p.repo)}`}>
+                  <span class="related-row-head">
+                    <span class="related-row-title mono">{p.repo}</span>
+                    <span class="related-row-meta">
+                      <span class="i18n-zh">{p.category_zh}</span>
+                      <span class="i18n-en">{p.category_en}</span>
+                      <span>·</span>
+                      <span>★ {formatStars(p.stars)}</span>
+                    </span>
+                  </span>
+                  <span class="related-row-desc">
+                    <span class="i18n-zh">{p.summary_zh}</span>
+                    <span class="i18n-en">{p.summary_en}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {connections.roles.length > 0 && (
+          <div class="related-group">
+            <h3 class="related-group-label">
+              <span class="i18n-zh">关联 Agent 角色</span>
+              <span class="i18n-en">Paired Agent Roles</span>
+            </h3>
+            <div class="related-list">
+              {connections.roles.map((r) => (
+                <a class="related-row" href={`/agents/?role=${encodeURIComponent(r.id)}`}>
+                  <span class="related-row-head">
+                    <span class="related-row-title">
+                      <span class="i18n-zh">{r.name_zh}</span>
+                      <span class="i18n-en">{r.name_en}</span>
+                    </span>
+                    <span class="related-row-meta mono">{r.id}</span>
+                  </span>
+                  <span class="related-row-desc">
+                    <span class="i18n-zh">{r.summary_zh}</span>
+                    <span class="i18n-en">{r.summary_en}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {connections.theories.length > 0 && (
+          <div class="related-group">
+            <h3 class="related-group-label">
+              <span class="i18n-zh">相关理论</span>
+              <span class="i18n-en">Related Theories</span>
+            </h3>
+            <div class="related-chip-list">
+              {connections.theories.map((t) => (
+                <a class="related-chip" href={`/theories/${encodeURIComponent(t.id)}/`}>
+                  <span class="related-chip-main">
+                    <span class="i18n-zh">{t.title_zh}</span>
+                    <span class="i18n-en">{t.title_en}</span>
+                  </span>
+                  <span class="related-chip-meta">{t.year}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+    )}
 
     <nav class="article-pager" aria-label="Article navigation">
       {prev ? (
