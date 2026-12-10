@@ -1,12 +1,12 @@
 {
-  "current_version": "v2.0.1",
+  "current_version": "v2.1.0",
   "releases": [
     {
-      "version": "v2.0.1",
+      "version": "v2.1.0",
       "current": true,
       "date_range": "2026-12-10 —",
-      "title_zh": "接入 Prettier 代码格式化与 PR CI 校验",
-      "title_en": "接入 Prettier 代码格式化与 PR CI 校验",
+      "title_zh": "补齐 Sitemap、robots.txt、自定义 404、动态 canonical 与 /llms.txt",
+      "title_en": "补齐 Sitemap、robots.txt、自定义 404、动态 canonical 与 /llms.txt",
       "summary_zh": "",
       "summary_en": "",
       "snapshot_zh": [
@@ -16,6 +16,41 @@
       "snapshot_en": [
         "Astro 5 + React + TypeScript",
         "56 theories · 47 repos · 6 roles"
+      ],
+      "pr_number": 5,
+      "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/5",
+      "issues": [
+        2
+      ],
+      "milestones": [
+        {
+          "date": "2026-12-10",
+          "title_zh": "补齐 Sitemap、robots.txt、自定义 404 与动态 /llms.txt",
+          "title_en": "补齐 Sitemap、robots.txt、自定义 404 与动态 /llms.txt",
+          "note_zh": "",
+          "note_en": "",
+          "commit": "d40f4d9",
+          "pr_number": 5,
+          "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/5",
+          "issues": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "version": "v2.0.1",
+      "current": false,
+      "date_range": "2026-12-10 — 2026-12-10",
+      "title_zh": "接入 Prettier 代码格式化与 PR CI 校验",
+      "title_en": "接入 Prettier 代码格式化与 PR CI 校验",
+      "summary_zh": "",
+      "summary_en": "",
+      "snapshot_zh": [
+        "Astro 5 + React + TypeScript"
+      ],
+      "snapshot_en": [
+        "Astro 5 + React + TypeScript"
       ],
       "pr_number": 4,
       "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/4",
@@ -27,8 +62,8 @@
           "date": "2026-12-10",
           "title_zh": "接入 Prettier 代码格式化与 PR CI 校验",
           "title_en": "接入 Prettier 代码格式化与 PR CI 校验",
-          "note_zh": "Co-authored-by: YUZK.AI <dev@yuzk.ai>",
-          "note_en": "Co-authored-by: YUZK.AI <dev@yuzk.ai>",
+          "note_zh": "",
+          "note_en": "",
           "commit": "c7cc4d9",
           "pr_number": 4,
           "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/4",
