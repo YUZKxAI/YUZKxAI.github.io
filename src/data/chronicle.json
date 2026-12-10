@@ -1,8 +1,8 @@
 {
-  "current_version": "v2.0",
+  "current_version": "v2.0.0",
   "releases": [
     {
-      "version": "v2.0",
+      "version": "v2.0.0",
       "current": true,
       "date_range": "2026-12-10 —",
       "title_zh": "第二版 · Astro 框架重构与布局统一",
@@ -24,10 +24,21 @@
       "milestones": [
         {
           "date": "2026-12-10",
+          "title_zh": "接入 Git Tag 与提交规范自动生成编年史",
+          "title_en": "Auto-generate Chronicle from Git tags and commit conventions",
+          "note_zh": "构建前自动扫描 SemVer Git Tag 区间与 feat:/milestone:/[chronicle] 提交，过滤常规修复与杂项提交，并注入实时统计数。",
+          "note_en": "Pre-build script scans SemVer Git tag ranges and feat:/milestone:/[chronicle] commits while filtering out routine fixes and chores.",
+          "commit": "2507052",
+          "href": "/chronicle/",
+          "link_label_zh": "编年史",
+          "link_label_en": "Chronicle"
+        },
+        {
+          "date": "2026-12-10",
           "title_zh": "上线 yuzk.ai 编年史并校准版本划分",
-          "title_en": "Launch yuzk.ai Chronicle with v1.0 / v2.0 split",
-          "note_zh": "建立编年史页面，将零框架静态时代归档为 v1.0，当前 Astro 框架重构版本确立为 v2.0。",
-          "note_en": "Added /chronicle/ separating the zero-framework static era (v1.0) from the Astro + React edition (v2.0).",
+          "title_en": "Launch yuzk.ai Chronicle with v1.0.0 / v2.0.0 split",
+          "note_zh": "建立编年史页面，将零框架静态时代归档为 v1.0.0，当前 Astro 框架重构版本确立为 v2.0.0。",
+          "note_en": "Added /chronicle/ separating the zero-framework static era (v1.0.0) from the Astro + React edition (v2.0.0).",
           "commit": "705a82a",
           "href": "/chronicle/",
           "link_label_zh": "编年史",
@@ -55,7 +66,7 @@
       ]
     },
     {
-      "version": "v1.0",
+      "version": "v1.0.0",
       "current": false,
       "date_range": "2026-11-17 — 2026-12-10",
       "title_zh": "第一版 · 零框架原生静态站点",

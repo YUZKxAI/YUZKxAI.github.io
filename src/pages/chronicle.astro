@@ -12,7 +12,7 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
 <BaseLayout
   title="编年史 — YUZK.AI"
   titleEn="Chronicle — YUZK.AI"
-  description="记录 yuzk.ai 从 v1.0 开始的版本演进、架构变更与内容节点。"
+  description="记录 yuzk.ai 从 v1.0.0 开始的版本演进、架构变更与内容节点。"
   active="chronicle"
 >
   <section id="top" class="page-intro">
@@ -22,7 +22,7 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
     </h1>
     <p class="page-subtitle">
       <span class="i18n-zh">记录 yuzk.ai 从第一版开始的版本演进、架构变更与内容节点。</span>
-      <span class="i18n-en">Version history, architectural shifts, and content milestones of yuzk.ai starting from v1.0.</span>
+      <span class="i18n-en">Version history, architectural shifts, and content milestones of yuzk.ai starting from v1.0.0.</span>
     </p>
 
     <div class="chronicle-meta">
@@ -34,8 +34,8 @@ const repoCommitBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io/commit/';
         {releases.length === 1 ? 'release' : 'releases'} · {totalMilestones} entries
       </span>
       <p class="chronicle-auto-rule">
-        <span class="i18n-zh">自动生成规则：Git Tag（v*）划分版本 · feat: / milestone: / [chronicle] 提交自动入史</span>
-        <span class="i18n-en">Auto-generated from v* Git tags and feat: / milestone: / [chronicle] commits</span>
+        <span class="i18n-zh">遵循 SemVer（vMAJOR.MINOR.PATCH）：架构换代升主号 · 新模块/能力升次号 · 局部修复升修订号 · Git Tag 与 feat:/milestone:/[chronicle] 自动同步</span>
+        <span class="i18n-en">SemVer (vMAJOR.MINOR.PATCH): breaking shifts bump major · features bump minor · fixes bump patch · synced from Git tags &amp; feat:/milestone:/[chronicle]</span>
       </p>
     </div>
   </section>

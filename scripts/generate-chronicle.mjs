@@ -21,19 +21,30 @@ function readJson(path, fallback) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
-function parseSemverTuple(tag) {
-  const m = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?/.exec(tag);
-  if (!m) return [0, 0, 0];
-  return [Number(m[1] || 0), Number(m[2] || 0), Number(m[3] || 0)];
+const SEMVER_RE = /^v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/;
+
+function parseSemver(tag) {
+  const m = SEMVER_RE.exec(tag);
+  if (!m) return null;
+  return {
+    major: Number(m[1]),
+    minor: Number(m[2]),
+    patch: Number(m[3]),
+    prerelease: m[4] || '',
+  };
 }
 
 function compareVersionsAsc(a, b) {
-  const pa = parseSemverTuple(a.version);
-  const pb = parseSemverTuple(b.version);
-  for (let i = 0; i < 3; i += 1) {
-    if (pa[i] !== pb[i]) return pa[i] - pb[i];
-  }
-  return a.version.localeCompare(b.version);
+  const pa = parseSemver(a.version);
+  const pb = parseSemver(b.version);
+  if (!pa || !pb) return a.version.localeCompare(b.version);
+  if (pa.major !== pb.major) return pa.major - pb.major;
+  if (pa.minor !== pb.minor) return pa.minor - pb.minor;
+  if (pa.patch !== pb.patch) return pa.patch - pb.patch;
+  if (pa.prerelease === pb.prerelease) return 0;
+  if (!pa.prerelease) return 1;
+  if (!pb.prerelease) return -1;
+  return pa.prerelease.localeCompare(pb.prerelease);
 }
 
 function cleanCommitTitle(subject) {
@@ -56,7 +67,7 @@ function getTags() {
   return raw
     .split('\n')
     .map((t) => t.trim())
-    .filter(Boolean)
+    .filter((t) => Boolean(t) && parseSemver(t) !== null)
     .map((version) => {
       const commitSha = git(['rev-list', '-n', '1', version]).trim();
       const subject = git(['for-each-ref', '--format=%(contents:subject)', `refs/tags/${version}`]).trim();

@@ -8,7 +8,7 @@
     "05ebbaa"
   ],
   "release_overrides": {
-    "v2.0": {
+    "v2.0.0": {
       "title_zh": "第二版 · Astro 框架重构与布局统一",
       "title_en": "Second Edition · Astro Framework & Unified Layout",
       "summary_zh": "从零框架多份手写页面迁移至 Astro 5 + React + TypeScript 工程架构，全站统一 780px 栏宽、改为 GitHub Actions 自动部署，并去掉个人人设与修饰文案，收敛为平实的 AI 资料索引。",
@@ -24,7 +24,7 @@
         "GitHub Actions deploy"
       ]
     },
-    "v1.0": {
+    "v1.0.0": {
       "title_zh": "第一版 · 零框架原生静态站点",
       "title_en": "First Edition · Zero-Framework Static HTML",
       "summary_zh": "纯手写 HTML + CSS + 原生 JavaScript 配合 Python 数据构建脚本直推 GitHub Pages。完成品牌图形、深/浅配色与三大资料库上线，各页独立维护容器宽度（740 / 760 / 780 / 1120px）。",
@@ -103,11 +103,20 @@
     }
   },
   "commit_overrides": {
+    "2507052": {
+      "title_zh": "接入 Git Tag 与提交规范自动生成编年史",
+      "title_en": "Auto-generate Chronicle from Git tags and commit conventions",
+      "note_zh": "构建前自动扫描 SemVer Git Tag 区间与 feat:/milestone:/[chronicle] 提交，过滤常规修复与杂项提交，并注入实时统计数。",
+      "note_en": "Pre-build script scans SemVer Git tag ranges and feat:/milestone:/[chronicle] commits while filtering out routine fixes and chores.",
+      "href": "/chronicle/",
+      "link_label_zh": "编年史",
+      "link_label_en": "Chronicle"
+    },
     "705a82a": {
       "title_zh": "上线 yuzk.ai 编年史并校准版本划分",
-      "title_en": "Launch yuzk.ai Chronicle with v1.0 / v2.0 split",
-      "note_zh": "建立编年史页面，将零框架静态时代归档为 v1.0，当前 Astro 框架重构版本确立为 v2.0。",
-      "note_en": "Added /chronicle/ separating the zero-framework static era (v1.0) from the Astro + React edition (v2.0).",
+      "title_en": "Launch yuzk.ai Chronicle with v1.0.0 / v2.0.0 split",
+      "note_zh": "建立编年史页面，将零框架静态时代归档为 v1.0.0，当前 Astro 框架重构版本确立为 v2.0.0。",
+      "note_en": "Added /chronicle/ separating the zero-framework static era (v1.0.0) from the Astro + React edition (v2.0.0).",
       "href": "/chronicle/",
       "link_label_zh": "编年史",
       "link_label_en": "Chronicle"
