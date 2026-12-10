@@ -193,20 +193,26 @@ function main() {
     throw new Error('No v* git tags found. Create at least one annotated tag (e.g. v1.0).');
   }
 
-  const releases = tags.map((tag, idx) => {
+  const tagBuckets = tags.map((tag, idx) => {
     const nextTag = tags[idx + 1];
-    const isCurrent = idx === tags.length - 1;
-    const allCommits = getCommitsInRange(tag.commitSha, nextTag?.commitSha);
+    const parsed = parseSemver(tag.version);
+    const bump =
+      parsed && parsed.minor === 0 && parsed.patch === 0
+        ? 'major'
+        : parsed && parsed.patch === 0
+          ? 'minor'
+          : 'patch';
 
+    const allCommits = getCommitsInRange(tag.commitSha, nextTag?.commitSha);
     const earliestDate = allCommits.length > 0 ? allCommits[allCommits.length - 1].date : '';
     const latestDate = allCommits.length > 0 ? allCommits[0].date : earliestDate;
     const ro = releaseOverrides[tag.version] || {};
     const tagPr = parsePrInfo(tag.body);
     const tagIssues = parseIssues(tag.body);
 
-    let milestones;
+    let rawMilestones;
     if (Array.isArray(ro.pinned_milestones)) {
-      milestones = ro.pinned_milestones;
+      rawMilestones = ro.pinned_milestones;
     } else {
       let selectedCommits = allCommits.filter((c) =>
         shouldIncludeCommit(c, includeSet, excludeSet)
@@ -220,7 +226,7 @@ function main() {
         }
       }
 
-      milestones = selectedCommits.map((c) => {
+      rawMilestones = selectedCommits.map((c) => {
         const co = commitOverrides[c.hash] || {};
         const cleanTitle = cleanCommitTitle(c.subject);
         const noteFromBody = firstParagraph(c.body);
@@ -254,6 +260,55 @@ function main() {
       });
     }
 
+    const milestones = rawMilestones.map((m, mIdx) => ({
+      ...m,
+      version: tag.version,
+      bump,
+      ...(mIdx === 0 ? { is_release_head: true } : {}),
+      ...(mIdx === 0 && !m.pr_number && tagPr.pr_number ? tagPr : {}),
+      ...(mIdx === 0 && (!m.issues || m.issues.length === 0) && tagIssues.length > 0
+        ? { issues: tagIssues }
+        : {}),
+    }));
+
+    return {
+      version: tag.version,
+      major: parsed ? parsed.major : 0,
+      bump,
+      subject: tag.subject,
+      body: tag.body,
+      earliestDate,
+      latestDate,
+      tagPr,
+      tagIssues,
+      milestones,
+    };
+  });
+
+  // Group tags into Major Eras (v2.x, v1.x) ordered newest-first
+  const eraMap = new Map();
+  for (const bucket of tagBuckets) {
+    if (!eraMap.has(bucket.major)) {
+      eraMap.set(bucket.major, []);
+    }
+    eraMap.get(bucket.major).push(bucket);
+  }
+
+  const majorsDesc = [...eraMap.keys()].sort((a, b) => b - a);
+  const newestGlobalVersion = tagBuckets[tagBuckets.length - 1].version;
+
+  const releases = majorsDesc.map((major, eraIdx) => {
+    const bucketsAsc = eraMap.get(major);
+    const bucketsDesc = [...bucketsAsc].reverse();
+    const baseTag = bucketsAsc[0];
+    const latestTag = bucketsDesc[0];
+    const series = `v${major}.x`;
+    const isCurrent = eraIdx === 0;
+
+    const ro = releaseOverrides[series] || releaseOverrides[baseTag.version] || {};
+    const earliestDate = bucketsAsc.map((b) => b.earliestDate).filter(Boolean)[0] || '';
+    const latestDate = bucketsDesc.map((b) => b.latestDate).filter(Boolean)[0] || earliestDate;
+
     const baseSnapZh = Array.isArray(ro.snapshot_zh)
       ? [...ro.snapshot_zh]
       : ['Astro 5 + React + TypeScript'];
@@ -267,34 +322,35 @@ function main() {
       baseSnapEn.push(`${theoriesCount} theories · ${projectsCount} repos · ${rolesCount} roles`);
     }
 
+    const milestones = bucketsDesc.flatMap((b) => b.milestones);
+
     return {
-      version: tag.version,
+      version: latestTag.version,
+      major,
+      series,
+      versions: bucketsDesc.map((b) => b.version),
       current: isCurrent,
       date_range: isCurrent ? `${earliestDate} —` : `${earliestDate} — ${latestDate}`,
-      title_zh: ro.title_zh || tag.subject || tag.version,
-      title_en: ro.title_en || ro.title_zh || tag.subject || tag.version,
-      summary_zh: ro.summary_zh || firstParagraph(tag.body) || '',
-      summary_en: ro.summary_en || ro.summary_zh || firstParagraph(tag.body) || '',
+      title_zh: ro.title_zh || baseTag.subject || series,
+      title_en: ro.title_en || ro.title_zh || baseTag.subject || series,
+      summary_zh: ro.summary_zh || firstParagraph(baseTag.body) || '',
+      summary_en: ro.summary_en || ro.summary_zh || firstParagraph(baseTag.body) || '',
       snapshot_zh: baseSnapZh,
       snapshot_en: baseSnapEn,
-      ...(tagPr.pr_number ? tagPr : {}),
-      ...(tagIssues.length > 0 ? { issues: tagIssues } : {}),
       milestones,
     };
   });
 
-  // Order newest release first
-  releases.reverse();
-
   const output = {
-    current_version: releases[0].version,
+    current_version: newestGlobalVersion,
+    total_tags: tagBuckets.length,
     releases,
   };
 
   writeFileSync(outPath, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
   const totalMilestones = releases.reduce((sum, r) => sum + r.milestones.length, 0);
   console.log(
-    `Generated chronicle.json: ${releases.length} releases (${output.current_version}), ${totalMilestones} entries`
+    `Generated chronicle.json: ${releases.length} major eras (${output.current_version}, ${output.total_tags} tags), ${totalMilestones} entries`
   );
 }
 

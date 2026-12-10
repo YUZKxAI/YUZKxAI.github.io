@@ -151,10 +151,16 @@ export interface ChronicleMilestone {
   pr_number?: number;
   pr_url?: string;
   issues?: number[];
+  version?: string;
+  is_release_head?: boolean;
+  bump?: 'major' | 'minor' | 'patch';
 }
 
 export interface ChronicleRelease {
   version: string;
+  major: number;
+  series: string;
+  versions: string[];
   current?: boolean;
   date_range: string;
   title_zh: string;
@@ -171,5 +177,6 @@ export interface ChronicleRelease {
 
 export interface ChronicleDataset {
   current_version: string;
+  total_tags: number;
   releases: ChronicleRelease[];
 }

@@ -1,28 +1,54 @@
 {
-  "current_version": "v2.1.0",
+  "current_version": "v2.2.0",
+  "total_tags": 5,
   "releases": [
     {
-      "version": "v2.1.0",
+      "version": "v2.2.0",
+      "major": 2,
+      "series": "v2.x",
+      "versions": [
+        "v2.2.0",
+        "v2.1.0",
+        "v2.0.1",
+        "v2.0.0"
+      ],
       "current": true,
       "date_range": "2026-12-10 —",
-      "title_zh": "补齐 Sitemap、robots.txt、自定义 404、动态 canonical 与 /llms.txt",
-      "title_en": "补齐 Sitemap、robots.txt、自定义 404、动态 canonical 与 /llms.txt",
-      "summary_zh": "",
-      "summary_en": "",
+      "title_zh": "第二版 · Astro 框架重构与布局统一",
+      "title_en": "Second Edition · Astro Framework & Unified Layout",
+      "summary_zh": "从零框架多份手写页面迁移至 Astro 5 + React + TypeScript 工程架构，全站统一 780px 栏宽、改为 GitHub Actions 自动部署，并去掉个人人设与修饰文案，收敛为平实的 AI 资料索引。",
+      "summary_en": "Migrated from standalone static HTML files to Astro 5 + React + TypeScript with a shared 780px layout, automated GitHub Actions builds, and plain de-personalized copy.",
       "snapshot_zh": [
         "Astro 5 + React + TypeScript",
+        "Tailwind CSS v4",
+        "全站统一 780px 栏宽",
+        "GitHub Actions 自动发版",
         "56 篇理论 · 47 个开源项目 · 6 个角色"
       ],
       "snapshot_en": [
         "Astro 5 + React + TypeScript",
+        "Tailwind CSS v4",
+        "Unified 780px column",
+        "GitHub Actions release loop",
         "56 theories · 47 repos · 6 roles"
       ],
-      "pr_number": 5,
-      "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/5",
-      "issues": [
-        2
-      ],
       "milestones": [
+        {
+          "date": "2026-12-10",
+          "title_zh": "接入 Tailwind CSS v4 样式体系并补齐移动端响应式导航",
+          "title_en": "接入 Tailwind CSS v4 样式体系并补齐移动端响应式导航",
+          "note_zh": "",
+          "note_en": "",
+          "commit": "dc11a6a",
+          "pr_number": 6,
+          "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/6",
+          "issues": [
+            3
+          ],
+          "version": "v2.2.0",
+          "bump": "minor",
+          "is_release_head": true
+        },
         {
           "date": "2026-12-10",
           "title_zh": "补齐 Sitemap、robots.txt、自定义 404 与动态 /llms.txt",
@@ -34,30 +60,11 @@
           "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/5",
           "issues": [
             2
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v2.0.1",
-      "current": false,
-      "date_range": "2026-12-10 — 2026-12-10",
-      "title_zh": "接入 Prettier 代码格式化与 PR CI 校验",
-      "title_en": "接入 Prettier 代码格式化与 PR CI 校验",
-      "summary_zh": "",
-      "summary_en": "",
-      "snapshot_zh": [
-        "Astro 5 + React + TypeScript"
-      ],
-      "snapshot_en": [
-        "Astro 5 + React + TypeScript"
-      ],
-      "pr_number": 4,
-      "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/4",
-      "issues": [
-        1
-      ],
-      "milestones": [
+          ],
+          "version": "v2.1.0",
+          "bump": "minor",
+          "is_release_head": true
+        },
         {
           "date": "2026-12-10",
           "title_zh": "接入 Prettier 代码格式化与 PR CI 校验",
@@ -69,36 +76,21 @@
           "pr_url": "https://github.com/YUZKxAI/YUZKxAI.github.io/pull/4",
           "issues": [
             1
-          ]
-        }
-      ]
-    },
-    {
-      "version": "v2.0.0",
-      "current": false,
-      "date_range": "2026-12-10 — 2026-12-10",
-      "title_zh": "第二版 · Astro 框架重构与布局统一",
-      "title_en": "Second Edition · Astro Framework & Unified Layout",
-      "summary_zh": "从零框架多份手写页面迁移至 Astro 5 + React + TypeScript 工程架构，全站统一 780px 栏宽、改为 GitHub Actions 自动部署，并去掉个人人设与修饰文案，收敛为平实的 AI 资料索引。",
-      "summary_en": "Migrated from standalone static HTML files to Astro 5 + React + TypeScript with a shared 780px layout, automated GitHub Actions builds, and plain de-personalized copy.",
-      "snapshot_zh": [
-        "Astro 5 + React + TypeScript",
-        "全站统一 780px 栏宽",
-        "GitHub Actions 自动构建"
-      ],
-      "snapshot_en": [
-        "Astro 5 + React + TypeScript",
-        "Unified 780px column",
-        "GitHub Actions deploy"
-      ],
-      "milestones": [
+          ],
+          "version": "v2.0.1",
+          "bump": "patch",
+          "is_release_head": true
+        },
         {
           "date": "2026-12-10",
           "title_zh": "建立 Issues / PR / Project / SemVer 自动发版闭环",
           "title_en": "建立 Issues / PR / Project / SemVer 自动发版闭环",
           "note_zh": "",
           "note_en": "",
-          "commit": "79b3ae0"
+          "commit": "79b3ae0",
+          "version": "v2.0.0",
+          "bump": "major",
+          "is_release_head": true
         },
         {
           "date": "2026-12-10",
@@ -109,7 +101,9 @@
           "commit": "2507052",
           "href": "/chronicle/",
           "link_label_zh": "编年史",
-          "link_label_en": "Chronicle"
+          "link_label_en": "Chronicle",
+          "version": "v2.0.0",
+          "bump": "major"
         },
         {
           "date": "2026-12-10",
@@ -120,7 +114,9 @@
           "commit": "705a82a",
           "href": "/chronicle/",
           "link_label_zh": "编年史",
-          "link_label_en": "Chronicle"
+          "link_label_en": "Chronicle",
+          "version": "v2.0.0",
+          "bump": "major"
         },
         {
           "date": "2026-12-10",
@@ -131,7 +127,9 @@
           "commit": "247c636",
           "href": "/",
           "link_label_zh": "首页",
-          "link_label_en": "Home"
+          "link_label_en": "Home",
+          "version": "v2.0.0",
+          "bump": "major"
         },
         {
           "date": "2026-12-10",
@@ -139,12 +137,19 @@
           "title_en": "Migrate to Astro 5 + React + TypeScript",
           "note_zh": "引入共享布局外壳，消除四页宽度跳动（统一 780px），切换至 GitHub Actions 自动部署，并将角色库统一为单栏阅读模式。",
           "note_en": "Introduced a shared layout locking header, main column, and footer to 780px, switched to GitHub Actions deployment, and unified Roles into a single-column reader.",
-          "commit": "9b65305"
+          "commit": "9b65305",
+          "version": "v2.0.0",
+          "bump": "major"
         }
       ]
     },
     {
       "version": "v1.0.0",
+      "major": 1,
+      "series": "v1.x",
+      "versions": [
+        "v1.0.0"
+      ],
       "current": false,
       "date_range": "2026-11-17 — 2026-12-10",
       "title_zh": "第一版 · 零框架原生静态站点",
@@ -170,7 +175,10 @@
           "title_en": "Integrate directory links and recent notes on homepage",
           "note_zh": "零框架阶段最后一版，为静态首页补齐理论集、开源库、角色库索引与近期收录动态列表。",
           "note_en": "Final zero-framework update adding directory shortcuts and dynamic recent notes on the static homepage.",
-          "commit": "5513a2c"
+          "commit": "5513a2c",
+          "version": "v1.0.0",
+          "bump": "major",
+          "is_release_head": true
         },
         {
           "date": "2026-12-09",
@@ -181,7 +189,9 @@
           "commit": "7cacbae",
           "href": "/projects/",
           "link_label_zh": "查看开源库",
-          "link_label_en": "Open Source"
+          "link_label_en": "Open Source",
+          "version": "v1.0.0",
+          "bump": "major"
         },
         {
           "date": "2026-12-09",
@@ -192,7 +202,9 @@
           "commit": "0cfb292",
           "href": "/theories/",
           "link_label_zh": "查看理论集",
-          "link_label_en": "Theories"
+          "link_label_en": "Theories",
+          "version": "v1.0.0",
+          "bump": "major"
         },
         {
           "date": "2026-12-09",
@@ -203,7 +215,9 @@
           "commit": "9c29286",
           "href": "/agents/",
           "link_label_zh": "查看角色库",
-          "link_label_en": "Roles"
+          "link_label_en": "Roles",
+          "version": "v1.0.0",
+          "bump": "major"
         },
         {
           "date": "2026-12-08",
@@ -211,7 +225,9 @@
           "title_en": "Deploy geometric koi mark and favicon assets",
           "note_zh": "发布 YUZK.AI 图形标志、多尺寸 Favicon 与 1200×630 Open Graph 分享封面。",
           "note_en": "Added SVG/PNG favicon suite, apple-touch-icon, and 1200×630 Open Graph cover image.",
-          "commit": "5dbffbd"
+          "commit": "5dbffbd",
+          "version": "v1.0.0",
+          "bump": "major"
         },
         {
           "date": "2026-11-17",
@@ -219,7 +235,9 @@
           "title_en": "Initialize repository and configure yuzk.ai domain",
           "note_zh": "创建 YUZKxAI.github.io 仓库，配置 CNAME 记录指向 yuzk.ai，发布首个初始占位页。",
           "note_en": "Created YUZKxAI.github.io, configured custom domain CNAME for yuzk.ai, and published initial placeholder page.",
-          "commit": "0a6c6cf"
+          "commit": "0a6c6cf",
+          "version": "v1.0.0",
+          "bump": "major"
         }
       ]
     }
