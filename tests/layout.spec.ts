@@ -195,3 +195,27 @@ test('opens Cmd+K Pagefind global search and returns results', async ({ page }) 
 
   expect(errors).toEqual([]);
 });
+
+test('renders full-viewport home cover hero with primary heading and links', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await stubExternalFonts(page);
+  const errors = attachConsoleGuards(page);
+
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  const cover = page.locator('section.home-cover');
+  await expect(cover).toBeVisible();
+  const coverBox = await cover.boundingBox();
+  expect(coverBox).not.toBeNull();
+  expect(coverBox!.height).toBeGreaterThanOrEqual(600);
+
+  const headings = page.locator('h1');
+  await expect(headings).toHaveCount(1);
+  expect((await headings.first().innerText()).trim()).toBe('YUZK.AI');
+
+  await expect(page.locator('.home-cover-links a')).toHaveCount(4);
+  await expect(page.locator('.home-cover-scroll')).toHaveAttribute('href', '#index');
+  await expect(page.locator('.home-cover-llms')).toHaveAttribute('href', '/llms.txt');
+
+  expect(errors).toEqual([]);
+});
