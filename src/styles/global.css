@@ -332,8 +332,159 @@ kbd {
 }
 
 /* ============================================================================
-   Homepage Sections
+   Living Frontpage & About Monograph Sections
    ============================================================================ */
+
+.home-masthead {
+  padding: 52px 0 36px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.home-masthead-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.6vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.home-byline {
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.byline-link {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--signal);
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.byline-link:hover {
+  border-bottom-color: var(--signal);
+}
+
+.masthead-bar {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.featured-repo-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.featured-repo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.featured-repo-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.featured-repo-name {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.featured-repo-owner {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.featured-repo-row:hover .featured-repo-name {
+  color: var(--signal);
+}
+
+.featured-repo-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.featured-repo-cat {
+  color: var(--signal);
+}
+
+.featured-repo-desc {
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.colophon-strip {
+  border-top: 1px solid var(--hairline);
+}
+
+.colophon-row {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 8px 18px;
+  align-items: baseline;
+}
+
+.colophon-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.colophon-val {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.colophon-link {
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.colophon-link.mono {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.colophon-link:hover {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+}
 
 .opening {
   padding: 68px 0 48px;
@@ -1988,6 +2139,19 @@ a.contact-value:hover {
   .nav-link,
   .hide-sm {
     display: none;
+  }
+
+  .home-masthead {
+    padding: 34px 0 26px;
+  }
+
+  .home-masthead-title {
+    font-size: clamp(1.55rem, 6.6vw, 1.95rem);
+  }
+
+  .colophon-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 
   .opening {

@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import projectsRaw from '../data/projects.json';
+import type { ProjectsDataset } from '../types/content';
+
+const projectsData = projectsRaw as ProjectsDataset;
+const projectsCount = projectsData.projects.length;
+---
+
+<BaseLayout
+  title="关于 — YUZK.AI · 余泽楷"
+  titleEn="About — YUZK.AI · Yu Zekai"
+  description="关于余泽楷（Yu Zekai）：独立全栈开发者，专注以 AI 原生工程方式构建私域电商软件系统。"
+  active="about"
+>
+  <!-- Opening Statement -->
+  <section id="top" class="opening">
+    <h1 class="opening-title">
+      <span class="i18n-zh">让 AI 真正进入日常生意，<br />而不只是停在对话框里。</span>
+      <span class="i18n-en">Software where AI runs the real work,<br />not just another chat box.</span>
+    </h1>
+
+    <p class="opening-lead">
+      <span class="i18n-zh">
+        我是余泽楷（Yu Zekai），一名独立全栈开发者，专注以 AI 原生工程方式构建业务软件。现在正聚焦打造一套私域电商 AI 软件系统——把高频琐碎的客户会话、商品权益与复购跟进，收敛成安静、确定、拿来就能用的软件。
+      </span>
+      <span class="i18n-en">
+        I’m Yu Zekai, an independent full-stack engineer building AI-native business software. Right now I’m focused on an AI software system for private-domain e-commerce — turning high-frequency customer threads, catalog logic, and retention workflows into calm, dependable software.
+      </span>
+    </p>
+
+    <div class="opening-bar">
+      <div class="opening-meta">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="i18n-zh">YUZK.AI · 余泽楷 · 中国 / UTC+8</span>
+        <span class="i18n-en">YUZK.AI · Yu Zekai · UTC+8</span>
+      </div>
+      <div class="opening-keys hide-sm">
+        <span><kbd>T</kbd> <span class="i18n-zh">主题</span><span class="i18n-en">Theme</span></span>
+        <span><kbd>L</kbd> <span class="i18n-zh">语言</span><span class="i18n-en">Lang</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Currently Building -->
+  <section id="building" class="chapter">
+    <h2 class="chapter-title">
+      <span class="i18n-zh">正在构建</span><span class="i18n-en">Currently Building</span>
+    </h2>
+
+    <article class="dossier">
+      <div class="dossier-head">
+        <h3 class="dossier-name">
+          <span class="i18n-zh">私域电商 AI 软件系统</span>
+          <span class="i18n-en">Private-Domain E-Commerce AI System</span>
+        </h3>
+        <span class="dossier-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="i18n-zh">开发中</span><span class="i18n-en">In Progress</span>
+        </span>
+      </div>
+
+      <p class="dossier-copy">
+        <span class="i18n-zh">
+          面向私域电商团队的一体化 AI 业务软件。不把运营丢进黑盒聊天框，而是把客户意图理解、商品与权益匹配、定时跟进与复购触达做成可观测、可随时人工接管的确定性工作流。
+        </span>
+        <span class="i18n-en">
+          An integrated AI software system for private-domain e-commerce teams. Instead of dropping operators into a black-box chat window, it structures customer intent, catalog matching, follow-ups, and retention into observable workflows with clear human handoff.
+        </span>
+      </p>
+
+      <dl class="dossier-ledger">
+        <div class="ledger-row">
+          <dt><span class="i18n-zh">聚焦场景</span><span class="i18n-en">Focus</span></dt>
+          <dd>
+            <span class="i18n-zh">私域会话理解 · 商品匹配 · 复购跟进</span>
+            <span class="i18n-en">Customer threads · Catalog matching · Retention</span>
+          </dd>
+        </div>
+        <div class="ledger-row">
+          <dt><span class="i18n-zh">构建方式</span><span class="i18n-en">Stack</span></dt>
+          <dd>
+            <span class="i18n-zh">AI 原生全栈研发 · 端到端独立交付</span>
+            <span class="i18n-en">AI-native full-stack · End-to-end delivery</span>
+          </dd>
+        </div>
+        <div class="ledger-row">
+          <dt><span class="i18n-zh">当前阶段</span><span class="i18n-en">Stage</span></dt>
+          <dd>
+            <span class="i18n-zh">核心架构与业务流持续打磨中</span>
+            <span class="i18n-en">Active architecture &amp; workflow iteration</span>
+          </dd>
+        </div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- How I Build -->
+  <section id="approach" class="chapter">
+    <h2 class="chapter-title">
+      <span class="i18n-zh">构建原则</span><span class="i18n-en">How I Build</span>
+    </h2>
+
+    <div class="essay-list">
+      <div class="essay-row">
+        <h3 class="essay-key">
+          <span class="i18n-zh">从真实生意出发</span><span class="i18n-en">Start from real commerce</span>
+        </h3>
+        <p class="essay-val">
+          <span class="i18n-zh">
+            先看运营每天重复一百次的真实动作，再决定 AI 介入哪一步。不为了展示模型能力而造功能。
+          </span>
+          <span class="i18n-en">
+            Look at what operators repeat a hundred times a day before deciding where AI belongs. Never build features just to show off a model.
+          </span>
+        </p>
+      </div>
+
+      <div class="essay-row">
+        <h3 class="essay-key">
+          <span class="i18n-zh">安静的界面，确定的反馈</span><span class="i18n-en">Calm interface, certain state</span>
+        </h3>
+        <p class="essay-val">
+          <span class="i18n-zh">
+            好的业务软件不需要拟人寒暄或炫技动效。每一条状态可追踪、每一次 AI 建议可编辑、关键节点随时可接管。
+          </span>
+          <span class="i18n-en">
+            Good operational software doesn’t need chatbot small talk or decorative motion. Every state is traceable, every AI draft is editable, and humans stay in control.
+          </span>
+        </p>
+      </div>
+
+      <div class="essay-row">
+        <h3 class="essay-key">
+          <span class="i18n-zh">AI 原生全栈闭环</span><span class="i18n-en">AI-native end-to-end delivery</span>
+        </h3>
+        <p class="essay-val">
+          <span class="i18n-zh">
+            以 AI 驱动现代研发工作流，把一个人的工程半径拉满——从视觉系统、前端交互到后端业务架构直接闭环交付，快速验证，持续打磨。
+          </span>
+          <span class="i18n-en">
+            Using AI-native engineering workflows to operate with the leverage of a small team — shipping seamlessly from interface craft to full-stack business logic.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Source I Build With -->
+  <section id="stack" class="chapter">
+    <div class="chapter-head">
+      <h2 class="chapter-title">
+        <span class="i18n-zh">使用的开源项目</span><span class="i18n-en">Open Source I Build With</span>
+      </h2>
+      <a class="chapter-more" href="/projects/">
+        <span class="i18n-zh">Agent 开源库 ({projectsCount}) →</span>
+        <span class="i18n-en">Agent Directory ({projectsCount}) →</span>
+      </a>
+    </div>
+
+    <div class="stack-list">
+      <div class="stack-row">
+        <h3 class="stack-cat">
+          <span class="i18n-zh">界面与前端</span><span class="i18n-en">Web &amp; Interface</span>
+        </h3>
+        <div class="stack-body">
+          <div class="stack-links">
+            <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer">Next.js</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://www.typescriptlang.org" target="_blank" rel="noopener noreferrer">TypeScript</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer">Tailwind CSS</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer">shadcn/ui</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://www.radix-ui.com" target="_blank" rel="noopener noreferrer">Radix UI</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a>
+          </div>
+          <p class="stack-note">
+            <span class="i18n-zh">构建克制、高响应且无障碍的现代业务工作台。</span>
+            <span class="i18n-en">Building responsive, accessible operational interfaces.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <h3 class="stack-cat">
+          <span class="i18n-zh">系统与后端</span><span class="i18n-en">Systems &amp; Backend</span>
+        </h3>
+        <div class="stack-body">
+          <div class="stack-links">
+            <a href="https://go.dev" target="_blank" rel="noopener noreferrer">Go</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://www.rust-lang.org" target="_blank" rel="noopener noreferrer">Rust</a>
+          </div>
+          <p class="stack-note">
+            <span class="i18n-zh">支撑高并发私域会话、状态流与确定性后端服务。</span>
+            <span class="i18n-en">Powering high-concurrency commerce threads, state pipelines, and deterministic backend services.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <h3 class="stack-cat">
+          <span class="i18n-zh">AI 与智能体</span><span class="i18n-en">AI &amp; Agents</span>
+        </h3>
+        <div class="stack-body">
+          <div class="stack-links">
+            <a href="https://ai-sdk.dev" target="_blank" rel="noopener noreferrer">Vercel AI SDK</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer">Model Context Protocol (MCP)</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">LangGraph</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/langchain-ai/langchain" target="_blank" rel="noopener noreferrer">LangChain</a>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener noreferrer">LlamaIndex</a>
+          </div>
+          <p class="stack-note">
+            <span class="i18n-zh">编排工具调用、上下文检索与可控的人机协作流。</span>
+            <span class="i18n-en">Orchestrating tool calling, context retrieval, and controllable human-in-the-loop workflows.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="chapter chapter-last">
+    <h2 class="chapter-title">
+      <span class="i18n-zh">联系</span><span class="i18n-en">Contact</span>
+    </h2>
+
+    <p class="contact-note">
+      <span class="i18n-zh">
+        建这个网站没有复杂的目的，只是想把正在做和想清楚的东西公开放在这里。如果你也在做私域电商、AI 应用或 AI 原生工程实践，欢迎写信聊聊。
+      </span>
+      <span class="i18n-en">
+        No pitch deck here — I just wanted a quiet public place for what I’m building and thinking through. If you’re working on private-domain commerce, AI software, or AI-native engineering, feel free to write.
+      </span>
+    </p>
+
+    <div class="contact-ledger">
+      <div class="contact-row">
+        <span class="contact-label">EMAIL</span>
+        <div class="contact-actions">
+          <a class="contact-value" href="mailto:dev@yuzk.ai">dev@yuzk.ai</a>
+          <button class="copy-btn" id="copyEmailBtn" type="button" data-email="dev@yuzk.ai">
+            <span class="i18n-zh" id="copyLabelZh">复制</span>
+            <span class="i18n-en" id="copyLabelEn">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-label">GITHUB</span>
+        <a
+          class="contact-value"
+          href="https://github.com/YUZKxAI"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github.com/YUZKxAI
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyZh = document.getElementById('copyLabelZh');
+    const copyEn = document.getElementById('copyLabelEn');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    copyBtn?.addEventListener('click', () => {
+      const email = copyBtn.dataset.email || 'dev@yuzk.ai';
+      navigator.clipboard?.writeText(email).catch(() => {});
+      copyBtn.classList.add('is-copied');
+      if (copyZh) copyZh.textContent = '已复制';
+      if (copyEn) copyEn.textContent = 'Copied';
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        if (copyZh) copyZh.textContent = '复制';
+        if (copyEn) copyEn.textContent = 'Copy';
+      }, 1800);
+    });
+  </script>
+</BaseLayout>

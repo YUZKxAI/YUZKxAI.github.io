@@ -38,8 +38,12 @@ const { active } = Astro.props;
       >
         <span class="i18n-zh">开源库</span><span class="i18n-en">Open Source</span>
       </a>
-      <a class="nav-link" href="/#contact">
-        <span class="i18n-zh">联系</span><span class="i18n-en">Contact</span>
+      <a
+        class={`nav-link${active === 'about' ? ' is-active' : ''}`}
+        href="/about/"
+        aria-current={active === 'about' ? 'page' : undefined}
+      >
+        <span class="i18n-zh">关于</span><span class="i18n-en">About</span>
       </a>
 
       <div class="nav-controls">
