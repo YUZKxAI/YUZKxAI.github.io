@@ -167,12 +167,19 @@ test('toggles language/theme and serves /llms.txt', async ({ page, request }) =>
   expect(rolesApi.status()).toBe(200);
   const rolesJson = await rolesApi.json();
   expect(rolesJson.count).toBe(rolesJson.roles.length);
+  expect(rolesJson.count).toBeGreaterThanOrEqual(18);
 
   const roleMdRes = await request.get('/roles/code-reviewer.md');
   expect(roleMdRes.status()).toBe(200);
   const roleMdBody = await roleMdRes.text();
   expect(roleMdBody).toContain('id: code-reviewer');
   expect(roleMdBody).toContain('## 角色定位');
+
+  const skillMdRes = await request.get('/skills/agent-harness-designer/SKILL.md');
+  expect(skillMdRes.status()).toBe(200);
+  const skillMdBody = await skillMdRes.text();
+  expect(skillMdBody).toContain('name: agent-harness-designer');
+  expect(skillMdBody).toContain('## 角色定位');
 
   const theoryMdRes = await request.get('/theories/flashattention-io-aware.md');
   expect(theoryMdRes.status()).toBe(200);
@@ -225,6 +232,11 @@ test('renders bidirectional cross-links across theories, projects, roles, and tr
   await expect(
     page.locator('.related-panel a[href="/theories/claude-code-best-practices/"]')
   ).toBeVisible();
+
+  await page.click('.format-tabs button:has-text("SKILL.md")');
+  await expect(page.locator('pre.code-preview')).toContainText('name: code-reviewer');
+  await page.click('.format-tabs button:has-text("AGENTS.md")');
+  await expect(page.locator('pre.code-preview')).toContainText('YUZK.AI Agent Role: code-reviewer');
 
   await page.goto('/tracks/', { waitUntil: 'networkidle' });
   await expect(page.locator('article.track-section')).toHaveCount(4);

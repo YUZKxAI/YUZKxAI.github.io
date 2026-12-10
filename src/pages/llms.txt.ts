@@ -35,6 +35,7 @@ export const GET: APIRoute = () => {
     '- [BibTeX Bibliography](/theories.bib): Full BibTeX bundle at `https://yuzk.ai/theories.bib`',
     '- [RSS Feed](/rss.xml): Theory anthology syndication feed at `https://yuzk.ai/rss.xml`',
     '- [Raw Role Markdown](/roles/code-reviewer.md): Individual raw prompt specs at `https://yuzk.ai/roles/<id>.md`',
+    '- [Agent Skill Bundles](/skills/code-reviewer/SKILL.md): Portable Agent Skills `SKILL.md` specs at `https://yuzk.ai/skills/<id>/SKILL.md`',
     '',
     '## Sections',
     '',
@@ -42,7 +43,7 @@ export const GET: APIRoute = () => {
     `- [AI Theory Anthology](https://yuzk.ai/theories/): ${theories.entries.length} entries across ${theories.domains.length} domains with citations`,
     `- [Curated Tracks](https://yuzk.ai/tracks/): ${tracks.tracks.length} ordered reading & engineering paths linking theories, repos, and roles`,
     `- [AI Agent Open Source Directory](https://yuzk.ai/projects/): ${projects.projects.length} repositories across ${projects.categories.length} categories`,
-    `- [Agent Role Library](https://yuzk.ai/agents/): ${roles.roles.length} structured agent system prompts exportable as Markdown, .mdc, JSON, and YAML`,
+    `- [Agent Role Library](https://yuzk.ai/agents/): ${roles.roles.length} structured agent system prompts exportable as Markdown, SKILL.md, AGENTS.md, .mdc, JSON, and YAML`,
     `- [Chronicle](https://yuzk.ai/chronicle/): SemVer release timeline starting from v1.0.0`,
     '',
     '## Theory Domains',
@@ -70,7 +71,7 @@ export const GET: APIRoute = () => {
     '',
     ...roles.roles.map(
       (r) =>
-        `- [${r.name_en} (${r.name_zh})](https://yuzk.ai/agents/?role=${encodeURIComponent(r.id)}) ([raw .md](https://yuzk.ai/roles/${encodeURIComponent(r.id)}.md)): ${r.summary_en}`
+        `- [${r.name_en} (${r.name_zh})](https://yuzk.ai/agents/?role=${encodeURIComponent(r.id)}) ([raw .md](https://yuzk.ai/roles/${encodeURIComponent(r.id)}.md), [SKILL.md](https://yuzk.ai/skills/${encodeURIComponent(r.id)}/SKILL.md)): ${r.summary_en}`
     ),
     '',
   ];
