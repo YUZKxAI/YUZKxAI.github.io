@@ -59,7 +59,13 @@
         "e2b",
         "promptfoo"
       ],
-      "roles": ["fullstack-architect", "code-reviewer", "requirement-decomposer"]
+      "roles": [
+        "agent-harness-designer",
+        "agent-eval-architect",
+        "fullstack-architect",
+        "code-reviewer",
+        "requirement-decomposer"
+      ]
     },
     {
       "id": "context-and-memory",
@@ -107,7 +113,7 @@
         }
       ],
       "projects": ["letta", "mem0", "graphiti", "ragflow", "context7", "llama-index"],
-      "roles": ["fullstack-architect", "private-domain-consultant"]
+      "roles": ["prompt-context-optimizer", "fullstack-architect", "private-domain-consultant"]
     },
     {
       "id": "multi-agent-and-protocols",
@@ -177,7 +183,12 @@
         "agentskills-spec",
         "agents-md-standard"
       ],
-      "roles": ["customer-intent-router", "requirement-decomposer"]
+      "roles": [
+        "mcp-server-builder",
+        "agent-harness-designer",
+        "customer-intent-router",
+        "requirement-decomposer"
+      ]
     },
     {
       "id": "reasoning-and-inference",
@@ -235,7 +246,7 @@
         }
       ],
       "projects": ["litellm", "langfuse", "phoenix", "promptfoo"],
-      "roles": ["code-reviewer", "fullstack-architect"]
+      "roles": ["performance-profiler", "paper-synthesizer", "code-reviewer", "fullstack-architect"]
     }
   ]
 }

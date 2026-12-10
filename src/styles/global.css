@@ -1989,7 +1989,8 @@
     color: var(--ink-secondary);
   }
 
-  .tier-badge.tier-frontier {
+  .tier-badge.tier-frontier,
+  .tier-badge.tier-reasoning {
     border-color: color-mix(in srgb, var(--signal) 45%, var(--hairline));
     color: var(--signal);
   }

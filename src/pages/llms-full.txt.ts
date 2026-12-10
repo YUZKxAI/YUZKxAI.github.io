@@ -35,6 +35,7 @@ export const GET: APIRoute = () => {
     '- BibTeX Bibliography: https://yuzk.ai/theories.bib',
     '- RSS Feed: https://yuzk.ai/rss.xml',
     '- Raw Role Markdown: https://yuzk.ai/roles/<id>.md',
+    '- Agent Skill Bundle: https://yuzk.ai/skills/<id>/SKILL.md',
     '',
     '---',
     '',
@@ -110,6 +111,7 @@ export const GET: APIRoute = () => {
     parts.push(`### ${r.name_en} / ${r.name_zh} (\`${r.id}\`)`);
     parts.push('');
     parts.push(`- Raw Markdown: https://yuzk.ai/roles/${encodeURIComponent(r.id)}.md`);
+    parts.push(`- SKILL.md: https://yuzk.ai/skills/${encodeURIComponent(r.id)}/SKILL.md`);
     parts.push(`- Web View: https://yuzk.ai/agents/?role=${encodeURIComponent(r.id)}`);
     parts.push(
       `- Category: ${r.category_en} (${r.category_zh}) · Tier: ${r.model_tier} · Version: ${r.version} · Updated: ${r.updated}`

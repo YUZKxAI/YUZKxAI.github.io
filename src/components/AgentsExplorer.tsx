@@ -2,9 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RoleRelations } from '../lib/graph';
 import { MarkdownBlocks } from '../lib/markdown';
 import { usePrefs } from '../lib/prefs';
-import type { AgentRole, RolesDataset } from '../types/content';
-
-type ExportFormat = 'markdown' | 'mdc' | 'json' | 'yaml';
+import { buildRoleExportPayload, type ExportFormat } from '../lib/role-export';
+import type { RolesDataset } from '../types/content';
 
 const UI = {
   zh: {
@@ -32,7 +31,8 @@ const UI = {
     relatedTracks: '所属专题路径',
     relatedRoles: '协作角色',
     tiers: {
-      frontier: '高推理',
+      frontier: '旗舰',
+      reasoning: '高推理',
       balanced: '通用',
       fast: '轻量',
     } as Record<string, string>,
@@ -63,103 +63,12 @@ const UI = {
     relatedRoles: 'Companion Roles',
     tiers: {
       frontier: 'Frontier',
+      reasoning: 'Reasoning',
       balanced: 'Balanced',
       fast: 'Fast',
     } as Record<string, string>,
   },
 };
-
-function yamlQuote(value: string): string {
-  return `"${String(value).replaceAll('"', '\\"')}"`;
-}
-
-function buildExportPayload(role: AgentRole, format: ExportFormat, forDownload: boolean): string {
-  if (format === 'markdown') {
-    if (!forDownload) return role.prompt_markdown;
-    return [
-      '---',
-      `id: ${role.id}`,
-      `name_zh: ${role.name_zh}`,
-      `name_en: ${role.name_en}`,
-      `category: ${role.category}`,
-      `category_zh: ${role.category_zh}`,
-      `category_en: ${role.category_en}`,
-      `summary_zh: ${role.summary_zh}`,
-      `summary_en: ${role.summary_en}`,
-      `tags: [${role.tags.join(', ')}]`,
-      `model_tier: ${role.model_tier}`,
-      `version: ${role.version}`,
-      `updated: ${role.updated}`,
-      '---',
-      '',
-      role.prompt_markdown,
-      '',
-    ].join('\n');
-  }
-
-  if (format === 'mdc') {
-    return [
-      '---',
-      `description: ${role.name_en} (${role.name_zh}) — ${role.summary_en}`,
-      'globs:',
-      'alwaysApply: false',
-      '---',
-      '',
-      `# ${role.name_zh} / ${role.name_en}`,
-      '',
-      role.prompt_markdown,
-      '',
-    ].join('\n');
-  }
-
-  if (format === 'json') {
-    const sections = role.sections.reduce<Record<string, string>>((acc, sec) => {
-      acc[sec.heading] = sec.content;
-      return acc;
-    }, {});
-    return JSON.stringify(
-      {
-        id: role.id,
-        name: { zh: role.name_zh, en: role.name_en },
-        category: { id: role.category, zh: role.category_zh, en: role.category_en },
-        summary: { zh: role.summary_zh, en: role.summary_en },
-        model_tier: role.model_tier,
-        version: role.version,
-        updated: role.updated,
-        tags: role.tags,
-        sections,
-        system_prompt: role.prompt_markdown,
-      },
-      null,
-      2
-    );
-  }
-
-  const indentedPrompt = role.prompt_markdown
-    .split('\n')
-    .map((line) => (line ? `  ${line}` : ''))
-    .join('\n');
-
-  return [
-    `id: ${role.id}`,
-    'name:',
-    `  zh: ${yamlQuote(role.name_zh)}`,
-    `  en: ${yamlQuote(role.name_en)}`,
-    'category:',
-    `  id: ${role.category}`,
-    `  zh: ${yamlQuote(role.category_zh)}`,
-    `  en: ${yamlQuote(role.category_en)}`,
-    `model_tier: ${role.model_tier}`,
-    `version: ${yamlQuote(role.version)}`,
-    `updated: ${yamlQuote(role.updated)}`,
-    `tags: [${role.tags.join(', ')}]`,
-    'summary:',
-    `  zh: ${yamlQuote(role.summary_zh)}`,
-    `  en: ${yamlQuote(role.summary_en)}`,
-    'system_prompt: |',
-    indentedPrompt,
-  ].join('\n');
-}
 
 export default function AgentsExplorer({
   dataset,
@@ -297,7 +206,7 @@ export default function AgentsExplorer({
 
   function handleCopy() {
     if (!activeRole) return;
-    const payload = buildExportPayload(activeRole, format, false);
+    const payload = buildRoleExportPayload(activeRole, format, false);
     navigator.clipboard?.writeText(payload).catch(() => {});
     setCopied(true);
     if (copyTimer.current) clearTimeout(copyTimer.current);
@@ -306,18 +215,20 @@ export default function AgentsExplorer({
 
   function handleDownload() {
     if (!activeRole) return;
-    const payload = buildExportPayload(activeRole, format, true);
-    const extMap: Record<ExportFormat, string> = {
-      markdown: 'md',
-      mdc: 'mdc',
-      json: 'json',
-      yaml: 'yaml',
+    const payload = buildRoleExportPayload(activeRole, format, true);
+    const filenameMap: Record<ExportFormat, string> = {
+      markdown: `${activeRole.id}.md`,
+      skill: `${activeRole.id}-SKILL.md`,
+      'agents-md': `${activeRole.id}.AGENTS.md`,
+      mdc: `${activeRole.id}.mdc`,
+      json: `${activeRole.id}.json`,
+      yaml: `${activeRole.id}.yaml`,
     };
     const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${activeRole.id}.${extMap[format]}`;
+    a.download = filenameMap[format];
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -326,7 +237,7 @@ export default function AgentsExplorer({
 
   if (activeRole) {
     const tierLabel = dict.tiers[activeRole.model_tier] || activeRole.model_tier;
-    const codeText = format === 'markdown' ? '' : buildExportPayload(activeRole, format, false);
+    const codeText = format === 'markdown' ? '' : buildRoleExportPayload(activeRole, format, false);
     const activeRel = relations[activeRole.id];
     const hasRel = Boolean(
       activeRel &&
@@ -347,6 +258,14 @@ export default function AgentsExplorer({
             <span className={`tier-badge tier-${activeRole.model_tier}`}>{tierLabel}</span>
             <span>·</span>
             <span>v{activeRole.version}</span>
+            <span>·</span>
+            <a className="jump-link" href={`/roles/${encodeURIComponent(activeRole.id)}.md`}>
+              .md
+            </a>
+            <span>·</span>
+            <a className="jump-link" href={`/skills/${encodeURIComponent(activeRole.id)}/SKILL.md`}>
+              SKILL.md
+            </a>
           </div>
         </div>
 
@@ -395,6 +314,8 @@ export default function AgentsExplorer({
             {(
               [
                 ['markdown', 'Markdown'],
+                ['skill', 'SKILL.md'],
+                ['agents-md', 'AGENTS.md'],
                 ['mdc', 'Cursor .mdc'],
                 ['json', 'JSON'],
                 ['yaml', 'YAML'],
