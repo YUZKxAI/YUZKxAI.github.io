@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
     '',
     `- [Home](https://yuzk.ai/): Directory overview, latest theories, and top open-source repositories`,
     `- [AI Theory Anthology](https://yuzk.ai/theories/): ${theories.entries.length} entries across ${theories.domains.length} domains with citations`,
-    `- [AI Agent Open Source Directory](https://yuzk.ai/projects/): ${projects.projects.length} curated repositories across ${projects.categories.length} categories`,
+    `- [AI Agent Open Source Directory](https://yuzk.ai/projects/): ${projects.projects.length} repositories across ${projects.categories.length} categories`,
     `- [Agent Role Library](https://yuzk.ai/agents/): ${roles.roles.length} structured agent system prompts exportable as Markdown, .mdc, JSON, and YAML`,
     `- [Chronicle](https://yuzk.ai/chronicle/): SemVer release timeline starting from v1.0.0`,
     '',

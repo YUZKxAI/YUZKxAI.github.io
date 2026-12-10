@@ -6,7 +6,6 @@ import type { ChronicleDataset } from '../types/content';
 const dataset = chronicleRaw as ChronicleDataset;
 const eras = dataset.releases;
 const totalTags = dataset.total_tags || eras.reduce((sum, e) => sum + (e.versions?.length || 1), 0);
-const totalMilestones = eras.reduce((sum, r) => sum + r.milestones.length, 0);
 const repoBase = 'https://github.com/YUZKxAI/YUZKxAI.github.io';
 const repoCommitBase = `${repoBase}/commit/`;
 ---
@@ -14,7 +13,7 @@ const repoCommitBase = `${repoBase}/commit/`;
 <BaseLayout
   title="编年史 — YUZK.AI"
   titleEn="Chronicle — YUZK.AI"
-  description="记录 yuzk.ai 从 v1.0.0 开始的版本演进、架构变更与内容节点。"
+  description="yuzk.ai 版本与变更记录。"
   active="chronicle"
 >
   <section id="top" class="page-intro">
@@ -23,33 +22,18 @@ const repoCommitBase = `${repoBase}/commit/`;
       <span class="i18n-en">Chronicle</span>
     </h1>
     <p class="page-subtitle">
-      <span class="i18n-zh">以大版本阶段统筹记录 yuzk.ai 的架构演进、能力迭代与版本节点。</span>
-      <span class="i18n-en">
-        Cohesive version history of yuzk.ai grouped by major era, unifying minor and patch releases
-        into one timeline.
-      </span>
+      <span class="i18n-zh">yuzk.ai 版本与变更记录。</span>
+      <span class="i18n-en">Release history of yuzk.ai.</span>
     </p>
 
     <div class="chronicle-meta">
       <span class="i18n-zh">
-        当前版本 <span class="mono">{dataset.current_version}</span> · {eras.length} 个大版本阶段 ·{' '}
-        {totalTags} 次发版 · {totalMilestones} 条记录
+        <span class="mono">{dataset.current_version}</span> · {totalTags} 次发版
       </span>
       <span class="i18n-en">
-        Current <span class="mono">{dataset.current_version}</span> · {eras.length}{' '}
-        {eras.length === 1 ? 'major era' : 'major eras'} · {totalTags}{' '}
-        {totalTags === 1 ? 'release' : 'releases'} · {totalMilestones} entries
+        <span class="mono">{dataset.current_version}</span> · {totalTags}{' '}
+        {totalTags === 1 ? 'release' : 'releases'}
       </span>
-      <p class="chronicle-auto-rule">
-        <span class="i18n-zh">
-          按主版本（v1.x / v2.x）统筹时间线 · 次版本与修订号嵌入行内节点 · PR 合入 main
-          自动发版并同步
-        </span>
-        <span class="i18n-en">
-          Organized by major era (v1.x / v2.x) · minor &amp; patch tags appear inline · auto-tagged
-          on merged PRs
-        </span>
-      </p>
     </div>
   </section>
 
@@ -90,10 +74,6 @@ const repoCommitBase = `${repoBase}/commit/`;
 
           {era.versions && era.versions.length > 1 && (
             <nav class="era-versions" aria-label={`${era.series} versions`}>
-              <span class="era-versions-label">
-                <span class="i18n-zh">包含发版</span>
-                <span class="i18n-en">Releases</span>
-              </span>
               {era.versions.map((ver) => (
                 <a class="era-ver-chip" href={`#${ver}`}>
                   {ver}

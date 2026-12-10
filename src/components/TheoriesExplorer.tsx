@@ -8,29 +8,25 @@ type SortOrder = 'desc' | 'asc';
 const UI = {
   zh: {
     pageTitle: 'AI 理论集',
-    pageSubtitle:
-      '按基础架构、推理对齐、多模态、系统推理、记忆检索、Agent 编排与应用落地整理，点击任意条目阅读全文与引用。',
+    pageSubtitle: 'AI 论文、工程文章与原始引用。',
     allDomain: '全部',
     allSubtopic: '全部主题',
     sortDesc: '年份新→旧',
     sortAsc: '年份旧→新',
-    searchPlaceholder: '搜索… [/]',
+    searchPlaceholder: '搜索',
     searchAria: '搜索理论、作者或关键词',
-    bannerTitlePrefix: '专题 · Agent 编排系统（',
-    bannerTitleSuffix: ' 篇核心论文、工程实践与协议）',
+    bannerTitlePrefix: 'Agent 编排专题（',
+    bannerTitleSuffix: ' 篇）',
     bannerDesc: 'Harness 工程 · 上下文工程 · 多代理协作 · 编排架构 · 工具与协议 · 规划与搜索',
     enterTopicBtn: '进入专题 →',
-    dossierTitle: 'Agent 编排系统专题',
-    dossierDesc:
-      '整理 2022–2026 年 Agent 编排相关的论文、工程文章与协议，默认按发布时间从新到旧排列。',
-    emptyTitle: '没有找到匹配的 AI 理论条目',
-    emptyDesc: '试试切换研究领域或清空搜索关键词。',
+    dossierTitle: 'Agent 编排专题',
+    dossierDesc: '2022–2026 年 Agent 编排相关论文、文章与协议。',
+    emptyTitle: '没有匹配的条目',
+    emptyDesc: '换个领域或关键词试试。',
     resetFilters: '重置筛选',
-    showingPrefix: '共收录',
-    showingMid: '篇 · 显示',
     showingUnit: '篇',
     scopeLabel: '作用域',
-    impactLabel: '核心作用',
+    impactLabel: '作用',
     paperLink: '原文 ↗',
     siteLink: '网址 ↗',
     repoLink: '仓库 ↗',
@@ -54,27 +50,23 @@ const UI = {
   },
   en: {
     pageTitle: 'AI Theory Anthology',
-    pageSubtitle:
-      'A 7-layer map from foundational theory to production apps — architecture, alignment, multimodal, systems, memory, agent orchestration, and applied software.',
+    pageSubtitle: 'AI papers, engineering notes, and citations.',
     allDomain: 'All',
     allSubtopic: 'All Topics',
     sortDesc: 'Newest First',
     sortAsc: 'Oldest First',
-    searchPlaceholder: 'Search… [/]',
+    searchPlaceholder: 'Search',
     searchAria: 'Search theories, authors, or keywords',
-    bannerTitlePrefix: 'Topic · Agent Orchestration (',
-    bannerTitleSuffix: ' Papers, Engineering Essays & Protocols)',
+    bannerTitlePrefix: 'Agent Orchestration (',
+    bannerTitleSuffix: ')',
     bannerDesc:
       'Harness Engineering · Context Engineering · Multi-Agent Systems · Architecture · Protocols · Planning',
     enterTopicBtn: 'Open Topic →',
-    dossierTitle: 'Agent Orchestration Special Topic',
-    dossierDesc:
-      'A comprehensive collection of 2022–2026 research papers, production engineering reports, and open protocols across harness engineering, context engineering, multi-agent systems, orchestration architectures, and interoperability.',
-    emptyTitle: 'No matching AI theory entries',
-    emptyDesc: 'Try switching domains or clearing your search query.',
+    dossierTitle: 'Agent Orchestration',
+    dossierDesc: '2022–2026 papers, engineering notes, and protocols on agent orchestration.',
+    emptyTitle: 'No matching entries',
+    emptyDesc: 'Try a different domain or keyword.',
     resetFilters: 'Reset filters',
-    showingPrefix: 'Total',
-    showingMid: '· Showing',
     showingUnit: 'essays',
     scopeLabel: 'Scope',
     impactLabel: 'Impact',
@@ -655,8 +647,9 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
         )}
 
         <div className="catalog-status">
-          {dict.showingPrefix} {entries.length} {dict.showingMid} {filtered.length}{' '}
-          {dict.showingUnit}
+          {filtered.length === entries.length
+            ? `${entries.length} ${dict.showingUnit}`
+            : `${filtered.length} / ${entries.length} ${dict.showingUnit}`}
         </div>
 
         {filtered.length === 0 ? (

@@ -9,55 +9,51 @@
   ],
   "release_overrides": {
     "v2.0.0": {
-      "title_zh": "第二版 · Astro 框架重构与布局统一",
-      "title_en": "Second Edition · Astro Framework & Unified Layout",
-      "summary_zh": "从零框架多份手写页面迁移至 Astro 5 + React + TypeScript 工程架构，全站统一 780px 栏宽、改为 GitHub Actions 自动部署，并去掉个人人设与修饰文案，收敛为平实的 AI 资料索引。",
-      "summary_en": "Migrated from standalone static HTML files to Astro 5 + React + TypeScript with a shared 780px layout, automated GitHub Actions builds, and plain de-personalized copy.",
+      "title_zh": "第二版 · Astro 重构",
+      "title_en": "Second Edition · Astro Rebuild",
+      "summary_zh": "迁移至 Astro 5、React 与 Tailwind CSS v4，全站统一 780px 布局，改为 GitHub Actions 自动部署。",
+      "summary_en": "Migrated to Astro 5, React, and Tailwind CSS v4 with a unified 780px layout and GitHub Actions deployment.",
       "snapshot_zh": [
-        "Astro 5 + React + TypeScript",
+        "Astro 5 · React · TypeScript",
         "Tailwind CSS v4",
-        "全站统一 780px 栏宽",
-        "GitHub Actions 自动发版"
+        "GitHub Actions"
       ],
       "snapshot_en": [
-        "Astro 5 + React + TypeScript",
+        "Astro 5 · React · TypeScript",
         "Tailwind CSS v4",
-        "Unified 780px column",
-        "GitHub Actions release loop"
+        "GitHub Actions"
       ]
     },
     "v1.0.0": {
-      "title_zh": "第一版 · 零框架原生静态站点",
-      "title_en": "First Edition · Zero-Framework Static HTML",
-      "summary_zh": "纯手写 HTML + CSS + 原生 JavaScript 配合 Python 数据构建脚本直推 GitHub Pages。完成品牌图形、深/浅配色与三大资料库上线，各页独立维护容器宽度（740 / 760 / 780 / 1120px）。",
-      "summary_en": "Hand-written HTML, CSS, and vanilla JS paired with Python index builders pushed directly to GitHub Pages — establishing the visual palette and launching all three directories with per-page container widths (740 / 760 / 780 / 1120px).",
+      "title_zh": "第一版 · 静态 HTML",
+      "title_en": "First Edition · Static HTML",
+      "summary_zh": "手写 HTML / CSS / JS 与 Python 构建脚本直推 GitHub Pages，完成视觉方案及理论集、开源库、角色库上线。",
+      "summary_en": "Hand-written HTML, CSS, and JS with Python data scripts on GitHub Pages — initial visual system and the three directories.",
       "snapshot_zh": [
-        "原生 HTML / CSS / JS",
-        "无前端框架",
-        "Python 数据脚本",
-        "GitHub Pages 分支直出"
+        "HTML / CSS / JS",
+        "Python 构建脚本",
+        "GitHub Pages"
       ],
       "snapshot_en": [
-        "Plain HTML / CSS / JS",
-        "Zero framework",
-        "Python data scripts",
-        "GitHub Pages branch deploy"
+        "HTML / CSS / JS",
+        "Python scripts",
+        "GitHub Pages"
       ],
       "pinned_milestones": [
         {
           "date": "2026-12-10",
-          "title_zh": "首页整合三大模块入口与近期收录",
+          "title_zh": "首页整合模块入口与最近收录",
           "title_en": "Integrate directory links and recent notes on homepage",
-          "note_zh": "零框架阶段最后一版，为静态首页补齐理论集、开源库、角色库索引与近期收录动态列表。",
-          "note_en": "Final zero-framework update adding directory shortcuts and dynamic recent notes on the static homepage.",
+          "note_zh": "在静态首页补充理论集、开源库、角色库入口与近期列表。",
+          "note_en": "Added directory shortcuts and recent notes on the static homepage.",
           "commit": "5513a2c"
         },
         {
           "date": "2026-12-09",
           "title_zh": "上线 AI Agent 开源库",
           "title_en": "Launch AI Agent Open Source Directory",
-          "note_zh": "收录 47 个开源项目（编码代理、编排框架、SKILL.md 技能、MCP 插件、沙箱、记忆检索、评测网关），支持分类/形态筛选与命令复制。",
-          "note_en": "Cataloged 47 active repos across coding agents, orchestration, skills, MCP servers, sandboxes, memory, and evals with filterable views and command copy.",
+          "note_zh": "收录 47 个开源项目，支持分类、形态筛选与安装命令复制。",
+          "note_en": "Cataloged 47 repositories with category/kind filters and install command copy.",
           "commit": "7cacbae",
           "href": "/projects/",
           "link_label_zh": "查看开源库",
@@ -65,10 +61,10 @@
         },
         {
           "date": "2026-12-09",
-          "title_zh": "上线 AI 理论集（7 大领域 · Agent 编排专题）",
-          "title_en": "Launch AI Theory Anthology (7 Domains & Agent Orchestration)",
-          "note_zh": "按 7 个 AI 领域整理 56 篇论文与文章，采用单栏列表与整页阅读视图，默认按年份新→旧排列。",
-          "note_en": "Organized 56 papers and technical essays across 7 domains with a single-column catalog, full-page reader, and newest-first ordering.",
+          "title_zh": "上线 AI 理论集（7 个领域）",
+          "title_en": "Launch AI Theory Anthology (7 Domains)",
+          "note_zh": "整理 56 篇论文与文章，支持按领域筛选、搜索与全文阅读。",
+          "note_en": "Organized 56 papers and articles across 7 domains with search and full-page reading.",
           "commit": "0cfb292",
           "href": "/theories/",
           "link_label_zh": "查看理论集",
@@ -76,10 +72,10 @@
         },
         {
           "date": "2026-12-09",
-          "title_zh": "确立单栏深/浅视觉与上线 Agent 角色库",
-          "title_en": "Establish dark/light editorial palette & Agent Role Library",
-          "note_zh": "采用黑/白高对比基底与朱砂红信号色（Source Serif 4 / Geist / Geist Mono），上线 6 个结构化 Agent 角色提示词库。",
-          "note_en": "Adopted obsidian/white high-contrast palette with vermilion accent and launched 6 structured agent role prompts with multi-format export.",
+          "title_zh": "上线 Agent 角色库与深浅主题",
+          "title_en": "Establish dark/light palette & Agent Role Library",
+          "note_zh": "确定深/浅配色与字体，上线 Agent 角色库。",
+          "note_en": "Set up dark/light palette and typography, and launched 6 agent role prompts.",
           "commit": "9c29286",
           "href": "/agents/",
           "link_label_zh": "查看角色库",
@@ -87,18 +83,18 @@
         },
         {
           "date": "2026-12-08",
-          "title_zh": "上线图形标志与基础站点资源",
-          "title_en": "Deploy geometric koi mark and favicon assets",
-          "note_zh": "发布 YUZK.AI 图形标志、多尺寸 Favicon 与 1200×630 Open Graph 分享封面。",
-          "note_en": "Added SVG/PNG favicon suite, apple-touch-icon, and 1200×630 Open Graph cover image.",
+          "title_zh": "上线标志与基础站点资源",
+          "title_en": "Deploy geometric mark and favicon assets",
+          "note_zh": "添加 SVG/PNG Favicon 与 1200×630 分享封面图。",
+          "note_en": "Added SVG/PNG favicon suite, apple-touch-icon, and 1200×630 Open Graph image.",
           "commit": "5dbffbd"
         },
         {
           "date": "2026-11-17",
-          "title_zh": "初始化仓库与绑定 yuzk.ai 域名",
+          "title_zh": "初始化仓库并绑定 yuzk.ai",
           "title_en": "Initialize repository and configure yuzk.ai domain",
-          "note_zh": "创建 YUZKxAI.github.io 仓库，配置 CNAME 记录指向 yuzk.ai，发布首个初始占位页。",
-          "note_en": "Created YUZKxAI.github.io, configured custom domain CNAME for yuzk.ai, and published initial placeholder page.",
+          "note_zh": "创建 YUZKxAI.github.io 仓库，配置 CNAME 指向 yuzk.ai。",
+          "note_en": "Created YUZKxAI.github.io and configured CNAME for yuzk.ai.",
           "commit": "0a6c6cf"
         }
       ]
@@ -106,28 +102,28 @@
   },
   "commit_overrides": {
     "2507052": {
-      "title_zh": "接入 Git Tag 与提交规范自动生成编年史",
-      "title_en": "Auto-generate Chronicle from Git tags and commit conventions",
-      "note_zh": "构建前自动扫描 SemVer Git Tag 区间与 feat:/milestone:/[chronicle] 提交，过滤常规修复与杂项提交，并注入实时统计数。",
-      "note_en": "Pre-build script scans SemVer Git tag ranges and feat:/milestone:/[chronicle] commits while filtering out routine fixes and chores.",
+      "title_zh": "自动生成编年史",
+      "title_en": "Auto-generate Chronicle from Git tags and commits",
+      "note_zh": "构建前自动读取 Git Tag 与提交记录生成编年史。",
+      "note_en": "Pre-build script generates chronicle data from Git tags and commits.",
       "href": "/chronicle/",
       "link_label_zh": "编年史",
       "link_label_en": "Chronicle"
     },
     "705a82a": {
-      "title_zh": "上线 yuzk.ai 编年史并校准版本划分",
-      "title_en": "Launch yuzk.ai Chronicle with v1.0.0 / v2.0.0 split",
-      "note_zh": "建立编年史页面，将零框架静态时代归档为 v1.0.0，当前 Astro 框架重构版本确立为 v2.0.0。",
-      "note_en": "Added /chronicle/ separating the zero-framework static era (v1.0.0) from the Astro + React edition (v2.0.0).",
+      "title_zh": "上线编年史页面",
+      "title_en": "Launch Chronicle page",
+      "note_zh": "新增 /chronicle/，划分 v1.x 与 v2.x 两个阶段。",
+      "note_en": "Added /chronicle/ separating v1.x and v2.x.",
       "href": "/chronicle/",
       "link_label_zh": "编年史",
       "link_label_en": "Chronicle"
     },
     "247c636": {
-      "title_zh": "去人化收束与文案洗素",
-      "title_en": "De-personalize site copy and remove /about/",
-      "note_zh": "移除个人介绍、/about/ 页面与宣传措辞，将 yuzk.ai 收敛为纯 AI 资料索引。",
-      "note_en": "Removed personal bio, /about/, and promotional wording to keep yuzk.ai a plain AI index.",
+      "title_zh": "移除关于页与个人介绍",
+      "title_en": "Remove /about/ and personal bio",
+      "note_zh": "删除 /about/，站点聚焦资料索引。",
+      "note_en": "Removed /about/ and personal bio to focus on the directory index.",
       "href": "/",
       "link_label_zh": "首页",
       "link_label_en": "Home"
@@ -135,8 +131,8 @@
     "9b65305": {
       "title_zh": "迁移至 Astro 5 + React + TypeScript",
       "title_en": "Migrate to Astro 5 + React + TypeScript",
-      "note_zh": "引入共享布局外壳，消除四页宽度跳动（统一 780px），切换至 GitHub Actions 自动部署，并将角色库统一为单栏阅读模式。",
-      "note_en": "Introduced a shared layout locking header, main column, and footer to 780px, switched to GitHub Actions deployment, and unified Roles into a single-column reader."
+      "note_zh": "统一全站 780px 布局，改用 GitHub Actions 自动构建部署。",
+      "note_en": "Unified 780px layout across pages and switched to GitHub Actions deployment."
     }
   }
 }

@@ -7,40 +7,34 @@ type ProjectSort = 'stars' | 'recent';
 const UI = {
   zh: {
     pageTitle: 'AI Agent 开源库',
-    pageSubtitle:
-      '收录 AI Agent 相关的开源项目：编码代理、编排框架、Agent Skills 技能包、MCP 插件、沙箱、记忆检索与评测工具。',
+    pageSubtitle: 'AI Agent 相关开源仓库与工具。',
     allCategory: '全部',
     allKind: '全部形态',
     sortStars: '星标高→低',
     sortRecent: '最近活跃 ↓',
-    searchPlaceholder: '搜索仓库、技能或语言… [/]',
+    searchPlaceholder: '搜索项目',
     searchAria: '搜索开源仓库、技能、语言或场景',
-    emptyTitle: '没有找到匹配的开源项目',
-    emptyDesc: '试试切换分类、项目形态或清空关键词。',
+    emptyTitle: '没有匹配的项目',
+    emptyDesc: '换个分类或关键词试试。',
     resetFilters: '重置筛选',
-    showingPrefix: '共收录',
-    showingMid: '个项目 · 显示',
-    showingUnit: '个',
+    showingUnit: '个项目',
     bestForLabel: '适用场景:',
     copyCmd: '复制',
     copiedCmd: '已复制',
   },
   en: {
     pageTitle: 'AI Agent Open Source Directory',
-    pageSubtitle:
-      'Curated, active open-source AI Agent runtimes, orchestration frameworks, SKILL.md packs, MCP servers, sandboxes, memory engines, and eval gateways.',
+    pageSubtitle: 'Open-source AI agent repositories and tools.',
     allCategory: 'All',
     allKind: 'All Kinds',
     sortStars: 'Most Stars',
     sortRecent: 'Recently Pushed ↓',
-    searchPlaceholder: 'Search repos, skills, or language… [/]',
+    searchPlaceholder: 'Search repos',
     searchAria: 'Search repositories, skills, languages, or use cases',
-    emptyTitle: 'No matching open-source projects',
-    emptyDesc: 'Try switching categories, kinds, or clearing your search query.',
+    emptyTitle: 'No matching projects',
+    emptyDesc: 'Try a different category or keyword.',
     resetFilters: 'Reset filters',
-    showingPrefix: 'Total',
-    showingMid: 'repos · Showing',
-    showingUnit: '',
+    showingUnit: 'repos',
     bestForLabel: 'Best for:',
     copyCmd: 'Copy',
     copiedCmd: 'Copied',
@@ -317,8 +311,9 @@ export default function ProjectsExplorer({ dataset }: { dataset: ProjectsDataset
 
       <section className="catalog-list-section" aria-label="Curated repositories">
         <div className="catalog-status">
-          {dict.showingPrefix} {projects.length} {dict.showingMid} {filtered.length}
-          {dict.showingUnit ? ` ${dict.showingUnit}` : ''}
+          {filtered.length === projects.length
+            ? `${projects.length} ${dict.showingUnit}`
+            : `${filtered.length} / ${projects.length} ${dict.showingUnit}`}
         </div>
 
         {filtered.length === 0 ? (
