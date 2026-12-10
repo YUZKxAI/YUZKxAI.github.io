@@ -8,49 +8,43 @@ type ExportFormat = 'markdown' | 'mdc' | 'json' | 'yaml';
 const UI = {
   zh: {
     pageTitle: 'Agent 角色库',
-    pageSubtitle:
-      '常用 Agent 角色提示词整理，按角色定位、核心准则、工作流、输出格式与边界禁忌组织，支持检索与多格式导出。',
+    pageSubtitle: 'Agent 角色系统提示词，支持检索与多格式导出。',
     allCategory: '全部',
-    searchPlaceholder: '按角色名、标签或正文关键词搜索… [/]',
+    searchPlaceholder: '搜索角色',
     searchAria: '搜索角色、标签或正文关键词',
-    showingPrefix: '共收录',
-    showingMid: '个角色 · 显示',
-    showingUnit: '个',
+    showingUnit: '个角色',
     readRole: '查看规范 →',
     backToCatalog: '← 返回角色库',
     copyPrompt: '复制提示词',
     copiedPrompt: '已复制',
     download: '下载',
-    emptyTitle: '没有找到匹配的 Agent 角色',
-    emptyDesc: '试试切换分类或清空关键词。',
+    emptyTitle: '没有匹配的角色',
+    emptyDesc: '换个分类或关键词试试。',
     resetFilters: '重置筛选',
     prevLabel: '← 上一个角色',
     nextLabel: '下一个角色 →',
     nonePrev: '已是首个角色',
     noneNext: '已是末个角色',
     tiers: {
-      frontier: '旗舰推理',
-      balanced: '均衡主力',
-      fast: '高速路由',
+      frontier: '高推理',
+      balanced: '通用',
+      fast: '轻量',
     } as Record<string, string>,
   },
   en: {
     pageTitle: 'Agent Role Library',
-    pageSubtitle:
-      'Structured agent role prompt specs organized by role identity, core principles, workflow, output format, and boundaries — searchable and exportable.',
+    pageSubtitle: 'Agent role system prompts with search and export.',
     allCategory: 'All',
-    searchPlaceholder: 'Search roles, tags, or spec keywords… [/]',
+    searchPlaceholder: 'Search roles',
     searchAria: 'Search roles, tags, or keywords',
-    showingPrefix: 'Total',
-    showingMid: 'roles · Showing',
-    showingUnit: '',
+    showingUnit: 'roles',
     readRole: 'Inspect Spec →',
     backToCatalog: '← Back to Role Library',
     copyPrompt: 'Copy Prompt',
     copiedPrompt: 'Copied',
     download: 'Download',
-    emptyTitle: 'No matching agent roles',
-    emptyDesc: 'Try switching categories or clearing your search query.',
+    emptyTitle: 'No matching roles',
+    emptyDesc: 'Try a different category or keyword.',
     resetFilters: 'Reset filters',
     prevLabel: '← Previous Role',
     nextLabel: 'Next Role →',
@@ -553,8 +547,9 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
 
       <section className="catalog-list-section" aria-label="Agent roles">
         <div className="catalog-status">
-          {dict.showingPrefix} {roles.length} {dict.showingMid} {filtered.length}
-          {dict.showingUnit ? ` ${dict.showingUnit}` : ''}
+          {filtered.length === roles.length
+            ? `${roles.length} ${dict.showingUnit}`
+            : `${filtered.length} / ${roles.length} ${dict.showingUnit}`}
         </div>
 
         {filtered.length === 0 ? (
