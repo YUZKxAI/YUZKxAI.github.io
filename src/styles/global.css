@@ -67,7 +67,9 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 ::selection {
@@ -240,7 +242,10 @@ a {
   justify-content: center;
   gap: 4px;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .ctrl-btn.icon-only {
@@ -356,7 +361,9 @@ kbd {
 .topbar-ver {
   color: var(--ink);
   border-bottom: 1px solid var(--border-strong);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .topbar-ver:hover {
@@ -436,7 +443,9 @@ kbd {
   font-size: 12px;
   color: var(--ink-secondary);
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .release-pr:hover {
@@ -532,7 +541,9 @@ kbd {
 .timeline-link {
   color: var(--ink-secondary);
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .timeline-link:hover {
@@ -545,7 +556,9 @@ kbd {
 .timeline-issue {
   color: var(--ink-muted);
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .timeline-commit:hover,
@@ -693,7 +706,9 @@ kbd {
 .colophon-link {
   color: var(--ink);
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .colophon-link.mono {
@@ -849,7 +864,9 @@ kbd {
   font-weight: 600;
   color: var(--ink);
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .archive-link:hover {
@@ -1010,7 +1027,9 @@ kbd {
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--ink-muted);
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    color 0.16s ease;
 }
 
 .index-row-head:hover .index-row-title {
@@ -1043,7 +1062,9 @@ kbd {
 .index-chip {
   color: var(--ink-muted);
   border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .index-chip:hover {
@@ -1102,7 +1123,9 @@ kbd {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--ink-muted);
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    color 0.16s ease;
 }
 
 .recent-row:hover .recent-title {
@@ -1261,7 +1284,9 @@ kbd {
 
 .stack-links a {
   border-bottom: 1px solid transparent;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .stack-links a:hover {
@@ -1335,7 +1360,9 @@ a.contact-value:hover {
   color: var(--ink-secondary);
   font-size: 12px;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .copy-btn:hover {
@@ -1402,7 +1429,9 @@ a.contact-value:hover {
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
 }
 
 .tab-btn:hover {
@@ -1453,7 +1482,10 @@ a.contact-value:hover {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background-color 140ms ease;
 }
 
 .pill-btn:hover {
@@ -1496,7 +1528,9 @@ a.contact-value:hover {
   font-size: 0.76rem;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
 }
 
 .sort-btn:hover {
@@ -1613,7 +1647,10 @@ a.contact-value:hover {
   font-size: 0.83rem;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
 }
 
 .action-btn:hover {
@@ -1646,7 +1683,9 @@ a.contact-value:hover {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
 }
 
 .tag-pill:hover {
@@ -1701,7 +1740,9 @@ a.contact-value:hover {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .topic-enter-btn:hover {
@@ -1846,7 +1887,9 @@ a.contact-value:hover {
   text-decoration: underline;
   text-decoration-color: var(--hairline);
   text-underline-offset: 4px;
-  transition: color 140ms ease, text-decoration-color 140ms ease;
+  transition:
+    color 140ms ease,
+    text-decoration-color 140ms ease;
 }
 
 .post-ext-link:hover {
@@ -2123,7 +2166,10 @@ a.contact-value:hover {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background 140ms ease;
 }
 
 .cite-btn:hover {
@@ -2207,7 +2253,9 @@ a.contact-value:hover {
   text-align: left;
   cursor: pointer;
   min-width: 0;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .pager-next {
@@ -2297,7 +2345,10 @@ a.contact-value:hover {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
 }
 
 .format-tab:hover {
@@ -2408,7 +2459,9 @@ a.contact-value:hover {
   text-decoration-color: var(--hairline);
   text-underline-offset: 4px;
   flex-shrink: 0;
-  transition: color 140ms ease, text-decoration-color 140ms ease;
+  transition:
+    color 140ms ease,
+    text-decoration-color 140ms ease;
 }
 
 .repo-ext:hover {
@@ -2485,7 +2538,10 @@ a.contact-value:hover {
   font-family: var(--font-mono);
   font-size: 0.71rem;
   cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
 }
 
 .cmd-copy-btn:hover {

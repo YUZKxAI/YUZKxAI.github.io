@@ -205,7 +205,8 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
     function onKeyDown(e: KeyboardEvent) {
       const target = e.target as HTMLElement | null;
       const inInput =
-        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
       if (e.key === '/' && !inInput && !roleId) {
         e.preventDefault();
@@ -341,11 +342,17 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
             <code className="meta-path">{activeRole.source_path}</code>
           </div>
 
-          <h1 className="article-title">{lang === 'zh' ? activeRole.name_zh : activeRole.name_en}</h1>
+          <h1 className="article-title">
+            {lang === 'zh' ? activeRole.name_zh : activeRole.name_en}
+          </h1>
           <p className="article-alt-title">
-            {lang === 'zh' ? `${activeRole.name_en} · ${activeRole.id}` : `${activeRole.name_zh} · ${activeRole.id}`}
+            {lang === 'zh'
+              ? `${activeRole.name_en} · ${activeRole.id}`
+              : `${activeRole.name_zh} · ${activeRole.id}`}
           </p>
-          <p className="article-authors">{lang === 'zh' ? activeRole.summary_zh : activeRole.summary_en}</p>
+          <p className="article-authors">
+            {lang === 'zh' ? activeRole.summary_zh : activeRole.summary_en}
+          </p>
 
           <div className="article-tags">
             {activeRole.tags.map((tag) => (
@@ -427,7 +434,11 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
           >
             <span className="pager-dir">{dict.prevLabel}</span>
             <span className="pager-title">
-              {pager.prev ? (lang === 'zh' ? pager.prev.name_zh : pager.prev.name_en) : dict.nonePrev}
+              {pager.prev
+                ? lang === 'zh'
+                  ? pager.prev.name_zh
+                  : pager.prev.name_en
+                : dict.nonePrev}
             </span>
           </button>
 
@@ -439,7 +450,11 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
           >
             <span className="pager-dir">{dict.nextLabel}</span>
             <span className="pager-title">
-              {pager.next ? (lang === 'zh' ? pager.next.name_zh : pager.next.name_en) : dict.noneNext}
+              {pager.next
+                ? lang === 'zh'
+                  ? pager.next.name_zh
+                  : pager.next.name_en
+                : dict.noneNext}
             </span>
           </button>
         </nav>
@@ -563,13 +578,11 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
             {filtered.map((role) => {
               const tierLabel = dict.tiers[role.model_tier] || role.model_tier;
               return (
-                <article
-                  key={role.id}
-                  className="post-item"
-                  onClick={() => openRole(role.id)}
-                >
+                <article key={role.id} className="post-item" onClick={() => openRole(role.id)}>
                   <div className="post-meta">
-                    <span className="post-domain">{lang === 'zh' ? role.category_zh : role.category_en}</span>
+                    <span className="post-domain">
+                      {lang === 'zh' ? role.category_zh : role.category_en}
+                    </span>
                     <span className={`tier-badge tier-${role.model_tier}`}>{tierLabel}</span>
                     <span>·</span>
                     <span>v{role.version}</span>
@@ -579,7 +592,9 @@ export default function AgentsExplorer({ dataset }: { dataset: RolesDataset }) {
 
                   <h2 className="post-title">{lang === 'zh' ? role.name_zh : role.name_en}</h2>
                   <p className="post-alt-title">{lang === 'zh' ? role.name_en : role.name_zh}</p>
-                  <p className="post-summary">{lang === 'zh' ? role.summary_zh : role.summary_en}</p>
+                  <p className="post-summary">
+                    {lang === 'zh' ? role.summary_zh : role.summary_en}
+                  </p>
 
                   <div className="post-foot">
                     <div className="repo-tags">

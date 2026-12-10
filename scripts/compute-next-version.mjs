@@ -103,12 +103,7 @@ export function resolveBump({ labels = [], title = '', body = '' }) {
   return { bump: 'none', reason: 'no-release-trigger' };
 }
 
-export function computeNextVersion({
-  current,
-  labels = [],
-  title = '',
-  body = '',
-} = {}) {
+export function computeNextVersion({ current, labels = [], title = '', body = '' } = {}) {
   const baseTag = current || getLatestTagFromGit();
   const parsed = parseSemver(baseTag);
   if (!parsed) {
@@ -262,7 +257,7 @@ function main() {
     process.stdout.write(`${JSON.stringify(result)}\n`);
   } else {
     console.log(
-      `${result.current} -> ${result.next} (${result.bump}, ${result.reason}, release=${result.should_release})`,
+      `${result.current} -> ${result.next} (${result.bump}, ${result.reason}, release=${result.should_release})`
     );
   }
 }

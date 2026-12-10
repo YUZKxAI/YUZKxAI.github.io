@@ -23,133 +23,144 @@ const repoCommitBase = `${repoBase}/commit/`;
     </h1>
     <p class="page-subtitle">
       <span class="i18n-zh">记录 yuzk.ai 从第一版开始的版本演进、架构变更与内容节点。</span>
-      <span class="i18n-en">Version history, architectural shifts, and content milestones of yuzk.ai starting from v1.0.0.</span>
+      <span class="i18n-en">
+        Version history, architectural shifts, and content milestones of yuzk.ai starting from
+        v1.0.0.
+      </span>
     </p>
 
     <div class="chronicle-meta">
       <span class="i18n-zh">
-        当前版本 <span class="mono">{dataset.current_version}</span> · {releases.length} 个版本 · {totalMilestones} 条记录
+        当前版本 <span class="mono">{dataset.current_version}</span> · {releases.length} 个版本 ·{' '}
+        {totalMilestones} 条记录
       </span>
       <span class="i18n-en">
         Current <span class="mono">{dataset.current_version}</span> · {releases.length}{' '}
         {releases.length === 1 ? 'release' : 'releases'} · {totalMilestones} entries
       </span>
       <p class="chronicle-auto-rule">
-        <span class="i18n-zh">遵循 SemVer（vMAJOR.MINOR.PATCH）：PR 合入 main 时由 release:* 标签优先、Conventional 标题兜底自动打 Tag 发版并同步编年史</span>
-        <span class="i18n-en">SemVer (vMAJOR.MINOR.PATCH): automatically tagged and released on merged PRs via release:* labels or Conventional PR titles</span>
+        <span class="i18n-zh">
+          遵循 SemVer（vMAJOR.MINOR.PATCH）：PR 合入 main 时由 release:* 标签优先、Conventional
+          标题兜底自动打 Tag 发版并同步编年史
+        </span>
+        <span class="i18n-en">
+          SemVer (vMAJOR.MINOR.PATCH): automatically tagged and released on merged PRs via release:*
+          labels or Conventional PR titles
+        </span>
       </p>
     </div>
   </section>
 
   <section class="chronicle-releases" aria-label="Release timeline">
-    {
-      releases.map((release) => (
-        <article class="chronicle-release" id={release.version}>
-          <header class="release-head">
-            <div class="release-top">
-              <div class="release-ver-group">
-                <span class="release-ver">{release.version}</span>
-                {release.pr_number && (
-                  <a
-                    class="release-pr"
-                    href={release.pr_url || `${repoBase}/pull/${release.pr_number}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    PR #{release.pr_number} ↗
-                  </a>
-                )}
-                {release.current && (
-                  <span class="release-current">
-                    <span class="status-dot" aria-hidden="true" />
-                    <span class="i18n-zh">当前版本</span>
-                    <span class="i18n-en">Current</span>
-                  </span>
-                )}
-              </div>
-              <span class="release-dates">{release.date_range}</span>
+    {releases.map((release) => (
+      <article class="chronicle-release" id={release.version}>
+        <header class="release-head">
+          <div class="release-top">
+            <div class="release-ver-group">
+              <span class="release-ver">{release.version}</span>
+              {release.pr_number && (
+                <a
+                  class="release-pr"
+                  href={release.pr_url || `${repoBase}/pull/${release.pr_number}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  PR #{release.pr_number} ↗
+                </a>
+              )}
+              {release.current && (
+                <span class="release-current">
+                  <span class="status-dot" aria-hidden="true" />
+                  <span class="i18n-zh">当前版本</span>
+                  <span class="i18n-en">Current</span>
+                </span>
+              )}
             </div>
-
-            <h2 class="release-title">
-              <span class="i18n-zh">{release.title_zh}</span>
-              <span class="i18n-en">{release.title_en}</span>
-            </h2>
-
-            <p class="release-summary">
-              <span class="i18n-zh">{release.summary_zh}</span>
-              <span class="i18n-en">{release.summary_en}</span>
-            </p>
-
-            <div class="release-snapshot">
-              <span class="i18n-zh">{release.snapshot_zh.join(' · ')}</span>
-              <span class="i18n-en">{release.snapshot_en.join(' · ')}</span>
-            </div>
-          </header>
-
-          <div class="timeline-list">
-            {release.milestones.map((item) => (
-              <div class="timeline-row">
-                <time class="timeline-date" datetime={item.date}>
-                  {item.date}
-                </time>
-                <div class="timeline-body">
-                  <h3 class="timeline-title">
-                    <span class="i18n-zh">{item.title_zh}</span>
-                    <span class="i18n-en">{item.title_en}</span>
-                  </h3>
-                  {(item.note_zh || item.note_en) && (
-                    <p class="timeline-note">
-                      <span class="i18n-zh">{item.note_zh}</span>
-                      <span class="i18n-en">{item.note_en}</span>
-                    </p>
-                  )}
-                  {(item.href || item.commit || item.pr_number || (item.issues && item.issues.length > 0)) && (
-                    <div class="timeline-links">
-                      {item.href && (
-                        <a class="timeline-link" href={item.href}>
-                          <span class="i18n-zh">{item.link_label_zh || '查看页面'} →</span>
-                          <span class="i18n-en">{item.link_label_en || 'View'} →</span>
-                        </a>
-                      )}
-                      {item.pr_number && (
-                        <a
-                          class="timeline-pr"
-                          href={item.pr_url || `${repoBase}/pull/${item.pr_number}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          PR #{item.pr_number} ↗
-                        </a>
-                      )}
-                      {item.issues &&
-                        item.issues.map((issueNum) => (
-                          <a
-                            class="timeline-issue"
-                            href={`${repoBase}/issues/${issueNum}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            #{issueNum} ↗
-                          </a>
-                        ))}
-                      {item.commit && (
-                        <a
-                          class="timeline-commit"
-                          href={`${repoCommitBase}${item.commit}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {item.commit} ↗
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
+            <span class="release-dates">{release.date_range}</span>
           </div>
-        </article>
-      ))
-    }
+
+          <h2 class="release-title">
+            <span class="i18n-zh">{release.title_zh}</span>
+            <span class="i18n-en">{release.title_en}</span>
+          </h2>
+
+          <p class="release-summary">
+            <span class="i18n-zh">{release.summary_zh}</span>
+            <span class="i18n-en">{release.summary_en}</span>
+          </p>
+
+          <div class="release-snapshot">
+            <span class="i18n-zh">{release.snapshot_zh.join(' · ')}</span>
+            <span class="i18n-en">{release.snapshot_en.join(' · ')}</span>
+          </div>
+        </header>
+
+        <div class="timeline-list">
+          {release.milestones.map((item) => (
+            <div class="timeline-row">
+              <time class="timeline-date" datetime={item.date}>
+                {item.date}
+              </time>
+              <div class="timeline-body">
+                <h3 class="timeline-title">
+                  <span class="i18n-zh">{item.title_zh}</span>
+                  <span class="i18n-en">{item.title_en}</span>
+                </h3>
+                {(item.note_zh || item.note_en) && (
+                  <p class="timeline-note">
+                    <span class="i18n-zh">{item.note_zh}</span>
+                    <span class="i18n-en">{item.note_en}</span>
+                  </p>
+                )}
+                {(item.href ||
+                  item.commit ||
+                  item.pr_number ||
+                  (item.issues && item.issues.length > 0)) && (
+                  <div class="timeline-links">
+                    {item.href && (
+                      <a class="timeline-link" href={item.href}>
+                        <span class="i18n-zh">{item.link_label_zh || '查看页面'} →</span>
+                        <span class="i18n-en">{item.link_label_en || 'View'} →</span>
+                      </a>
+                    )}
+                    {item.pr_number && (
+                      <a
+                        class="timeline-pr"
+                        href={item.pr_url || `${repoBase}/pull/${item.pr_number}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        PR #{item.pr_number} ↗
+                      </a>
+                    )}
+                    {item.issues &&
+                      item.issues.map((issueNum) => (
+                        <a
+                          class="timeline-issue"
+                          href={`${repoBase}/issues/${issueNum}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          #{issueNum} ↗
+                        </a>
+                      ))}
+                    {item.commit && (
+                      <a
+                        class="timeline-commit"
+                        href={`${repoCommitBase}${item.commit}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.commit} ↗
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))}
   </section>
 </BaseLayout>

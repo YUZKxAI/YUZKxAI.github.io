@@ -96,7 +96,9 @@ export default function ProjectsExplorer({ dataset }: { dataset: ProjectsDataset
       setCategory(
         qCat && (qCat === 'all' || dataset.categories.some((c) => c.id === qCat)) ? qCat : 'all'
       );
-      setKind(qKind && (qKind === 'all' || dataset.kinds.some((k) => k.id === qKind)) ? qKind : 'all');
+      setKind(
+        qKind && (qKind === 'all' || dataset.kinds.some((k) => k.id === qKind)) ? qKind : 'all'
+      );
       setSort(qSort === 'recent' ? 'recent' : 'stars');
     }
     readUrl();
@@ -108,7 +110,8 @@ export default function ProjectsExplorer({ dataset }: { dataset: ProjectsDataset
     function onKeyDown(e: KeyboardEvent) {
       const target = e.target as HTMLElement | null;
       const inInput =
-        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
       if (e.key === '/' && !inInput) {
         e.preventDefault();

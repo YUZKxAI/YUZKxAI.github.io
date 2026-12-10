@@ -73,7 +73,7 @@ async function ensureItemInProject(token, contentId) {
   const data = await graphql(
     token,
     `
-      mutation($projectId: ID!, $contentId: ID!) {
+      mutation ($projectId: ID!, $contentId: ID!) {
         addProjectV2ItemById(input: { projectId: $projectId, contentId: $contentId }) {
           item {
             id
@@ -81,7 +81,7 @@ async function ensureItemInProject(token, contentId) {
         }
       }
     `,
-    { projectId: PROJECT_ID, contentId },
+    { projectId: PROJECT_ID, contentId }
   );
   return data.addProjectV2ItemById.item.id;
 }
@@ -90,7 +90,7 @@ async function setStatus(token, itemId, optionId) {
   await graphql(
     token,
     `
-      mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
+      mutation ($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
         updateProjectV2ItemFieldValue(
           input: {
             projectId: $projectId
@@ -110,7 +110,7 @@ async function setStatus(token, itemId, optionId) {
       itemId,
       fieldId: STATUS_FIELD_ID,
       optionId,
-    },
+    }
   );
 }
 
@@ -118,7 +118,7 @@ async function setVersionText(token, itemId, versionText) {
   await graphql(
     token,
     `
-      mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $text: String!) {
+      mutation ($projectId: ID!, $itemId: ID!, $fieldId: ID!, $text: String!) {
         updateProjectV2ItemFieldValue(
           input: {
             projectId: $projectId
@@ -138,7 +138,7 @@ async function setVersionText(token, itemId, versionText) {
       itemId,
       fieldId: VERSION_FIELD_ID,
       text: versionText,
-    },
+    }
   );
 }
 
@@ -150,7 +150,7 @@ async function getLinkedIssues(token, owner, name, prNumber, prBody) {
     const prData = await graphql(
       token,
       `
-        query($owner: String!, $name: String!, $number: Int!) {
+        query ($owner: String!, $name: String!, $number: Int!) {
           repository(owner: $owner, name: $name) {
             pullRequest(number: $number) {
               closingIssuesReferences(first: 20) {
@@ -163,7 +163,7 @@ async function getLinkedIssues(token, owner, name, prNumber, prBody) {
           }
         }
       `,
-      { owner, name, number: prNumber },
+      { owner, name, number: prNumber }
     );
     const nodes = prData?.repository?.pullRequest?.closingIssuesReferences?.nodes || [];
     for (const node of nodes) {
@@ -178,7 +178,7 @@ async function getLinkedIssues(token, owner, name, prNumber, prBody) {
       const issueData = await graphql(
         token,
         `
-          query($owner: String!, $name: String!, $number: Int!) {
+          query ($owner: String!, $name: String!, $number: Int!) {
             repository(owner: $owner, name: $name) {
               issue(number: $number) {
                 id
@@ -187,7 +187,7 @@ async function getLinkedIssues(token, owner, name, prNumber, prBody) {
             }
           }
         `,
-        { owner, name, number: num },
+        { owner, name, number: num }
       );
       const issue = issueData?.repository?.issue;
       if (issue?.id) byId.set(issue.number, issue.id);
@@ -252,7 +252,7 @@ async function main() {
       console.log(`Issue #${issue.number} -> In Progress`);
     }
     appendSummary(
-      `- Project #1: Linked issues (${issues.map((i) => `#${i.number}`).join(', ')}) → **In Progress**`,
+      `- Project #1: Linked issues (${issues.map((i) => `#${i.number}`).join(', ')}) → **In Progress**`
     );
     return;
   }

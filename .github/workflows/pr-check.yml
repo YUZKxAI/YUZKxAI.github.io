@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run Prettier format check
+        run: npm run format:check
+
       - name: Run SemVer calculator self-tests
         run: npm run test:version
 

@@ -64,7 +64,8 @@ const UI = {
     searchAria: 'Search theories, authors, or keywords',
     bannerTitlePrefix: 'Topic · Agent Orchestration (',
     bannerTitleSuffix: ' Papers, Engineering Essays & Protocols)',
-    bannerDesc: 'Harness Engineering · Context Engineering · Multi-Agent Systems · Architecture · Protocols · Planning',
+    bannerDesc:
+      'Harness Engineering · Context Engineering · Multi-Agent Systems · Architecture · Protocols · Planning',
     enterTopicBtn: 'Open Topic →',
     dossierTitle: 'Agent Orchestration Special Topic',
     dossierDesc:
@@ -127,7 +128,8 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
     if (nextDomain !== 'all') url.searchParams.set('domain', nextDomain);
     else url.searchParams.delete('domain');
 
-    if (nextDomain === 'agents' && nextSubtopic !== 'all') url.searchParams.set('subtopic', nextSubtopic);
+    if (nextDomain === 'agents' && nextSubtopic !== 'all')
+      url.searchParams.set('subtopic', nextSubtopic);
     else url.searchParams.delete('subtopic');
 
     if (nextSort !== 'desc') url.searchParams.set('sort', nextSort);
@@ -155,10 +157,14 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
       const qEntry = params.get('entry');
 
       const nextDomain =
-        qDomain && (qDomain === 'all' || dataset.domains.some((d) => d.id === qDomain)) ? qDomain : 'all';
+        qDomain && (qDomain === 'all' || dataset.domains.some((d) => d.id === qDomain))
+          ? qDomain
+          : 'all';
       setDomain(nextDomain);
       setSubtopic(
-        nextDomain === 'agents' && qSub && (qSub === 'all' || dataset.subtopics.some((s) => s.id === qSub))
+        nextDomain === 'agents' &&
+          qSub &&
+          (qSub === 'all' || dataset.subtopics.some((s) => s.id === qSub))
           ? qSub
           : 'all'
       );
@@ -174,7 +180,8 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
     function onKeyDown(e: KeyboardEvent) {
       const target = e.target as HTMLElement | null;
       const inInput =
-        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
       if (e.key === '/' && !inInput && !entryId) {
         e.preventDefault();
@@ -447,7 +454,11 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
           >
             <span className="pager-dir">{dict.prevLabel}</span>
             <span className="pager-title">
-              {pager.prev ? (lang === 'zh' ? pager.prev.title_zh : pager.prev.title_en) : dict.noneLabel}
+              {pager.prev
+                ? lang === 'zh'
+                  ? pager.prev.title_zh
+                  : pager.prev.title_en
+                : dict.noneLabel}
             </span>
           </button>
 
@@ -601,7 +612,11 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
           <aside className="topic-dossier">
             <h2 className="topic-dossier-title">{dict.dossierTitle}</h2>
             <p className="topic-dossier-desc">{dict.dossierDesc}</p>
-            <div className="subtopic-tabs" role="tablist" aria-label="Agent orchestration subtopics">
+            <div
+              className="subtopic-tabs"
+              role="tablist"
+              aria-label="Agent orchestration subtopics"
+            >
               <button
                 type="button"
                 role="tab"
@@ -640,7 +655,8 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
         )}
 
         <div className="catalog-status">
-          {dict.showingPrefix} {entries.length} {dict.showingMid} {filtered.length} {dict.showingUnit}
+          {dict.showingPrefix} {entries.length} {dict.showingMid} {filtered.length}{' '}
+          {dict.showingUnit}
         </div>
 
         {filtered.length === 0 ? (
@@ -683,8 +699,12 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                   </div>
 
                   <h2 className="post-title">{lang === 'zh' ? entry.title_zh : entry.title_en}</h2>
-                  <p className="post-alt-title">{lang === 'zh' ? entry.title_en : entry.title_zh}</p>
-                  <p className="post-summary">{lang === 'zh' ? entry.summary_zh : entry.summary_en}</p>
+                  <p className="post-alt-title">
+                    {lang === 'zh' ? entry.title_en : entry.title_zh}
+                  </p>
+                  <p className="post-summary">
+                    {lang === 'zh' ? entry.summary_zh : entry.summary_en}
+                  </p>
 
                   <div className="post-foot">
                     <p className="post-scope">
