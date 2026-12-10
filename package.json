@@ -10,9 +10,12 @@
     "check": "astro check && tsc --noEmit",
     "chronicle": "node scripts/generate-chronicle.mjs",
     "sync-data": "node scripts/sync-data.mjs",
-    "format": "prettier --write \"src/**/*.{astro,ts,tsx,css}\" \"scripts/**/*.mjs\" astro.config.mjs",
-    "format:check": "prettier --check \"src/**/*.{astro,ts,tsx,css}\" \"scripts/**/*.mjs\" astro.config.mjs",
-    "test:version": "node scripts/compute-next-version.mjs --test"
+    "format": "prettier --write \"src/**/*.{astro,ts,tsx,css}\" \"scripts/**/*.mjs\" \"tests/**/*.ts\" astro.config.mjs playwright.config.ts",
+    "format:check": "prettier --check \"src/**/*.{astro,ts,tsx,css}\" \"scripts/**/*.mjs\" \"tests/**/*.ts\" astro.config.mjs playwright.config.ts",
+    "test:version": "node scripts/compute-next-version.mjs --test",
+    "test:rust": "cargo fmt --manifest-path tools/yuzk-check/Cargo.toml --all -- --check && cargo clippy --manifest-path tools/yuzk-check/Cargo.toml --all-targets -- -D warnings && cargo test --manifest-path tools/yuzk-check/Cargo.toml --all-targets",
+    "validate:data": "cargo run --manifest-path tools/yuzk-check/Cargo.toml -- validate --data-dir src/data",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",
@@ -23,6 +26,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",

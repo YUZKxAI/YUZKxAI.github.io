@@ -1,0 +1,85 @@
+name: Sync Projects Metadata
+
+on:
+  schedule:
+    # Mondays at 10:00 Asia/Shanghai (02:00 UTC)
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-projects-meta
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/yuzk-check
+
+      - name: Refresh project metadata from GitHub API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/sync-projects-meta.mjs --report /tmp/meta-report.md
+
+      - name: Append report to job summary
+        run: cat /tmp/meta-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Detect changes
+        id: diff
+        run: |
+          if git diff --quiet src/data/projects.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate updated dataset schema
+        if: steps.diff.outputs.changed == 'true'
+        run: cargo run --manifest-path tools/yuzk-check/Cargo.toml -- validate --data-dir src/data
+
+      - name: Create or update PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="content/sync-projects-meta"
+          TITLE="content(projects): refresh open-source repository metadata"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add src/data/projects.json
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --repo "${{ github.repository }}" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --repo "${{ github.repository }}" --body-file /tmp/meta-report.md
+          else
+            gh pr create --repo "${{ github.repository }}" \
+              --base main \
+              --head "$BRANCH" \
+              --label content \
+              --title "$TITLE" \
+              --body-file /tmp/meta-report.md
+          fi

@@ -1,0 +1,138 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const ROUTES = ['/', '/theories/', '/projects/', '/agents/', '/chronicle/', '/404.html'];
+
+async function stubExternalFonts(page: Page) {
+  await page.route('https://fonts.googleapis.com/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/css', body: '' })
+  );
+  await page.route('https://fonts.gstatic.com/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'font/woff2', body: '' })
+  );
+}
+
+function attachConsoleGuards(page: Page) {
+  const errors: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      errors.push(`console.error: ${msg.text()}`);
+    }
+  });
+  page.on('pageerror', (err) => {
+    errors.push(`pageerror: ${err.message}`);
+  });
+  return errors;
+}
+
+test.describe('Desktop 780px column & 60px header', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  for (const route of ROUTES) {
+    test(`layout and zero console errors on ${route}`, async ({ page }) => {
+      await stubExternalFonts(page);
+      const errors = attachConsoleGuards(page);
+
+      const response = await page.goto(route, { waitUntil: 'networkidle' });
+      expect(response?.status()).toBe(200);
+
+      const metrics = await page.evaluate(() => {
+        const header = document.querySelector('header.site-header');
+        const headerContainer = document.querySelector('header.site-header .container');
+        const mainContainer = document.querySelector('main#main > .container');
+        const footerContainer = document.querySelector('footer.site-footer .container');
+        const mobileNav = document.querySelector('.mobile-nav');
+
+        const rect = (el: Element | null) => {
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { width: r.width, height: r.height, left: r.left };
+        };
+
+        return {
+          headerRect: rect(header),
+          headerContainerRect: rect(headerContainer),
+          mainContainerRect: rect(mainContainer),
+          footerContainerRect: rect(footerContainer),
+          mobileNavDisplay: mobileNav ? getComputedStyle(mobileNav).display : null,
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        };
+      });
+
+      expect(metrics.headerRect).not.toBeNull();
+      expect(Math.abs(metrics.headerRect!.height - 60)).toBeLessThanOrEqual(1);
+
+      expect(metrics.headerContainerRect).not.toBeNull();
+      expect(metrics.mainContainerRect).not.toBeNull();
+      expect(metrics.footerContainerRect).not.toBeNull();
+
+      expect(Math.abs(metrics.headerContainerRect!.width - 780)).toBeLessThanOrEqual(1);
+      expect(Math.abs(metrics.mainContainerRect!.width - 780)).toBeLessThanOrEqual(1);
+      expect(Math.abs(metrics.footerContainerRect!.width - 780)).toBeLessThanOrEqual(1);
+
+      expect(
+        Math.abs(metrics.headerContainerRect!.left - metrics.mainContainerRect!.left)
+      ).toBeLessThanOrEqual(1);
+      expect(
+        Math.abs(metrics.footerContainerRect!.left - metrics.mainContainerRect!.left)
+      ).toBeLessThanOrEqual(1);
+
+      expect(metrics.mobileNavDisplay).toBe('none');
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth);
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test.describe('Mobile 390px responsiveness', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  for (const route of ROUTES) {
+    test(`zero horizontal overflow & visible mobile-nav on ${route}`, async ({ page }) => {
+      await stubExternalFonts(page);
+      const errors = attachConsoleGuards(page);
+
+      await page.goto(route, { waitUntil: 'networkidle' });
+
+      const metrics = await page.evaluate(() => {
+        const mobileNav = document.querySelector('.mobile-nav');
+        const mobileNavRect = mobileNav ? mobileNav.getBoundingClientRect() : null;
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          mobileNavDisplay: mobileNav ? getComputedStyle(mobileNav).display : null,
+          mobileNavHeight: mobileNavRect?.height ?? 0,
+          mobileNavRight: mobileNavRect?.right ?? 0,
+        };
+      });
+
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(390);
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth);
+      expect(metrics.mobileNavDisplay).not.toBe('none');
+      expect(metrics.mobileNavHeight).toBeGreaterThan(0);
+      expect(metrics.mobileNavRight).toBeLessThanOrEqual(390.5);
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test('toggles language/theme and serves /llms.txt', async ({ page, request }) => {
+  await stubExternalFonts(page);
+  const errors = attachConsoleGuards(page);
+
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('data-lang', 'zh');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  await page.click('#langToggle');
+  await expect(page.locator('html')).toHaveAttribute('data-lang', 'en');
+
+  await page.click('#themeToggle');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  const llmsRes = await request.get('/llms.txt');
+  expect(llmsRes.status()).toBe(200);
+  const llmsBody = await llmsRes.text();
+  expect(llmsBody).toContain('YUZK.AI');
+  expect(errors).toEqual([]);
+});
