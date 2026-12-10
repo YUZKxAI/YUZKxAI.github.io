@@ -107,4 +107,39 @@ const { active } = Astro.props;
       </div>
     </nav>
   </div>
+
+  <nav class="mobile-nav" aria-label="Mobile primary">
+    <a
+      class={`mobile-nav-link${active === 'theories' ? ' is-active' : ''}`}
+      href="/theories/"
+      aria-current={active === 'theories' ? 'page' : undefined}
+    >
+      <span class="i18n-zh">理论集</span>
+      <span class="i18n-en">Theories</span>
+    </a>
+    <a
+      class={`mobile-nav-link${active === 'projects' ? ' is-active' : ''}`}
+      href="/projects/"
+      aria-current={active === 'projects' ? 'page' : undefined}
+    >
+      <span class="i18n-zh">开源库</span>
+      <span class="i18n-en">Open Source</span>
+    </a>
+    <a
+      class={`mobile-nav-link${active === 'agents' ? ' is-active' : ''}`}
+      href="/agents/"
+      aria-current={active === 'agents' ? 'page' : undefined}
+    >
+      <span class="i18n-zh">角色库</span>
+      <span class="i18n-en">Roles</span>
+    </a>
+    <a
+      class={`mobile-nav-link${active === 'chronicle' ? ' is-active' : ''}`}
+      href="/chronicle/"
+      aria-current={active === 'chronicle' ? 'page' : undefined}
+    >
+      <span class="i18n-zh">编年史</span>
+      <span class="i18n-en">Chronicle</span>
+    </a>
+  </nav>
 </header>

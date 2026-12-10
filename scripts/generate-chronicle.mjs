@@ -61,7 +61,7 @@ function firstParagraph(body) {
   if (!body) return '';
   const filteredLines = body
     .split('\n')
-    .filter((line) => !/^\s*(PR|URL|Bump|Issues):\s*/i.test(line));
+    .filter((line) => !/^\s*(PR|URL|Bump|Issues|Co-authored-by|Signed-off-by):\s*/i.test(line));
   const cleaned = filteredLines
     .join('\n')
     .replace(/\s*\[chronicle\]\s*/gi, ' ')
