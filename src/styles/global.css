@@ -335,6 +335,24 @@ kbd {
    Living Frontpage & About Monograph Sections
    ============================================================================ */
 
+.home-topbar {
+  padding: 28px 0 18px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-index {
+  padding-top: 40px;
+}
+
 .home-masthead {
   padding: 52px 0 36px;
   border-bottom: 1px solid var(--hairline);
@@ -2293,7 +2311,25 @@ a.contact-value:hover {
     display: none;
   }
 
-  .home-masthead {
+  .home-topbar {
+  padding: 28px 0 18px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-index {
+  padding-top: 40px;
+}
+
+.home-masthead {
     padding: 34px 0 26px;
   }
 

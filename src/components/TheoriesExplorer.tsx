@@ -9,7 +9,7 @@ const UI = {
   zh: {
     pageTitle: 'AI 理论集',
     pageSubtitle:
-      '从底层模型架构、推理对齐、多模态、系统优化、记忆检索、Agent 编排到应用落地的 7 层全景 AI 理论笔记，点击任意篇目进入整页阅读。',
+      '按基础架构、推理对齐、多模态、系统推理、记忆检索、Agent 编排与应用落地整理，点击任意条目阅读全文与引用。',
     allDomain: '全部',
     allSubtopic: '全部主题',
     sortDesc: '年份新→旧',
@@ -22,7 +22,7 @@ const UI = {
     enterTopicBtn: '进入专题 →',
     dossierTitle: 'Agent 编排系统专题',
     dossierDesc:
-      '系统梳理 2022–2026 年 Agent 编排领域的学术论文、一线工程实践与开放协议，默认按发布时间从新到旧排列，覆盖 Harness 工程、上下文工程、多代理协作、核心架构与标准化协议。',
+      '整理 2022–2026 年 Agent 编排相关的论文、工程文章与协议，默认按发布时间从新到旧排列。',
     emptyTitle: '没有找到匹配的 AI 理论条目',
     emptyDesc: '试试切换研究领域或清空搜索关键词。',
     resetFilters: '重置筛选',

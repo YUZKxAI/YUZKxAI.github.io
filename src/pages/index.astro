@@ -34,49 +34,29 @@ function formatStars(n: number): string {
 ---
 
 <BaseLayout
-  title="YUZK.AI — AI 工程笔记、开源清单与角色规范"
-  titleEn="YUZK.AI — AI Engineering Notes, Open Source & Agent Specs"
-  description="余泽楷（Yu Zekai）维护的 AI 工程公开档案：AI 理论集、AI Agent 开源库与 Agent 角色库。"
+  title="YUZK.AI"
+  titleEn="YUZK.AI"
+  description="AI 理论整理、AI Agent 开源项目与角色提示词索引。"
   active="home"
 >
-  <!-- Compact Editorial Masthead -->
-  <section id="top" class="home-masthead">
-    <h1 class="home-masthead-title">
-      <span class="i18n-zh">AI 工程笔记、开源清单与角色规范。</span>
-      <span class="i18n-en">AI engineering notes, open-source directory, and agent specs.</span>
-    </h1>
-
-    <p class="home-byline">
-      <span class="i18n-zh">
-        由余泽楷维护的公开档案——独立全栈开发者，正在构建私域电商 AI 软件系统。
-      </span>
-      <span class="i18n-en">
-        A public engineering archive curated by Yu Zekai — independent full-stack engineer building AI software for private-domain e-commerce.
-      </span>
-      <a class="byline-link" href="/about/">
-        <span class="i18n-zh">关于与联系 →</span>
-        <span class="i18n-en">About &amp; Contact →</span>
-      </a>
-    </p>
-
-    <div class="masthead-bar">
-      <div class="opening-meta">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span class="i18n-zh">YUZK.AI · {theoriesCount} 篇理论 · {projectsCount} 个项目 · {rolesCount} 个角色</span>
-        <span class="i18n-en">YUZK.AI · {theoriesCount} essays · {projectsCount} repos · {rolesCount} roles</span>
-      </div>
-      <div class="opening-keys hide-sm">
-        <span><kbd>T</kbd> <span class="i18n-zh">主题</span><span class="i18n-en">Theme</span></span>
-        <span><kbd>L</kbd> <span class="i18n-zh">语言</span><span class="i18n-en">Lang</span></span>
-      </div>
+  <!-- Quiet Single-Line Status Strip -->
+  <section id="top" class="home-topbar">
+    <div class="opening-meta">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="i18n-zh">YUZK.AI · {theoriesCount} 篇理论 · {projectsCount} 个项目 · {rolesCount} 个角色</span>
+      <span class="i18n-en">YUZK.AI · {theoriesCount} essays · {projectsCount} repos · {rolesCount} roles</span>
+    </div>
+    <div class="opening-keys hide-sm">
+      <span><kbd>T</kbd> <span class="i18n-zh">主题</span><span class="i18n-en">Theme</span></span>
+      <span><kbd>L</kbd> <span class="i18n-zh">语言</span><span class="i18n-en">Lang</span></span>
     </div>
   </section>
 
-  <!-- Chapter 1: Public Index -->
-  <section id="index" class="chapter">
-    <h2 class="chapter-title">
-      <span class="i18n-zh">公开档案</span><span class="i18n-en">Public Index</span>
-    </h2>
+  <!-- Chapter 1: Directory Index -->
+  <section id="index" class="chapter chapter-index">
+    <h1 class="chapter-title">
+      <span class="i18n-zh">目录</span><span class="i18n-en">Index</span>
+    </h1>
 
     <div class="index-list">
       <article class="index-row">
@@ -90,16 +70,12 @@ function formatStars(n: number): string {
           <span class="index-row-arrow" aria-hidden="true">→</span>
         </a>
         <p class="index-row-desc">
-          <span class="i18n-zh">
-            从基础架构、推理对齐、多模态、系统推理、记忆检索、Agent 编排到应用落地的 7 层全景笔记，附论文、网址与开源仓库引用。
-          </span>
-          <span class="i18n-en">
-            A 7-layer map from foundational architecture, reasoning, multimodal, systems, memory, and agent orchestration to production apps — with original paper, website, and repository citations.
-          </span>
+          <span class="i18n-zh">按 7 个领域整理的 AI 论文、技术文章与原始引用。</span>
+          <span class="i18n-en">AI papers, technical notes, and source citations organized across 7 domains.</span>
         </p>
         <div class="index-shortcuts">
           <a class="index-chip" href="/theories/?domain=agents">
-            <span class="i18n-zh">Agent 编排专题 ({agentTopicCount})</span>
+            <span class="i18n-zh">Agent 编排 ({agentTopicCount})</span>
             <span class="i18n-en">Agent Orchestration ({agentTopicCount})</span>
           </a>
           <a class="index-chip" href="/theories/?domain=agents&subtopic=harness">
@@ -122,12 +98,8 @@ function formatStars(n: number): string {
           <span class="index-row-arrow" aria-hidden="true">→</span>
         </a>
         <p class="index-row-desc">
-          <span class="i18n-zh">
-            严选活跃且经一线工程检验的 AI Agent 开源生态：编码代理、编排框架、SKILL.md 技能包、MCP 插件、沙箱浏览器、记忆引擎与评测网关。
-          </span>
-          <span class="i18n-en">
-            Curated, active open-source AI Agent runtimes, orchestration frameworks, SKILL.md packs, MCP servers, sandboxes, memory engines, and eval gateways.
-          </span>
+          <span class="i18n-zh">收录编码代理、编排框架、技能规范、MCP 插件、沙箱、记忆检索与评测相关开源仓库。</span>
+          <span class="i18n-en">Open-source coding agents, orchestration frameworks, skill specs, MCP servers, sandboxes, memory, and eval tools.</span>
         </p>
         <div class="index-shortcuts">
           <a class="index-chip" href="/projects/?category=coding-agents">
@@ -156,17 +128,9 @@ function formatStars(n: number): string {
           <span class="index-row-arrow" aria-hidden="true">→</span>
         </a>
         <p class="index-row-desc">
-          <span class="i18n-zh">
-            面向私域电商、全栈研发与产品商业的结构化 System Prompt 规范，严格五段式约束，支持 Markdown / Cursor .mdc / JSON / YAML 一键导出。
-          </span>
-          <span class="i18n-en">
-            Structured five-section System Prompt specs for private-domain commerce, full-stack engineering, and product strategy — with Markdown, Cursor .mdc, JSON, and YAML export.
-          </span>
+          <span class="i18n-zh">常用 Agent 角色提示词整理，支持检索与 Markdown / .mdc / JSON / YAML 导出。</span>
+          <span class="i18n-en">Collected agent role prompts with search and Markdown / Cursor .mdc / JSON / YAML export.</span>
         </p>
-        <div class="index-shortcuts index-meta-line">
-          <span class="i18n-zh">私域电商 · 全栈研发 · 产品商业 · Markdown / .mdc / JSON / YAML</span>
-          <span class="i18n-en">Private-Domain Commerce · Full-Stack Engineering · Product Strategy · Markdown / .mdc / JSON / YAML</span>
-        </div>
       </article>
     </div>
   </section>
@@ -175,7 +139,7 @@ function formatStars(n: number): string {
   <section id="recent" class="chapter">
     <div class="chapter-head">
       <h2 class="chapter-title">
-        <span class="i18n-zh">近期收录</span><span class="i18n-en">Recent Notes</span>
+        <span class="i18n-zh">最近收录</span><span class="i18n-en">Recent</span>
       </h2>
       <a class="chapter-more" href="/theories/">
         <span class="i18n-zh">全部 {theoriesCount} 篇 →</span>
@@ -212,11 +176,11 @@ function formatStars(n: number): string {
     </div>
   </section>
 
-  <!-- Chapter 3: Selected Open Source -->
-  <section id="featured-repos" class="chapter">
+  <!-- Chapter 3: Open Source -->
+  <section id="featured-repos" class="chapter chapter-last">
     <div class="chapter-head">
       <h2 class="chapter-title">
-        <span class="i18n-zh">开源精选</span><span class="i18n-en">Selected Open Source</span>
+        <span class="i18n-zh">开源项目</span><span class="i18n-en">Open Source</span>
       </h2>
       <a class="chapter-more" href="/projects/">
         <span class="i18n-zh">全部 {projectsCount} 个项目 →</span>
@@ -255,45 +219,6 @@ function formatStars(n: number): string {
           </a>
         ))
       }
-    </div>
-  </section>
-
-  <!-- Minimal Colophon Strip -->
-  <section id="colophon" class="chapter chapter-last">
-    <div class="colophon-strip">
-      <div class="colophon-row">
-        <span class="colophon-key">
-          <span class="i18n-zh">正在构建</span><span class="i18n-en">Building</span>
-        </span>
-        <div class="colophon-val">
-          <a class="colophon-link" href="/about/">
-            <span class="i18n-zh">私域电商 AI 软件系统 →</span>
-            <span class="i18n-en">Private-Domain E-Commerce AI System →</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="colophon-row">
-        <span class="colophon-key">
-          <span class="i18n-zh">关于与联系</span><span class="i18n-en">About &amp; Contact</span>
-        </span>
-        <div class="colophon-val">
-          <a class="colophon-link" href="/about/">
-            <span class="i18n-zh">关于余泽楷</span><span class="i18n-en">About Yu Zekai</span>
-          </a>
-          <span class="dot-sep" aria-hidden="true">·</span>
-          <a class="colophon-link mono" href="mailto:dev@yuzk.ai">dev@yuzk.ai</a>
-          <span class="dot-sep" aria-hidden="true">·</span>
-          <a
-            class="colophon-link mono"
-            href="https://github.com/YUZKxAI"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            github.com/YUZKxAI
-          </a>
-        </div>
-      </div>
     </div>
   </section>
 </BaseLayout>

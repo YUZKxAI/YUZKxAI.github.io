@@ -8,7 +8,7 @@ const UI = {
   zh: {
     pageTitle: 'AI Agent 开源库',
     pageSubtitle:
-      '严选真正活跃且经一线工程检验的 AI Agent 开源生态：编码代理、编排框架、Agent Skills 技能包、MCP 插件服务、安全沙箱、记忆引擎与评测网关。',
+      '收录 AI Agent 相关的开源项目：编码代理、编排框架、Agent Skills 技能包、MCP 插件、沙箱、记忆检索与评测工具。',
     allCategory: '全部',
     allKind: '全部形态',
     sortStars: '星标高→低',

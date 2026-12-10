@@ -1,4 +1,4 @@
-export type NavSection = 'home' | 'agents' | 'theories' | 'projects' | 'about';
+export type NavSection = 'home' | 'agents' | 'theories' | 'projects';
 
 export interface RoleCategory {
   id: string;

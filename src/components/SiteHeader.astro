@@ -18,13 +18,6 @@ const { active } = Astro.props;
 
     <nav class="site-nav" aria-label="Primary">
       <a
-        class={`nav-link${active === 'agents' ? ' is-active' : ''}`}
-        href="/agents/"
-        aria-current={active === 'agents' ? 'page' : undefined}
-      >
-        <span class="i18n-zh">角色库</span><span class="i18n-en">Roles</span>
-      </a>
-      <a
         class={`nav-link${active === 'theories' ? ' is-active' : ''}`}
         href="/theories/"
         aria-current={active === 'theories' ? 'page' : undefined}
@@ -39,11 +32,11 @@ const { active } = Astro.props;
         <span class="i18n-zh">开源库</span><span class="i18n-en">Open Source</span>
       </a>
       <a
-        class={`nav-link${active === 'about' ? ' is-active' : ''}`}
-        href="/about/"
-        aria-current={active === 'about' ? 'page' : undefined}
+        class={`nav-link${active === 'agents' ? ' is-active' : ''}`}
+        href="/agents/"
+        aria-current={active === 'agents' ? 'page' : undefined}
       >
-        <span class="i18n-zh">关于</span><span class="i18n-en">About</span>
+        <span class="i18n-zh">角色库</span><span class="i18n-en">Roles</span>
       </a>
 
       <div class="nav-controls">

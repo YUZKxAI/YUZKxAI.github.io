@@ -9,7 +9,7 @@ const UI = {
   zh: {
     pageTitle: 'Agent 角色库',
     pageSubtitle:
-      '面向私域电商、全栈研发与产品商业的结构化 System Prompt 规范。按角色定位、核心准则、工作流、输出格式与边界禁忌编写，支持点击展开阅读、多格式切换与一键导出。',
+      '常用 Agent 角色提示词整理，按角色定位、核心准则、工作流、输出格式与边界禁忌组织，支持检索与多格式导出。',
     allCategory: '全部',
     searchPlaceholder: '按角色名、标签或正文关键词搜索… [/]',
     searchAria: '搜索角色、标签或正文关键词',
