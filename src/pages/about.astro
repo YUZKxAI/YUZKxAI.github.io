@@ -13,135 +13,57 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
 <BaseLayout
   title="关于 — YUZK.AI · 余泽楷"
   titleEn="About — YUZK.AI · Yu Zekai"
-  description="关于余泽楷（Yu Zekai）：独立全栈开发者，专注以 AI 原生工程方式构建私域电商软件系统。"
+  description="余泽楷（Yu Zekai）的个人站点说明、开源工具清单与联系方式。"
   active="about"
 >
-  <!-- Chapter 1: Editorial Intro & Facts -->
+  <!-- Chapter 1: About Intro & Facts -->
   <section id="top" class="about-hero">
     <h1 class="about-title">
-      <span class="i18n-zh">关于余泽楷，以及 YUZK.AI。</span>
-      <span class="i18n-en">About Yu Zekai, and YUZK.AI.</span>
+      <span class="i18n-zh">关于</span>
+      <span class="i18n-en">About</span>
     </h1>
 
     <div class="about-lead">
       <p>
         <span class="i18n-zh">
-          我是余泽楷（Yu Zekai），一名独立全栈开发者，专注以 AI 原生工程方式构建业务软件。目前正集中精力打造一套私域电商 AI 软件系统——把高频琐碎的客户会话、商品权益匹配与复购跟进，收敛成安静、确定、随时可人工接管的生产工作流。
+          余泽楷（Yu Zekai），独立全栈开发者，目前在做私域电商 AI 软件系统。建这个网站没有复杂的目的，只是把在做的方向，以及日常整理的 AI 理论、开源项目与 Agent 角色提示词公开放在这里。
         </span>
         <span class="i18n-en">
-          I’m Yu Zekai, an independent full-stack engineer building AI-native business software. Right now I’m focused on an AI software system for private-domain e-commerce — turning high-frequency customer threads, catalog logic, and retention follow-ups into calm, deterministic workflows with clear human handoff.
-        </span>
-      </p>
-
-      <p>
-        <span class="i18n-zh">
-          我不相信“套一个聊天框就能重构行业”。真正决定 AI 能否进入日常生意的，往往不是模型本身，而是模型外层的工程约束：上下文如何组织、状态如何可追踪、高危边界如何兜底、人在哪一步接管。这也是我持续维护这个公开站点的原因。
-        </span>
-        <span class="i18n-en">
-          I don’t believe slapping a chat window onto legacy workflows transforms anything. What actually determines whether AI works inside daily operations isn’t raw model IQ — it’s the engineering harness around it: how context is curated, how state stays observable, where hard guardrails hold, and when humans step in. That conviction drives everything published on this site.
+          Yu Zekai, an independent full-stack developer currently working on an AI software system for private-domain e-commerce. No complex agenda behind this site — just a public place for what I’m working on alongside the AI theories, open-source projects, and agent prompts I organize.
         </span>
       </p>
     </div>
 
     <dl class="about-facts">
       <div class="about-fact">
-        <dt><span class="i18n-zh">身份</span><span class="i18n-en">Role</span></dt>
-        <dd><span class="i18n-zh">独立全栈开发者</span><span class="i18n-en">Independent Full-Stack</span></dd>
+        <dt><span class="i18n-zh">姓名</span><span class="i18n-en">Name</span></dt>
+        <dd><span class="i18n-zh">余泽楷</span><span class="i18n-en">Yu Zekai</span></dd>
       </div>
       <div class="about-fact">
-        <dt><span class="i18n-zh">主线</span><span class="i18n-en">Focus</span></dt>
-        <dd><span class="i18n-zh">私域电商 AI 系统</span><span class="i18n-en">Private-Domain AI</span></dd>
+        <dt><span class="i18n-zh">方向</span><span class="i18n-en">Focus</span></dt>
+        <dd><span class="i18n-zh">私域电商 AI 软件系统</span><span class="i18n-en">Private-Domain E-Commerce AI</span></dd>
       </div>
       <div class="about-fact">
-        <dt><span class="i18n-zh">坐标</span><span class="i18n-en">Base</span></dt>
-        <dd><span class="i18n-zh">中国 · UTC+8</span><span class="i18n-en">China · UTC+8</span></dd>
+        <dt><span class="i18n-zh">时区</span><span class="i18n-en">Timezone</span></dt>
+        <dd>UTC+8</dd>
       </div>
       <div class="about-fact">
-        <dt><span class="i18n-zh">联络</span><span class="i18n-en">Direct</span></dt>
+        <dt><span class="i18n-zh">邮箱</span><span class="i18n-en">Email</span></dt>
         <dd><a class="mono" href="#contact">dev@yuzk.ai</a></dd>
       </div>
     </dl>
   </section>
 
-  <!-- Chapter 2: What I'm Building -->
-  <section id="building" class="chapter">
+  <!-- Chapter 2: On This Site -->
+  <section id="site" class="chapter">
     <h2 class="chapter-title">
-      <span class="i18n-zh">正在构建</span><span class="i18n-en">What I’m Building</span>
+      <span class="i18n-zh">站点内容</span><span class="i18n-en">On This Site</span>
     </h2>
-
-    <div class="about-focus">
-      <div class="about-focus-head">
-        <h3 class="about-focus-name">
-          <span class="i18n-zh">私域电商 AI 软件系统</span>
-          <span class="i18n-en">Private-Domain E-Commerce AI System</span>
-        </h3>
-        <span class="about-focus-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="i18n-zh">开发中</span><span class="i18n-en">In Progress</span>
-        </span>
-      </div>
-
-      <p class="about-focus-copy">
-        <span class="i18n-zh">
-          一套面向私域运营团队的一体化 AI 业务工作台。目标不是替代人陪聊，而是把客户意图分诊、复杂商品与会员权益校验、定时复购触达做成每一步都可审计、可编辑、可人工接管的生产系统。
-        </span>
-        <span class="i18n-en">
-          An integrated operational workbench for private-domain commerce teams. Instead of pretending to be an unconstrained chatbot, it structures customer intent routing, catalog and entitlement checks, and retention outreach into auditable, editable workflows with instant human takeover.
-        </span>
-      </p>
-
-      <dl class="dossier-ledger">
-        <div class="ledger-row">
-          <dt><span class="i18n-zh">核心问题</span><span class="i18n-en">Problem</span></dt>
-          <dd>
-            <span class="i18n-zh">私域咨询高频且商品权益规则复杂，纯对话机器人容易幻觉越界，而纯人工重复跟进成本过高。</span>
-            <span class="i18n-en">High-frequency customer threads meet complex SKU and promo rules — naive bots hallucinate, while pure manual follow-up burns team bandwidth.</span>
-          </dd>
-        </div>
-        <div class="ledger-row">
-          <dt><span class="i18n-zh">产品形态</span><span class="i18n-en">Shape</span></dt>
-          <dd>
-            <span class="i18n-zh">确定性状态流 + 轻量人工审批台 + 结构化意图路由与客户记忆层。</span>
-            <span class="i18n-en">Deterministic state pipelines + lightweight human approval console + structured intent router and customer memory layer.</span>
-          </dd>
-        </div>
-        <div class="ledger-row">
-          <dt><span class="i18n-zh">工程方式</span><span class="i18n-en">Delivery</span></dt>
-          <dd>
-            <span class="i18n-zh">AI 原生全栈研发，从视觉系统、交互工作台到 Go / Rust 后端端到端独立交付。</span>
-            <span class="i18n-en">AI-native full-stack engineering — shipped end-to-end from interface system to Go / Rust backend services.</span>
-          </dd>
-        </div>
-        <div class="ledger-row">
-          <dt><span class="i18n-zh">当前阶段</span><span class="i18n-en">Stage</span></dt>
-          <dd>
-            <span class="i18n-zh">核心架构、多意图路由与复购业务流持续迭代打磨中。</span>
-            <span class="i18n-en">Active iteration across core workflow engine, intent triage, and retention pipelines.</span>
-          </dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Chapter 3: Why This Archive Exists -->
-  <section id="archive" class="chapter">
-    <h2 class="chapter-title">
-      <span class="i18n-zh">为什么维护 YUZK.AI</span><span class="i18n-en">Why This Archive Exists</span>
-    </h2>
-
-    <p class="archive-intro">
-      <span class="i18n-zh">
-        这个站不仅是公开记录，也是我做软件研发时的三条工程输入与沉淀闭环：
-      </span>
-      <span class="i18n-en">
-        More than a portfolio, this site is the public half of a three-part engineering loop that directly feeds my product work:
-      </span>
-    </p>
 
     <div class="archive-loop">
       <div class="archive-row">
         <span class="archive-verb">
-          <span class="i18n-zh">读清底层</span><span class="i18n-en">Read</span>
+          <span class="i18n-zh">理论集</span><span class="i18n-en">Theories</span>
         </span>
         <div class="archive-body">
           <a class="archive-link" href="/theories/">
@@ -150,10 +72,10 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
           </a>
           <p class="archive-desc">
             <span class="i18n-zh">
-              从底层模型架构、推理对齐到 2026 年的 Harness Engineering 与 Context Engineering，只收录经得起工程推敲的核心论文与一线实践，附原始引用与作用边界。
+              按 7 个 AI 领域整理的理论简介、作用与原文/仓库引用，含 Agent 编排专题。
             </span>
             <span class="i18n-en">
-              A 7-layer map from foundational architectures and reasoning alignment to Harness Engineering and Context Engineering — filtered for production relevance with canonical citations.
+              AI theories organized across 7 domains with summaries, scopes, and paper/repository citations, including an Agent Orchestration topic.
             </span>
           </p>
         </div>
@@ -161,7 +83,7 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
 
       <div class="archive-row">
         <span class="archive-verb">
-          <span class="i18n-zh">筛出工具</span><span class="i18n-en">Track</span>
+          <span class="i18n-zh">开源库</span><span class="i18n-en">Open Source</span>
         </span>
         <div class="archive-body">
           <a class="archive-link" href="/projects/">
@@ -170,10 +92,10 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
           </a>
           <p class="archive-desc">
             <span class="i18n-zh">
-              追踪真正活跃的编码代理、编排框架、SKILL.md 技能规范、MCP 插件与安全沙箱，定期同步真实星标与提交活跃度，过滤掉昙花一现的演示仓库。
+              收录 AI Agent 相关开源项目、技能规范与 MCP 插件。
             </span>
             <span class="i18n-en">
-              Tracking actively maintained coding agents, orchestration frameworks, SKILL.md packs, MCP servers, and sandboxes — filtering out short-lived hype demos.
+              Curated open-source AI Agent repositories, skill specifications, and MCP plugins.
             </span>
           </p>
         </div>
@@ -181,7 +103,7 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
 
       <div class="archive-row">
         <span class="archive-verb">
-          <span class="i18n-zh">沉淀约束</span><span class="i18n-en">Codify</span>
+          <span class="i18n-zh">角色库</span><span class="i18n-en">Roles</span>
         </span>
         <div class="archive-body">
           <a class="archive-link" href="/agents/">
@@ -190,10 +112,10 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
           </a>
           <p class="archive-desc">
             <span class="i18n-zh">
-              将私域客服路由、全栈评审与产品商业分析固化为五段式 System Prompt 规范，把经验变成随时可检索、可导出的 Markdown / .mdc / JSON / YAML 资产。
+              结构化 Agent 角色提示词整理，支持检索与多格式导出。
             </span>
             <span class="i18n-en">
-              Turning commerce triage, code review, and product judgment into strict five-section System Prompt specs ready to export in Markdown, Cursor .mdc, JSON, or YAML.
+              Structured agent role prompts with search and multi-format export.
             </span>
           </p>
         </div>
@@ -201,76 +123,11 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
     </div>
   </section>
 
-  <!-- Chapter 4: Engineering Principles -->
-  <section id="approach" class="chapter">
-    <h2 class="chapter-title">
-      <span class="i18n-zh">工程判断</span><span class="i18n-en">Engineering Principles</span>
-    </h2>
-
-    <div class="essay-list">
-      <div class="essay-row">
-        <h3 class="essay-key">
-          <span class="i18n-zh">先看重复一百次的动作</span><span class="i18n-en">Start from repetition, not capability</span>
-        </h3>
-        <p class="essay-val">
-          <span class="i18n-zh">
-            先盯紧业务一线每天重复一百次的动作，再决定 AI 介入哪一步。不为展示模型有多聪明而造功能。
-          </span>
-          <span class="i18n-en">
-            Watch what operators repeat a hundred times a day before deciding where AI enters the loop. Never ship features just to show off a model.
-          </span>
-        </p>
-      </div>
-
-      <div class="essay-row">
-        <h3 class="essay-key">
-          <span class="i18n-zh">确定性优先于拟人感</span><span class="i18n-en">Determinism over persona</span>
-        </h3>
-        <p class="essay-val">
-          <span class="i18n-zh">
-            好的业务软件不需要多余寒暄或拟人话术。每一条状态可追踪、每一次 AI 草稿可编辑、高危场景宁可转人工也不赌概率。
-          </span>
-          <span class="i18n-en">
-            Operational software doesn’t need conversational fluff. Every state should be traceable, every AI draft editable, and high-risk intents routed to humans without hesitation.
-          </span>
-        </p>
-      </div>
-
-      <div class="essay-row">
-        <h3 class="essay-key">
-          <span class="i18n-zh">Harness 决定系统下限</span><span class="i18n-en">The harness sets the floor</span>
-        </h3>
-        <p class="essay-val">
-          <span class="i18n-zh">
-            模型只是引擎，包在模型外层的提示规范、工具协议、上下文卸载与校验闭环，才是线上系统能否稳定交付的分水岭。
-          </span>
-          <span class="i18n-en">
-            The model is only an engine. Prompt contracts, tool interfaces, context hygiene, and verification harnesses determine whether a system survives production.
-          </span>
-        </p>
-      </div>
-
-      <div class="essay-row">
-        <h3 class="essay-key">
-          <span class="i18n-zh">一个人的全栈杠杆</span><span class="i18n-en">Full-stack leverage as a solo builder</span>
-        </h3>
-        <p class="essay-val">
-          <span class="i18n-zh">
-            用 AI 原生研发工作流把个人工程半径拉满——视觉系统、前端工作台与后端状态机直接打通交付，减少沟通损耗，保持极高迭代密度。
-          </span>
-          <span class="i18n-en">
-            Using AI-native engineering workflows to ship seamlessly across design systems, frontend interfaces, and backend state machines with zero handoff overhead.
-          </span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Chapter 5: Stack & This Site -->
+  <!-- Chapter 3: Open Source Used -->
   <section id="stack" class="chapter">
     <div class="chapter-head">
       <h2 class="chapter-title">
-        <span class="i18n-zh">技术栈与工程环境</span><span class="i18n-en">Stack &amp; Craft</span>
+        <span class="i18n-zh">使用的开源项目</span><span class="i18n-en">Open Source Used</span>
       </h2>
       <a class="chapter-more" href="/projects/">
         <span class="i18n-zh">Agent 开源库 ({projectsCount}) →</span>
@@ -299,10 +156,6 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
             <span class="dot-sep" aria-hidden="true">·</span>
             <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a>
           </div>
-          <p class="stack-note">
-            <span class="i18n-zh">构建克制、高响应且无障碍的现代业务工作台。</span>
-            <span class="i18n-en">Building calm, responsive, accessible operational interfaces.</span>
-          </p>
         </div>
       </div>
 
@@ -316,10 +169,6 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
             <span class="dot-sep" aria-hidden="true">·</span>
             <a href="https://www.rust-lang.org" target="_blank" rel="noopener noreferrer">Rust</a>
           </div>
-          <p class="stack-note">
-            <span class="i18n-zh">支撑高并发私域会话、状态流与确定性后端服务。</span>
-            <span class="i18n-en">Powering high-concurrency commerce threads, state pipelines, and deterministic backend services.</span>
-          </p>
         </div>
       </div>
 
@@ -339,16 +188,12 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
             <span class="dot-sep" aria-hidden="true">·</span>
             <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener noreferrer">LlamaIndex</a>
           </div>
-          <p class="stack-note">
-            <span class="i18n-zh">编排工具调用、上下文检索与可控的人机协作流。</span>
-            <span class="i18n-en">Orchestrating tool calling, context retrieval, and controllable human-in-the-loop workflows.</span>
-          </p>
         </div>
       </div>
 
       <div class="stack-row">
         <h3 class="stack-cat">
-          <span class="i18n-zh">本站架构</span><span class="i18n-en">This Site</span>
+          <span class="i18n-zh">本站构建</span><span class="i18n-en">Built With</span>
         </h3>
         <div class="stack-body">
           <div class="stack-links">
@@ -360,28 +205,20 @@ const projectsCount = (projectsRaw as ProjectsDataset).projects.length;
             <span class="dot-sep" aria-hidden="true">·</span>
             <span>GitHub Actions</span>
           </div>
-          <p class="stack-note">
-            <span class="i18n-zh">全站统一 780px 单栏静态优先架构，公开档案数据由脚本校验后同步自动构建发布。</span>
-            <span class="i18n-en">Unified 780px static-first layout; archive datasets are validated, synced, and deployed via automated GitHub Actions builds.</span>
-          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Chapter 6: Contact -->
+  <!-- Chapter 4: Contact -->
   <section id="contact" class="chapter chapter-last">
     <h2 class="chapter-title">
-      <span class="i18n-zh">联系与交流</span><span class="i18n-en">Contact</span>
+      <span class="i18n-zh">联系</span><span class="i18n-en">Contact</span>
     </h2>
 
     <p class="contact-note">
-      <span class="i18n-zh">
-        如果你正在做私域电商软件、一线 Agent Harness 架构，或者想探讨 AI 原生全栈研发实践、向理论集/开源库推荐值得收录的一手资料，随时来信。
-      </span>
-      <span class="i18n-en">
-        If you’re building private-domain commerce systems, production agent harnesses, or want to exchange notes on AI-native full-stack engineering — or recommend papers and repos for the archive — feel free to write.
-      </span>
+      <span class="i18n-zh">如有交流意向，欢迎通过邮件或 GitHub 联系。</span>
+      <span class="i18n-en">Feel free to reach out via email or GitHub.</span>
     </p>
 
     <div class="contact-ledger">
