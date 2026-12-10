@@ -1,0 +1,26 @@
+---
+interface Props {
+  size?: number;
+  className?: string;
+  monoDot?: boolean;
+}
+
+const { size = 24, className = '', monoDot = false } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 512 512"
+  width={size}
+  height={size}
+  fill="none"
+  aria-hidden="true"
+>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M 401 152 C 373 102, 311 82, 249 94 C 167 110, 113 176, 111 260 C 109 344, 163 410, 251 426 C 277 431, 301 430, 323 422 C 297 406, 287 388, 291 372 C 321 388, 355 384, 383 364 C 345 362, 313 350, 285 330 C 261 314, 219 316, 201 282 C 183 246, 191 196, 229 170 C 267 144, 321 154, 355 190 C 379 184, 393 170, 401 152 Z M 337 124.5 A 13.5 13.5 0 1 0 337 151.5 A 13.5 13.5 0 1 0 337 124.5 Z M 283 108 C 261 118, 261 140, 285 150 C 273 138, 273 120, 283 108 Z"
+    fill="currentColor"
+  />
+  <circle cx="323" cy="256" r="40" fill={monoDot ? 'currentColor' : 'var(--signal)'} />
+</svg>

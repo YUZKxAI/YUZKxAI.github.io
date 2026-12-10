@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TheoriesExplorer from '../components/TheoriesExplorer';
+import theoriesRaw from '../data/theories.json';
+import type { TheoriesDataset } from '../types/content';
+
+const dataset = theoriesRaw as TheoriesDataset;
+---
+
+<BaseLayout
+  title="AI 理论集 — YUZK.AI"
+  titleEn="AI Theory Anthology — YUZK.AI"
+  description="YUZK.AI AI 理论集 — 从底层架构、推理对齐、多模态、系统推理、记忆检索、Agent 编排到应用落地的 7 层全景理论笔记。"
+  active="theories"
+>
+  <TheoriesExplorer client:load dataset={dataset} />
+</BaseLayout>
