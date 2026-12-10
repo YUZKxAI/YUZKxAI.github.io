@@ -86,6 +86,7 @@ export default function ProjectsExplorer({ dataset }: { dataset: ProjectsDataset
       const qCat = params.get('category');
       const qKind = params.get('kind');
       const qSort = params.get('sort');
+      const qSearch = params.get('q');
 
       setCategory(
         qCat && (qCat === 'all' || dataset.categories.some((c) => c.id === qCat)) ? qCat : 'all'
@@ -94,6 +95,7 @@ export default function ProjectsExplorer({ dataset }: { dataset: ProjectsDataset
         qKind && (qKind === 'all' || dataset.kinds.some((k) => k.id === qKind)) ? qKind : 'all'
       );
       setSort(qSort === 'recent' ? 'recent' : 'stars');
+      setQuery(qSearch || '');
     }
     readUrl();
     window.addEventListener('popstate', readUrl);

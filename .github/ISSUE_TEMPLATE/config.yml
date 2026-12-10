@@ -6,3 +6,6 @@ contact_links:
   - name: 版本编年史 (/chronicle)
     url: https://yuzk.ai/chronicle/
     about: 查看已发布的 SemVer 版本与里程碑时间线
+  - name: 社区讨论 (GitHub Discussions)
+    url: https://github.com/YUZKxAI/YUZKxAI.github.io/discussions
+    about: 参与论文勘误、开源项目推荐与 Agent 角色提示词讨论
