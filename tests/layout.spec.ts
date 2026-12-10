@@ -1,6 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const ROUTES = ['/', '/theories/', '/projects/', '/agents/', '/chronicle/', '/404.html'];
+const ROUTES = [
+  '/',
+  '/theories/',
+  '/theories/flashattention-io-aware/',
+  '/projects/',
+  '/agents/',
+  '/chronicle/',
+  '/404.html',
+];
 
 async function stubExternalFonts(page: Page) {
   await page.route('https://fonts.googleapis.com/**', (route) =>
@@ -165,6 +173,37 @@ test('toggles language/theme and serves /llms.txt', async ({ page, request }) =>
   expect(roleMdBody).toContain('id: code-reviewer');
   expect(roleMdBody).toContain('## 角色定位');
 
+  const theoryMdRes = await request.get('/theories/flashattention-io-aware.md');
+  expect(theoryMdRes.status()).toBe(200);
+  const theoryMdBody = await theoryMdRes.text();
+  expect(theoryMdBody).toContain('id: flashattention-io-aware');
+  expect(theoryMdBody).toContain('## Citation');
+
+  const bibRes = await request.get('/theories.bib');
+  expect(bibRes.status()).toBe(200);
+  const bibBody = await bibRes.text();
+  expect(bibBody).toContain('@article{dao2022flashattention');
+
+  const rssRes = await request.get('/rss.xml');
+  expect(rssRes.status()).toBe(200);
+  const rssBody = await rssRes.text();
+  expect(rssBody).toContain('<rss version="2.0"');
+  expect(rssBody).toContain('https://yuzk.ai/theories/flashattention-io-aware/');
+
+  expect(errors).toEqual([]);
+});
+
+test('redirects legacy /theories/?entry= links to canonical static detail route', async ({
+  page,
+}) => {
+  await stubExternalFonts(page);
+  const errors = attachConsoleGuards(page);
+
+  await page.goto('/theories/?entry=flashattention-io-aware', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL(/\/theories\/flashattention-io-aware\/$/);
+  await expect(page.locator('article.article-view h1.article-title')).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+
   expect(errors).toEqual([]);
 });
 
@@ -179,7 +218,7 @@ test('opens Cmd+K Pagefind global search and returns results', async ({ page }) 
 
   await page.fill('#searchInput', 'FlashAttention');
   const flashLink = page.locator(
-    '#searchResults a.search-item[href="/theories/?entry=flashattention-io-aware"]'
+    '#searchResults a.search-item[href="/theories/flashattention-io-aware/"]'
   );
   await expect(flashLink).toBeVisible();
 

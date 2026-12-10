@@ -40,7 +40,7 @@ async function main() {
   for (const entry of theories.entries) {
     const subParts = [entry.domain_en, entry.org, String(entry.year)].filter(Boolean);
     await addRecord({
-      url: `/theories/?entry=${encodeURIComponent(entry.id)}`,
+      url: `/theories/${encodeURIComponent(entry.id)}/`,
       language: 'zh',
       content: [
         entry.title_zh,

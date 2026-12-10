@@ -87,12 +87,24 @@ export interface TheoryEntry {
   body_markdown: string;
 }
 
+export type TheorySummary = Omit<
+  TheoryEntry,
+  'sections' | 'body_markdown' | 'citation_md' | 'citation_bibtex'
+>;
+
 export interface TheoriesDataset {
   count: number;
   domains: DomainItem[];
   subtopics: SubtopicItem[];
   mandatory_sections: string[];
   entries: TheoryEntry[];
+}
+
+export interface TheoryCatalogDataset {
+  count: number;
+  domains: DomainItem[];
+  subtopics: SubtopicItem[];
+  entries: TheorySummary[];
 }
 
 export interface ProjectCategory {

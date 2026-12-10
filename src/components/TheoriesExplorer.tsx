@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MarkdownBlocks } from '../lib/markdown';
 import { usePrefs } from '../lib/prefs';
-import type { TheoriesDataset, TheoryEntry } from '../types/content';
+import type { TheoryCatalogDataset } from '../types/content';
 
 type SortOrder = 'desc' | 'asc';
 
@@ -26,27 +25,13 @@ const UI = {
     resetFilters: '重置筛选',
     showingUnit: '篇',
     scopeLabel: '作用域',
-    impactLabel: '作用',
     paperLink: '原文 ↗',
     siteLink: '网址 ↗',
     repoLink: '仓库 ↗',
     readMore: '阅读全文 →',
-    backToCatalog: '← 返回理论集',
-    backToTopic: '← 返回 Agent 编排专题',
-    jumpRefs: '引用与原文 ↓',
-    refHeading: '原文 / 网址 / 作者 / 仓库引用',
-    refAuthors: '作者 / 机构',
-    refPaper: '论文 / 原文',
-    refSite: '官方网址',
-    refRepo: '开源仓库',
-    copyMd: '复制 Markdown 引用',
-    copyBib: '复制 BibTeX',
-    copied: '已复制',
-    prevLabel: '← 上一篇',
-    nextLabel: '下一篇 →',
-    noneLabel: '已是首篇',
-    noneNextLabel: '已是末篇',
     minRead: '分钟阅读',
+    bibLink: 'BibTeX',
+    rssLink: 'RSS',
   },
   en: {
     pageTitle: 'AI Theory Anthology',
@@ -69,31 +54,17 @@ const UI = {
     resetFilters: 'Reset filters',
     showingUnit: 'essays',
     scopeLabel: 'Scope',
-    impactLabel: 'Impact',
     paperLink: 'Paper ↗',
     siteLink: 'Site ↗',
     repoLink: 'Repo ↗',
     readMore: 'Read Essay →',
-    backToCatalog: '← Back to Anthology',
-    backToTopic: '← Back to Agent Orchestration',
-    jumpRefs: 'Citations & Links ↓',
-    refHeading: 'Paper / Website / Authors / Repository',
-    refAuthors: 'Authors / Org',
-    refPaper: 'Original Paper',
-    refSite: 'Website',
-    refRepo: 'Repository',
-    copyMd: 'Copy Markdown Cite',
-    copyBib: 'Copy BibTeX',
-    copied: 'Copied',
-    prevLabel: '← Previous',
-    nextLabel: 'Next →',
-    noneLabel: 'First essay',
-    noneNextLabel: 'Last essay',
     minRead: 'min read',
+    bibLink: 'BibTeX',
+    rssLink: 'RSS',
   },
 };
 
-export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset }) {
+export default function TheoriesExplorer({ dataset }: { dataset: TheoryCatalogDataset }) {
   const { lang } = usePrefs();
   const dict = UI[lang];
   const entries = dataset.entries;
@@ -102,17 +73,14 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
   const [subtopic, setSubtopic] = useState<string>('all');
   const [sort, setSort] = useState<SortOrder>('desc');
   const [query, setQuery] = useState<string>('');
-  const [entryId, setEntryId] = useState<string>('');
-  const [copiedType, setCopiedType] = useState<'md' | 'bib' | ''>('');
 
   const searchRef = useRef<HTMLInputElement>(null);
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   function syncUrl(
     nextDomain: string,
     nextSubtopic: string,
     nextSort: SortOrder,
-    nextEntry: string,
+    nextQuery: string,
     push = false
   ) {
     if (typeof window === 'undefined') return;
@@ -127,9 +95,11 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
     if (nextSort !== 'desc') url.searchParams.set('sort', nextSort);
     else url.searchParams.delete('sort');
 
-    if (nextEntry) url.searchParams.set('entry', nextEntry);
-    else url.searchParams.delete('entry');
+    const trimmedQuery = nextQuery.trim();
+    if (trimmedQuery) url.searchParams.set('q', trimmedQuery);
+    else url.searchParams.delete('q');
 
+    url.searchParams.delete('entry');
     url.searchParams.delete('lang');
     url.searchParams.delete('theme');
 
@@ -143,10 +113,16 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
   useEffect(() => {
     function readUrl() {
       const params = new URLSearchParams(window.location.search);
+      const qEntry = params.get('entry');
+      if (qEntry && entries.some((e) => e.id === qEntry)) {
+        window.location.replace(`/theories/${encodeURIComponent(qEntry)}/${window.location.hash}`);
+        return;
+      }
+
       const qDomain = params.get('domain');
       const qSub = params.get('subtopic');
       const qSort = params.get('sort');
-      const qEntry = params.get('entry');
+      const qSearch = params.get('q') || '';
 
       const nextDomain =
         qDomain && (qDomain === 'all' || dataset.domains.some((d) => d.id === qDomain))
@@ -161,7 +137,7 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
           : 'all'
       );
       setSort(qSort === 'asc' ? 'asc' : 'desc');
-      setEntryId(qEntry && entries.some((e) => e.id === qEntry) ? qEntry : '');
+      setQuery(qSearch);
     }
     readUrl();
     window.addEventListener('popstate', readUrl);
@@ -175,27 +151,24 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
         target &&
         (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
-      if (e.key === '/' && !inInput && !entryId) {
+      if (e.key === '/' && !inInput) {
         e.preventDefault();
         searchRef.current?.focus();
         return;
       }
 
-      if (e.key === 'Escape') {
-        if (entryId) {
-          setEntryId('');
-          syncUrl(domain, subtopic, sort, '', true);
-          return;
-        }
-        if (document.activeElement === searchRef.current) {
-          if (query) setQuery('');
-          else searchRef.current?.blur();
+      if (e.key === 'Escape' && document.activeElement === searchRef.current) {
+        if (query) {
+          setQuery('');
+          syncUrl(domain, subtopic, sort, '', false);
+        } else {
+          searchRef.current?.blur();
         }
       }
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [domain, entryId, query, sort, subtopic]);
+  }, [domain, query, sort, subtopic]);
 
   const agentEntries = useMemo(() => entries.filter((e) => e.domain === 'agents'), [entries]);
 
@@ -219,9 +192,10 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
         e.summary_en,
         e.scope_zh,
         e.scope_en,
+        e.impact_zh,
+        e.impact_en,
         e.paper_title,
         ...e.tags,
-        e.body_markdown,
       ]
         .join('\n')
         .toLowerCase();
@@ -231,247 +205,16 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
     return list.sort((a, b) => {
       const da = String(a.published || a.year || '');
       const db = String(b.published || b.year || '');
-      return sort === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
+      const cmp = sort === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
+      return cmp !== 0 ? cmp : a.id.localeCompare(b.id);
     });
   }, [domain, entries, query, sort, subtopic]);
-
-  const activeEntry = useMemo<TheoryEntry | null>(
-    () => entries.find((e) => e.id === entryId) || null,
-    [entries, entryId]
-  );
-
-  const pager = useMemo(() => {
-    if (!activeEntry) return { prev: null, next: null };
-    const idx = filtered.findIndex((e) => e.id === activeEntry.id);
-    return {
-      prev: idx > 0 ? filtered[idx - 1] : null,
-      next: idx >= 0 && idx < filtered.length - 1 ? filtered[idx + 1] : null,
-    };
-  }, [activeEntry, filtered]);
-
-  function openEntry(id: string) {
-    setEntryId(id);
-    setCopiedType('');
-    syncUrl(domain, subtopic, sort, id, true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function closeEntry() {
-    setEntryId('');
-    setCopiedType('');
-    syncUrl(domain, subtopic, sort, '', true);
-  }
 
   function selectDomain(nextDomain: string, push = false) {
     const nextSub = nextDomain === 'agents' ? subtopic : 'all';
     setDomain(nextDomain);
     if (nextDomain !== 'agents') setSubtopic('all');
-    syncUrl(nextDomain, nextSub, sort, '', push);
-  }
-
-  function copyCitation(kind: 'md' | 'bib', text: string) {
-    navigator.clipboard?.writeText(text).catch(() => {});
-    setCopiedType(kind);
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopiedType(''), 1800);
-  }
-
-  if (activeEntry) {
-    const subtopicLabel = lang === 'zh' ? activeEntry.subtopic_zh : activeEntry.subtopic_en;
-    return (
-      <article className="article-view">
-        <div className="article-topbar">
-          <button type="button" className="back-btn" onClick={closeEntry}>
-            <span>{domain === 'agents' ? dict.backToTopic : dict.backToCatalog}</span>
-          </button>
-
-          <div className="article-top-meta">
-            <span>
-              {activeEntry.read_minutes} {dict.minRead}
-            </span>
-            <span>·</span>
-            <a href="#references" className="jump-link">
-              {dict.jumpRefs}
-            </a>
-          </div>
-        </div>
-
-        <header className="article-header">
-          <div className="article-meta-line">
-            <span className="article-domain">
-              {lang === 'zh' ? activeEntry.domain_zh : activeEntry.domain_en}
-            </span>
-            {subtopicLabel && <span className="article-subtopic">{subtopicLabel}</span>}
-            <span>·</span>
-            <time className="mono">{activeEntry.published || activeEntry.year}</time>
-            <span>·</span>
-            <span>{activeEntry.org}</span>
-          </div>
-
-          <h1 className="article-title">
-            {lang === 'zh' ? activeEntry.title_zh : activeEntry.title_en}
-          </h1>
-          <p className="article-alt-title">
-            {lang === 'zh' ? activeEntry.title_en : activeEntry.title_zh}
-          </p>
-          <p className="article-authors">{activeEntry.authors}</p>
-        </header>
-
-        <aside className="scope-lead" aria-label="Scope and impact">
-          <div className="scope-lead-row">
-            <span className="scope-lead-key">{dict.scopeLabel}</span>
-            <p className="scope-lead-val">
-              {lang === 'zh' ? activeEntry.scope_zh : activeEntry.scope_en}
-            </p>
-          </div>
-          <div className="scope-lead-row">
-            <span className="scope-lead-key">{dict.impactLabel}</span>
-            <p className="scope-lead-val">
-              {lang === 'zh' ? activeEntry.impact_zh : activeEntry.impact_en}
-            </p>
-          </div>
-        </aside>
-
-        <div className="article-prose">
-          {activeEntry.sections.map((sec) => (
-            <section key={sec.heading} className="prose-section">
-              <h2>{sec.heading}</h2>
-              <div className="prose-body">
-                <MarkdownBlocks markdown={sec.content} />
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <section id="references" className="article-references" aria-labelledby="refs-heading">
-          <div className="refs-header">
-            <h2 id="refs-heading">{dict.refHeading}</h2>
-            <div className="citation-actions">
-              <button
-                type="button"
-                className={`cite-btn${copiedType === 'md' ? ' is-copied' : ''}`}
-                onClick={() => copyCitation('md', activeEntry.citation_md)}
-              >
-                <span>{copiedType === 'md' ? dict.copied : dict.copyMd}</span>
-              </button>
-              <button
-                type="button"
-                className={`cite-btn${copiedType === 'bib' ? ' is-copied' : ''}`}
-                onClick={() => copyCitation('bib', activeEntry.citation_bibtex)}
-              >
-                <span>{copiedType === 'bib' ? dict.copied : dict.copyBib}</span>
-              </button>
-            </div>
-          </div>
-
-          <dl className="ref-list">
-            <div className="ref-item">
-              <dt>{dict.refAuthors}</dt>
-              <dd>
-                {activeEntry.authors} ({activeEntry.org})
-              </dd>
-            </div>
-            <div className="ref-item">
-              <dt>{dict.refPaper}</dt>
-              <dd>
-                {activeEntry.paper_url ? (
-                  <a
-                    className="ref-link"
-                    href={activeEntry.paper_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {activeEntry.paper_title} ↗
-                  </a>
-                ) : (
-                  activeEntry.paper_title
-                )}
-              </dd>
-            </div>
-            {activeEntry.website_url && (
-              <div className="ref-item">
-                <dt>{dict.refSite}</dt>
-                <dd>
-                  <a
-                    className="ref-link"
-                    href={activeEntry.website_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {activeEntry.website_url} ↗
-                  </a>
-                </dd>
-              </div>
-            )}
-            {activeEntry.repo_url && (
-              <div className="ref-item">
-                <dt>{dict.refRepo}</dt>
-                <dd>
-                  <a
-                    className="ref-link"
-                    href={activeEntry.repo_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {activeEntry.repo_url} ↗
-                  </a>
-                </dd>
-              </div>
-            )}
-          </dl>
-
-          <div className="article-tags">
-            {activeEntry.tags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                className="tag-pill"
-                onClick={() => {
-                  setQuery(tag);
-                  closeEntry();
-                }}
-              >
-                #{tag}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <nav className="article-pager" aria-label="Article navigation">
-          <button
-            type="button"
-            className="pager-btn pager-prev"
-            disabled={!pager.prev}
-            onClick={() => pager.prev && openEntry(pager.prev.id)}
-          >
-            <span className="pager-dir">{dict.prevLabel}</span>
-            <span className="pager-title">
-              {pager.prev
-                ? lang === 'zh'
-                  ? pager.prev.title_zh
-                  : pager.prev.title_en
-                : dict.noneLabel}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="pager-btn pager-next"
-            disabled={!pager.next}
-            onClick={() => pager.next && openEntry(pager.next.id)}
-          >
-            <span className="pager-dir">{dict.nextLabel}</span>
-            <span className="pager-title">
-              {pager.next
-                ? lang === 'zh'
-                  ? pager.next.title_zh
-                  : pager.next.title_en
-                : dict.noneNextLabel}
-            </span>
-          </button>
-        </nav>
-      </article>
-    );
+    syncUrl(nextDomain, nextSub, sort, query, push);
   }
 
   return (
@@ -518,7 +261,7 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
               onClick={() => {
                 const nextSort: SortOrder = sort === 'desc' ? 'asc' : 'desc';
                 setSort(nextSort);
-                syncUrl(domain, subtopic, nextSort, '', false);
+                syncUrl(domain, subtopic, nextSort, query, false);
               }}
             >
               <span>{sort === 'desc' ? dict.sortDesc : dict.sortAsc}</span>
@@ -546,7 +289,11 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                 spellCheck={false}
                 aria-label={dict.searchAria}
                 placeholder={dict.searchPlaceholder}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setQuery(next);
+                  syncUrl(domain, subtopic, sort, next, false);
+                }}
               />
               {query && (
                 <button
@@ -555,6 +302,7 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                   aria-label="Clear search"
                   onClick={() => {
                     setQuery('');
+                    syncUrl(domain, subtopic, sort, '', false);
                     searchRef.current?.focus();
                   }}
                 >
@@ -616,7 +364,7 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                 className={`pill-btn${subtopic === 'all' ? ' is-active' : ''}`}
                 onClick={() => {
                   setSubtopic('all');
-                  syncUrl('agents', 'all', sort, '', false);
+                  syncUrl('agents', 'all', sort, query, false);
                 }}
               >
                 <span>{dict.allSubtopic}</span>
@@ -634,7 +382,7 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                     className={`pill-btn${subtopic === sub.id ? ' is-active' : ''}`}
                     onClick={() => {
                       setSubtopic(sub.id);
-                      syncUrl('agents', sub.id, sort, '', false);
+                      syncUrl('agents', sub.id, sort, query, false);
                     }}
                   >
                     <span>{lang === 'zh' ? sub.zh : sub.en}</span>
@@ -646,10 +394,17 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
           </aside>
         )}
 
-        <div className="catalog-status">
-          {filtered.length === entries.length
-            ? `${entries.length} ${dict.showingUnit}`
-            : `${filtered.length} / ${entries.length} ${dict.showingUnit}`}
+        <div className="catalog-status catalog-status-bar">
+          <span>
+            {filtered.length === entries.length
+              ? `${entries.length} ${dict.showingUnit}`
+              : `${filtered.length} / ${entries.length} ${dict.showingUnit}`}
+          </span>
+          <span className="catalog-status-links">
+            <a href="/theories.bib">{dict.bibLink}</a>
+            <span>·</span>
+            <a href="/rss.xml">{dict.rssLink}</a>
+          </span>
         </div>
 
         {filtered.length === 0 ? (
@@ -674,8 +429,19 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
           <div className="post-list">
             {filtered.map((entry) => {
               const subLabel = lang === 'zh' ? entry.subtopic_zh : entry.subtopic_en;
+              const entryHref = `/theories/${encodeURIComponent(entry.id)}/`;
               return (
-                <article key={entry.id} className="post-item" onClick={() => openEntry(entry.id)}>
+                <article
+                  key={entry.id}
+                  className="post-item"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    const target = e.target as HTMLElement | null;
+                    if (target?.closest('a, button')) return;
+                    if (window.getSelection()?.toString()) return;
+                    window.location.href = entryHref;
+                  }}
+                >
                   <div className="post-meta">
                     <span className="post-domain">
                       {lang === 'zh' ? entry.domain_zh : entry.domain_en}
@@ -691,7 +457,11 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                     </span>
                   </div>
 
-                  <h2 className="post-title">{lang === 'zh' ? entry.title_zh : entry.title_en}</h2>
+                  <h2 className="post-title">
+                    <a className="post-title-link" href={entryHref}>
+                      {lang === 'zh' ? entry.title_zh : entry.title_en}
+                    </a>
+                  </h2>
                   <p className="post-alt-title">
                     {lang === 'zh' ? entry.title_en : entry.title_zh}
                   </p>
@@ -711,7 +481,6 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                           href={entry.paper_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
                         >
                           {dict.paperLink}
                         </a>
@@ -722,7 +491,6 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                           href={entry.website_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
                         >
                           {dict.siteLink}
                         </a>
@@ -733,12 +501,13 @@ export default function TheoriesExplorer({ dataset }: { dataset: TheoriesDataset
                           href={entry.repo_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
                         >
                           {dict.repoLink}
                         </a>
                       )}
-                      <span className="post-read-cta">{dict.readMore}</span>
+                      <a className="post-read-cta" href={entryHref}>
+                        {dict.readMore}
+                      </a>
                     </div>
                   </div>
                 </article>

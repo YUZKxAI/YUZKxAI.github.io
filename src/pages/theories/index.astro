@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TheoriesExplorer from '../../components/TheoriesExplorer';
+import theoriesRaw from '../../data/theories.json';
+import type { TheoriesDataset, TheoryCatalogDataset } from '../../types/content';
+
+const fullDataset = theoriesRaw as TheoriesDataset;
+
+const catalogDataset: TheoryCatalogDataset = {
+  count: fullDataset.count,
+  domains: fullDataset.domains,
+  subtopics: fullDataset.subtopics,
+  entries: fullDataset.entries.map(
+    ({
+      sections: _sections,
+      body_markdown: _body,
+      citation_md: _citeMd,
+      citation_bibtex: _citeBib,
+      ...summary
+    }) => summary
+  ),
+};
+
+const validIdsJson = JSON.stringify(fullDataset.entries.map((entry) => entry.id)).replace(
+  /</g,
+  '\\u003c'
+);
+const legacyRedirectScript = `(() => {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const entry = params.get('entry');
+    if (!entry) return;
+    const validIds = new Set(${validIdsJson});
+    if (validIds.has(entry)) {
+      window.location.replace('/theories/' + encodeURIComponent(entry) + '/' + window.location.hash);
+    }
+  } catch {}
+})();`;
+---
+
+<BaseLayout
+  title="AI 理论集 — YUZK.AI"
+  titleEn="AI Theory Anthology — YUZK.AI"
+  description="YUZK.AI AI 理论集 — 按 7 个 AI 领域整理的论文、技术文章与引用。"
+  active="theories"
+>
+  <script is:inline set:html={legacyRedirectScript} />
+  <TheoriesExplorer client:load dataset={catalogDataset} />
+</BaseLayout>
