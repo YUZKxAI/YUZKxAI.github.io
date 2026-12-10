@@ -1,0 +1,99 @@
+name: Issue Content Ingest
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  ingest:
+    if: github.event.label.name == 'ai:ingest'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch primary metadata and build draft entry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/ingest-from-issue.mjs --out-meta /tmp/ingest-meta.json --pr-body /tmp/ingest-pr-body.md
+
+      - name: Inspect ingest status
+        id: meta
+        run: |
+          STATUS=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ingest-meta.json","utf8")).status)')
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          if [ "$STATUS" = "ok" ]; then
+            TITLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ingest-meta.json","utf8")).title)')
+            CHANGED=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ingest-meta.json","utf8")).changed_file)')
+            echo "title=$TITLE" >> "$GITHUB_OUTPUT"
+            echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comment if duplicate or unsupported
+        if: steps.meta.outputs.status != 'ok'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          REASON=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/ingest-meta.json","utf8")).reason || "Unable to ingest issue.")')
+          gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" --body "Automated ingest skipped: $REASON"
+
+      - name: Setup Rust toolchain
+        if: steps.meta.outputs.status == 'ok'
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and build artifacts
+        if: steps.meta.outputs.status == 'ok'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/yuzk-check
+
+      - name: Validate updated dataset schema
+        if: steps.meta.outputs.status == 'ok'
+        run: cargo run --manifest-path tools/yuzk-check/Cargo.toml -- validate --data-dir src/data
+
+      - name: Open Draft PR and notify Issue
+        if: steps.meta.outputs.status == 'ok'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PR_TITLE: ${{ steps.meta.outputs.title }}
+          CHANGED_FILE: ${{ steps.meta.outputs.changed }}
+        run: |
+          BRANCH="content/ingest-issue-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add "$CHANGED_FILE"
+          git commit -m "$PR_TITLE"
+          git push --force origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --repo "${{ github.repository }}" --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --repo "${{ github.repository }}" --title "$PR_TITLE" --body-file /tmp/ingest-pr-body.md
+            PR_URL="$EXISTING_PR"
+          else
+            PR_URL=$(gh pr create --repo "${{ github.repository }}" \
+              --draft \
+              --base main \
+              --head "$BRANCH" \
+              --label content \
+              --title "$PR_TITLE" \
+              --body-file /tmp/ingest-pr-body.md)
+          fi
+
+          gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" \
+            --body "Draft content PR created by \`ai:ingest\`: $PR_URL"

@@ -1,0 +1,167 @@
+name: Sync Upstream Datasets
+
+on:
+  repository_dispatch:
+    types: [sync-theories, sync-projects, sync-roles, sync-all]
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Upstream repository to sync
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - theories
+          - projects
+          - roles
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine sync scope and token availability
+        id: plan
+        env:
+          UPSTREAM_TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_TYPE: ${{ github.event.action }}
+          INPUT_SOURCE: ${{ inputs.source }}
+        run: |
+          if [ -z "$UPSTREAM_TOKEN" ]; then
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Upstream Sync Skipped"
+              echo ""
+              echo "\`secrets.UPSTREAM_SYNC_TOKEN\` is not configured yet. Add a PAT with read access to \`YUZKxAI/ai-theories\`, \`YUZKxAI/ai-ecosystem\`, and \`YUZKxAI/agent-roles\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "has_token=true" >> "$GITHUB_OUTPUT"
+          SCOPE="all"
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
+            case "$DISPATCH_TYPE" in
+              sync-theories) SCOPE="theories" ;;
+              sync-projects) SCOPE="projects" ;;
+              sync-roles) SCOPE="roles" ;;
+              *) SCOPE="all" ;;
+            esac
+          elif [ -n "$INPUT_SOURCE" ]; then
+            SCOPE="$INPUT_SOURCE"
+          fi
+          echo "scope=$SCOPE" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout portal repository
+        if: steps.plan.outputs.has_token == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: portal
+
+      - name: Checkout ai-theories
+        if: steps.plan.outputs.has_token == 'true' && (steps.plan.outputs.scope == 'all' || steps.plan.outputs.scope == 'theories')
+        uses: actions/checkout@v4
+        with:
+          repository: YUZKxAI/ai-theories
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+          path: upstream/ai-theories
+
+      - name: Checkout ai-ecosystem
+        if: steps.plan.outputs.has_token == 'true' && (steps.plan.outputs.scope == 'all' || steps.plan.outputs.scope == 'projects')
+        uses: actions/checkout@v4
+        with:
+          repository: YUZKxAI/ai-ecosystem
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+          path: upstream/ai-ecosystem
+
+      - name: Checkout agent-roles
+        if: steps.plan.outputs.has_token == 'true' && (steps.plan.outputs.scope == 'all' || steps.plan.outputs.scope == 'roles')
+        uses: actions/checkout@v4
+        with:
+          repository: YUZKxAI/agent-roles
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+          path: upstream/agent-roles
+
+      - name: Copy upstream datasets
+        if: steps.plan.outputs.has_token == 'true'
+        run: |
+          if [ -f upstream/ai-theories/dist/theories.json ]; then
+            cp upstream/ai-theories/dist/theories.json portal/src/data/theories.json
+          fi
+          if [ -f upstream/ai-ecosystem/dist/projects.json ]; then
+            cp upstream/ai-ecosystem/dist/projects.json portal/src/data/projects.json
+          fi
+          if [ -f upstream/agent-roles/dist/roles.json ]; then
+            cp upstream/agent-roles/dist/roles.json portal/src/data/roles.json
+          fi
+
+      - name: Detect changes
+        if: steps.plan.outputs.has_token == 'true'
+        id: diff
+        working-directory: portal
+        run: |
+          if git diff --quiet src/data/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Rust toolchain
+        if: steps.plan.outputs.has_token == 'true' && steps.diff.outputs.changed == 'true'
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and build artifacts
+        if: steps.plan.outputs.has_token == 'true' && steps.diff.outputs.changed == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: portal/tools/yuzk-check
+
+      - name: Validate synced datasets
+        if: steps.plan.outputs.has_token == 'true' && steps.diff.outputs.changed == 'true'
+        working-directory: portal
+        run: cargo run --manifest-path tools/yuzk-check/Cargo.toml -- validate --data-dir src/data
+
+      - name: Open or update sync PR
+        if: steps.plan.outputs.has_token == 'true' && steps.diff.outputs.changed == 'true'
+        working-directory: portal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCOPE: ${{ steps.plan.outputs.scope }}
+        run: |
+          BRANCH="content/sync-upstream-data"
+          TITLE="content(data): sync upstream datasets (${SCOPE})"
+          BODY_FILE=$(mktemp)
+          {
+            echo "## Upstream Dataset Sync"
+            echo ""
+            echo "- Scope: \`${SCOPE}\`"
+            echo "- Trigger: \`${{ github.event_name }}\`"
+            echo "- Validation: \`yuzk-check validate\` passed."
+          } > "$BODY_FILE"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/data/theories.json src/data/projects.json src/data/roles.json
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --repo "${{ github.repository }}" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --repo "${{ github.repository }}" --title "$TITLE" --body-file "$BODY_FILE"
+          else
+            gh pr create --repo "${{ github.repository }}" \
+              --base main \
+              --head "$BRANCH" \
+              --label content \
+              --title "$TITLE" \
+              --body-file "$BODY_FILE"
+          fi
